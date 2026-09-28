@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { db } from '../src/db';
 import { articles, accounts } from '../src/db/schema';
 
@@ -23,7 +24,7 @@ async function main() {
 <p>Masyarakat megalitik masa lalu membangun situs ini dengan kecerdasan ekologis yang luar biasa. Dalam lanskap spiritual mereka, kolam ini adalah titik harmoni yang menyatukan elemen Bumi (punden berundak), Udara (ruang terbuka), dan Air. Menjaga kolam ini berarti menghormati warisan spiritual dan ekologis para leluhur kita.</p>`,
       status: 'active',
       publishedAt: new Date(),
-      authorId: find('superadmin@eduwisata.id'),
+      authorId: find('superadmin@haliwawak.com'),
     },
     {
       title: 'Metamorfosis Kupu-Kupu',
@@ -43,7 +44,7 @@ async function main() {
 <p>Kupu-kupu dewasa keluar dari kepompong dengan sayap yang masih basah dan lembek. Dalam beberapa jam, sayap mengering dan mengeras, siap untuk terbang mencari nektar dan memulai siklus reproduksi.</p>`,
       status: 'active',
       publishedAt: new Date(),
-      authorId: find('editor@eduwisata.id'),
+      authorId: find('editor@haliwawak.com'),
     },
     {
       title: 'Ekosistem Kupu-Kupu di Pugung Raharjo',
@@ -63,7 +64,7 @@ async function main() {
 <p>Temuan ini menegaskan bahwa Pugung Raharjo bukan hanya warisan budaya, tetapi juga kawasan konservasi keanekaragaman hayati yang perlu dijaga keberlanjutannya.</p>`,
       status: 'active',
       publishedAt: new Date(),
-      authorId: find('admin@eduwisata.id'),
+      authorId: find('admin@haliwawak.com'),
     },
     {
       title: 'Call to Action: Melindungi Kupu-Kupu',
@@ -90,7 +91,7 @@ async function main() {
 <p><strong>Mengapa Penting?</strong> Kontribusi data foto dari Anda membantu tim peneliti ITERA memantau kelestarian ekosistem digital ini.</p>`,
       status: 'active',
       publishedAt: new Date(),
-      authorId: find('editor@eduwisata.id'),
+      authorId: find('editor@haliwawak.com'),
     },
   ];
 

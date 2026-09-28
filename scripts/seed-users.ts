@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { db } from '../src/db';
 import { accounts } from '../src/db/schema';
 import bcrypt from 'bcryptjs';
@@ -6,12 +7,12 @@ async function main() {
   const users = [
     {
       name: 'Super Admin',
-      email: 'superadmin@eduwisata.id',
+      email: 'superadmin@haliwawak.com',
       password: 'admin123',
       role: 'super_admin',
     },
-    { name: 'Admin', email: 'admin@eduwisata.id', password: 'admin123', role: 'admin' },
-    { name: 'Editor', email: 'editor@eduwisata.id', password: 'editor123', role: 'editor' },
+    { name: 'Admin', email: 'admin@haliwawak.com', password: 'admin123', role: 'admin' },
+    { name: 'Editor', email: 'editor@haliwawak.com', password: 'editor123', role: 'editor' },
   ];
 
   for (const u of users) {

@@ -68,7 +68,7 @@ export default function LoginPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@eduwisata.id"
+              placeholder="admin@haliwawak.com"
               required
             />
           </div>

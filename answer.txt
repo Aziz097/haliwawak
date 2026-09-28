@@ -1,0 +1,16 @@
+Jawaban untuk tiga pertanyaan Anda.
+
+1. Lanjut pakai impeccable v4.1.1 yang sudah terpasang global.
+2. Setuju. Semua file (PRODUCT.md, DESIGN.md, docs/audit-frontend.md, docs/rencana-redesign.md) masuk ke cms-nextjs/.
+3. Teks TUGAS 2 lengkap saya kirim di bawah.
+
+Klarifikasi soal standar shadcn
+Yang saya maksud dengan "standar shadcn" adalah kerapian dan pola kodenya. Saya tidak meminta semua komponen diganti dengan komponen shadcn bawaan. Acuannya sebagai berikut.
+- Satu komponen punya satu tanggung jawab yang jelas.
+- Variasi tampilan diatur dengan cva, class digabung dengan cn() (clsx + tailwind-merge).
+- Warna, spacing, dan radius memakai design token yang konsisten.
+- Tidak ada class Tailwind yang berulang atau saling bertabrakan.
+- Struktur folder komponen rapi dan mudah dicari.
+- Aksesibilitas dijaga (label, fokus keyboard, kontras).
+
+Memasang primitive shadcn di src/components/ui boleh jika memang membantu, misalnya untuk Dialog, Select, atau Button. Tulis usulannya di rencana redesign dan tunggu persetujuan saya. Jangan pasang atau ganti komponen apa pun sebelum saya setuju.

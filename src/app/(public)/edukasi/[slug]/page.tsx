@@ -13,18 +13,18 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
   if (!article || article.status !== 'active') notFound();
 
   return (
-    <main className="min-h-screen bg-bg py-12">
+    <main className="min-h-screen bg-brand-bg py-12">
       <div className="page-container">
         <Link
           href="/edukasi"
-          className="inline-flex items-center gap-2 text-fg-muted hover:text-primary transition-colors mb-8 text-sm font-medium"
+          className="inline-flex items-center gap-2 text-brand-ink-muted hover:text-brand-orange-500 transition-colors mb-8 text-sm font-medium"
         >
           <ChevronLeft className="w-4 h-4" /> Kembali ke Artikel
         </Link>
 
         <article className="max-w-4xl mx-auto">
           {article.thumbnailUrl && (
-            <div className="aspect-[2/1] rounded-2xl overflow-hidden mb-8 bg-primary-light">
+            <div className="relative aspect-[2/1] rounded-2xl overflow-hidden mb-8 bg-brand-orange-100">
               <PublicImage
                 src={article.thumbnailUrl}
                 alt={article.title}
@@ -36,22 +36,30 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
           )}
 
           <div className="content-narrow">
-            <span className="inline-block text-xs font-bold text-accent-warm bg-accent-warm/10 px-3 py-1.5 rounded-md mb-4">
+            <span className="inline-block text-xs font-bold text-brand-accent-amber bg-brand-accent-amber/10 px-3 py-1.5 rounded-md mb-4">
               {article.category}
             </span>
-            <h1 className="font-heading text-4xl md:text-5xl font-bold text-fg leading-tight mb-6">
+            <h1 className="font-heading text-4xl md:text-5xl font-bold text-brand-ink leading-tight mb-6">
               {article.title}
             </h1>
             {article.summary && (
-              <blockquote className="font-serif text-lg md:text-xl italic text-fg-muted border-l-4 border-primary pl-6 py-2 mb-8 bg-card-bg rounded-r-xl">
+              <blockquote className="font-serif text-lg md:text-xl italic text-brand-ink-muted mb-8 rounded-xl bg-brand-surface px-6 py-4">
                 {article.summary}
               </blockquote>
             )}
-            <div className="text-fg-muted leading-relaxed whitespace-pre-line font-light text-base md:text-lg">
-              {article.content || 'Konten artikel tidak tersedia.'}
-            </div>
+            {article.content && /<[a-z][\s\S]*>/i.test(article.content) ? (
+              <div
+                className="prose prose-stone max-w-none prose-headings:font-heading prose-headings:text-brand-ink prose-a:text-brand-orange-700 md:prose-lg"
+                // Same trust model as static pages: only CMS editors write this HTML.
+                dangerouslySetInnerHTML={{ __html: article.content }}
+              />
+            ) : (
+              <div className="text-brand-ink-muted leading-relaxed whitespace-pre-line font-light text-base md:text-lg">
+                {article.content || 'Konten artikel tidak tersedia.'}
+              </div>
+            )}
             {article.publishedAt && (
-              <div className="mt-12 pt-8 border-t border-card-border text-sm text-fg-muted/50">
+              <div className="mt-12 pt-8 border-t border-brand-surface-tint text-sm text-brand-ink-muted/50">
                 Dipublikasikan pada{' '}
                 {new Date(article.publishedAt).toLocaleDateString('id-ID', {
                   day: 'numeric',

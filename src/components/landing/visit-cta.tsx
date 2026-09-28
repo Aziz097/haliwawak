@@ -3,7 +3,7 @@ import { Clock, Ticket, ChevronRight } from 'lucide-react';
 
 export default function VisitCta() {
   return (
-    <section className="relative overflow-hidden bg-kiosk-accent-teal py-20 px-4">
+    <section className="relative overflow-hidden bg-brand-orange-500 py-20">
       <div className="page-container relative z-10 text-center text-white">
         <Ticket className="mx-auto mb-6 h-12 w-12 text-white/70" />
         <h2 className="font-heading text-3xl font-bold md:text-4xl">Rencanakan Kunjungan Anda</h2>
@@ -21,7 +21,7 @@ export default function VisitCta() {
         </div>
         <Link
           href="/kunjungi"
-          className="inline-flex items-center gap-2 rounded-xl bg-white px-8 py-3.5 font-bold text-kiosk-accent-teal shadow-lg transition-colors hover:bg-white/90"
+          className="inline-flex items-center gap-2 rounded-xl bg-white px-8 py-3.5 font-bold text-brand-orange-500 shadow-lg transition-colors hover:bg-white/90"
         >
           Informasi Lengkap <ChevronRight className="h-4 w-4" />
         </Link>

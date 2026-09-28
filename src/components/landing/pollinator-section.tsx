@@ -9,16 +9,16 @@ const POLLINATORS = [
 
 export default function PollinatorSection() {
   return (
-    <section className="relative overflow-hidden bg-kiosk-surface py-20 px-4">
+    <section className="relative overflow-hidden bg-brand-surface py-20">
       <div className="page-container relative z-10">
         <div className="mb-12 text-center">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-kiosk-accent-teal">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-brand-orange-500">
             Mengapa Ini Penting?
           </p>
-          <h2 className="font-heading text-3xl font-medium text-kiosk-ink md:text-4xl">
+          <h2 className="font-heading text-3xl font-medium text-brand-ink md:text-4xl">
             Peran Polinator dalam Ketahanan Pangan
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-kiosk-ink-muted">
+          <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-brand-ink-muted">
             Kupu-kupu bukan sekadar indah - mereka adalah agen penyerbukan kritis yang menjaga
             ekosistem pertanian kita tetap berjalan.
           </p>
@@ -26,16 +26,16 @@ export default function PollinatorSection() {
         <div className="grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-12">
           {POLLINATORS.map((p) => (
             <div key={p.label} className="flex flex-col items-center text-center group">
-              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-kiosk-accent-teal/30 bg-kiosk-accent-teal/10 transition-colors group-hover:bg-kiosk-accent-teal/20">
-                <p.icon className="h-7 w-7 text-kiosk-accent-teal" />
+              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-brand-orange-500/30 bg-brand-orange-500/10 transition-colors group-hover:bg-brand-orange-500/20">
+                <p.icon className="h-7 w-7 text-brand-orange-500" />
               </div>
-              <p className="font-heading text-lg font-semibold text-kiosk-ink">{p.label}</p>
-              <p className="mt-1 text-sm text-kiosk-ink-muted">{p.sub}</p>
+              <p className="font-heading text-lg font-semibold text-brand-ink">{p.label}</p>
+              <p className="mt-1 text-sm text-brand-ink-muted">{p.sub}</p>
             </div>
           ))}
         </div>
         <blockquote className="mx-auto mt-14 max-w-2xl text-center">
-          <p className="border-t border-kiosk-surface-tint pt-8 font-serif text-lg italic leading-relaxed text-kiosk-ink-muted md:text-xl">
+          <p className="border-t border-brand-surface-tint pt-8 font-serif text-lg italic leading-relaxed text-brand-ink-muted md:text-xl">
             “Kupu-kupu adalah agen penyerbukan yang tak tergantikan bagi ekosistem.”
           </p>
         </blockquote>

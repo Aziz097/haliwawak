@@ -12,7 +12,7 @@ const NAV_ITEMS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-kiosk-ink px-4 py-16 text-white/70">
+    <footer className="bg-brand-ink px-4 py-16 text-white/70">
       <div className="page-container">
         <div className="mb-12 grid grid-cols-1 gap-12 md:grid-cols-4">
           <div className="md:col-span-2">
@@ -44,7 +44,7 @@ export default function Footer() {
                   href={href}
                   className="flex items-center gap-2 transition-colors hover:text-white"
                 >
-                  <span className="h-1 w-1 rounded-full bg-kiosk-accent-amber" /> {label}
+                  <span className="h-1 w-1 rounded-full bg-brand-accent-amber" /> {label}
                 </Link>
               ))}
             </div>
@@ -55,11 +55,11 @@ export default function Footer() {
             </p>
             <div className="flex flex-col gap-4 text-sm">
               <p className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-kiosk-accent-amber" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent-amber" />
                 <span className="leading-relaxed">Jl. Pugung Raharjo, Lampung Timur 34192</span>
               </p>
               <p className="flex items-center gap-3">
-                <Phone className="h-4 w-4 shrink-0 text-kiosk-accent-amber" /> (0725) 123-456
+                <Phone className="h-4 w-4 shrink-0 text-brand-accent-amber" /> (0725) 123-456
               </p>
             </div>
           </div>

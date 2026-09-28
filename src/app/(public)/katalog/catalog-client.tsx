@@ -5,38 +5,14 @@ import Link from 'next/link';
 import { Bug, Search, ImageOff } from 'lucide-react';
 import PublicImage from '@/components/shared/public-image';
 import type { PublicSpeciesListItem } from '@/lib/public-data';
-
-const FAMILIES = ['Semua', 'Nymphalidae', 'Papilionidae', 'Pieridae', 'Hesperidae'];
-
-const IUCN_BADGE: Record<string, { color: string; bg: string }> = {
-  'Least Concern': { color: '#065F46', bg: '#D1FAE5' },
-  'Near Threatened': { color: '#92400E', bg: '#FEF3C7' },
-  Vulnerable: { color: '#C2410C', bg: '#FFEDD5' },
-  Endangered: { color: '#991B1B', bg: '#FEE2E2' },
-  'Critically Endangered': { color: '#7C2D12', bg: '#FEF2F2' },
-};
-
-const IUCN_ABBR: Record<string, string> = {
-  'Least Concern': 'LC',
-  'Near Threatened': 'NT',
-  Vulnerable: 'VU',
-  Endangered: 'EN',
-  'Critically Endangered': 'CR',
-};
-
-function slugify(s: string, id: number) {
-  return (
-    s
-      ?.toLowerCase()
-      .replace(/[^a-z0-9\s-]/g, '')
-      .trim()
-      .replace(/\s+/g, '-') || String(id)
-  );
-}
+import { slugify } from '@/lib/utils';
+import IucnBadge from '@/components/shared/iucn-badge';
+import { Input } from '@/components/ui/input';
 
 export default function CatalogClient({ species }: { species: PublicSpeciesListItem[] }) {
   const [search, setSearch] = useState('');
   const [family, setFamily] = useState('Semua');
+  const families = ['Semua', ...new Set(species.map((s) => s.family).filter(Boolean))];
 
   const filtered = species.filter((s) => {
     const matchSearch =
@@ -49,28 +25,30 @@ export default function CatalogClient({ species }: { species: PublicSpeciesListI
 
   return (
     <div>
-      <div className="flex flex-col sm:flex-row gap-4 mb-8">
-        <div className="relative flex-1">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-fg-muted" />
-          <input
-            type="text"
+      <div className="mb-8">
+        <div className="relative">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-ink-muted" />
+          <Input
+            type="search"
+            aria-label="Cari spesies"
             placeholder="Cari spesies..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-11 pr-4 py-3 rounded-xl border border-card-border bg-card-bg text-fg focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+            className="py-3 pl-11"
           />
         </div>
       </div>
 
       <div className="flex flex-wrap gap-2 mb-8">
-        {FAMILIES.map((f) => (
+        {families.map((f) => (
           <button
             key={f}
             onClick={() => setFamily(f)}
-            className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
+            aria-pressed={family === f}
+            className={`min-h-11 px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
               family === f
-                ? 'bg-primary text-white'
-                : 'bg-card-bg border border-card-border text-fg-muted hover:border-primary/30'
+                ? 'bg-brand-orange-500 text-white'
+                : 'bg-brand-surface border border-brand-surface-tint text-brand-ink-muted hover:border-brand-orange-500/30'
             }`}
           >
             {f}
@@ -80,22 +58,20 @@ export default function CatalogClient({ species }: { species: PublicSpeciesListI
 
       {filtered.length === 0 ? (
         <div className="text-center py-20">
-          <Bug className="w-12 h-12 text-fg-muted mx-auto mb-4" />
-          <p className="text-fg-muted text-lg">Tidak ada spesies ditemukan</p>
+          <Bug className="w-12 h-12 text-brand-ink-muted mx-auto mb-4" />
+          <p className="text-brand-ink-muted text-lg">Tidak ada spesies ditemukan</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((s) => {
             const href = `/katalog/${s.slug || slugify(s.commonName, s.id)}`;
-            const iucnStatus = s.iucnStatus;
-            const badge = iucnStatus ? IUCN_BADGE[iucnStatus] : null;
             return (
               <Link
                 key={s.id}
                 href={href}
-                className="group bg-card-bg border border-card-border rounded-2xl overflow-hidden hover:border-primary/30 hover:shadow-lg transition-all"
+                className="group bg-brand-surface border border-brand-surface-tint rounded-2xl overflow-hidden hover:border-brand-orange-500/30 hover:shadow-lg transition-all"
               >
-                <div className="aspect-[4/3] bg-primary-light relative">
+                <div className="aspect-[4/3] bg-brand-orange-100 relative">
                   {s.primaryPhotoUrl ? (
                     <PublicImage
                       src={s.primaryPhotoUrl}
@@ -106,25 +82,20 @@ export default function CatalogClient({ species }: { species: PublicSpeciesListI
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
-                      <ImageOff className="w-10 h-10 text-primary/30" />
+                      <ImageOff className="w-10 h-10 text-brand-orange-500/30" />
                     </div>
                   )}
-                  {badge && (
-                    <span
-                      className="absolute top-3 right-3 text-xs font-semibold px-2.5 py-1 rounded-md"
-                      style={{ color: badge.color, background: badge.bg }}
-                    >
-                      {iucnStatus ? IUCN_ABBR[iucnStatus] || iucnStatus : null}
-                    </span>
+                  {s.iucnStatus && (
+                    <IucnBadge status={s.iucnStatus} className="absolute right-3 top-3" />
                   )}
                 </div>
                 <div className="p-5">
-                  <h3 className="font-heading font-bold text-fg text-xl mb-1 group-hover:text-primary transition-colors">
+                  <h3 className="font-heading font-bold text-brand-ink text-xl mb-1 group-hover:text-brand-orange-500 transition-colors">
                     {s.commonName}
                   </h3>
-                  <p className="text-fg-muted italic text-sm mb-3">{s.scientificName}</p>
+                  <p className="text-brand-ink-muted italic text-sm mb-3">{s.scientificName}</p>
                   {s.family && (
-                    <span className="inline-block text-xs font-medium text-accent-warm bg-accent-warm/10 px-2 py-1 rounded">
+                    <span className="inline-block text-xs font-medium text-brand-accent-amber bg-brand-accent-amber/10 px-2 py-1 rounded">
                       {s.family}
                     </span>
                   )}

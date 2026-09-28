@@ -8,7 +8,6 @@ import FeaturedSpecies from '@/components/landing/featured-species';
 import PollinatorSection from '@/components/landing/pollinator-section';
 import LatestArticles from '@/components/landing/latest-articles';
 import VisitCta from '@/components/landing/visit-cta';
-import Footer from '@/components/landing/footer';
 
 export default async function HomePage() {
   const [activeArticles, allSpecies] = await Promise.all([getPublicArticles(), getPublicSpecies()]);
@@ -27,7 +26,6 @@ export default async function HomePage() {
       <PollinatorSection />
       <LatestArticles articles={activeArticles} />
       <VisitCta />
-      <Footer />
     </>
   );
 }

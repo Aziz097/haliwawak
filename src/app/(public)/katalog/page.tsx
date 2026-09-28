@@ -7,12 +7,14 @@ export default async function KatalogPage() {
   const allSpecies = await getPublicSpecies();
 
   return (
-    <main className="min-h-screen bg-bg">
+    <main className="min-h-screen bg-brand-bg">
       <div className="page-container py-12">
         <div className="mb-10">
           <p className="section-kicker mb-2">Ensiklopedia Spesies</p>
-          <h1 className="font-heading text-4xl md:text-5xl font-bold text-fg">Katalog Kupu-kupu</h1>
-          <p className="text-fg-muted mt-3 max-w-xl">
+          <h1 className="font-heading text-4xl md:text-5xl font-bold text-brand-ink">
+            Katalog Kupu-kupu
+          </h1>
+          <p className="text-brand-ink-muted mt-3 max-w-xl">
             Seluruh spesies Lepidoptera yang terdokumentasi di Situs Purbakala Pugung Raharjo.
           </p>
         </div>

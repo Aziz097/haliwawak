@@ -27,10 +27,12 @@
  * `false`; here it is wired to the real value.
  */
 
+import { useMemo } from 'react';
 import { useKioskNavigation } from '../kiosk/navigation/useKioskNavigation';
 import { useIdleTimer } from '../kiosk/hooks/useIdleTimer';
-import { useSpeciesData } from '../kiosk/hooks/useSpeciesData';
 import { IDLE_TIMEOUT_MS } from '../kiosk/kiosk-theme/motion';
+import { STATIC_SPECIES } from '../kiosk/content/staticSpecies';
+import { enrichSpeciesPhotos } from '../kiosk/content/speciesPhotos';
 import { LanguageProvider } from '../kiosk/language';
 import KioskOrientationGuard from '../kiosk/components/KioskOrientationGuard';
 import ScreenShell from './components/ScreenShell';
@@ -38,10 +40,8 @@ import ScreenShell from './components/ScreenShell';
 export default function ScreenPage() {
   const { state, go, back, home, start, resetIdle, canGoBack, nextScreen } = useKioskNavigation();
 
-  // Published species from /api/kiosk/species, with the static list as the
-  // documented fallback. The hook memoizes its own state, so the array identity
-  // is stable between fetches.
-  const { species, usedFallback } = useSpeciesData();
+  // Hard-coded curated species matching /kiosk (guarantees top/underside photos)
+  const species = useMemo(() => enrichSpeciesPhotos(STATIC_SPECIES), []);
 
   // Arm the inactivity timer only when away from the idle screen; on timeout it
   // returns to IDLE and clears transient navigation state (Req 4.1, 4.2).
@@ -65,7 +65,7 @@ export default function ScreenPage() {
           species={species}
           canGoBack={canGoBack}
           hasNext={nextScreen !== null}
-          usedFallback={usedFallback}
+          usedFallback={false}
           onStart={handleStart}
           onSelectTile={go}
           onBack={back}

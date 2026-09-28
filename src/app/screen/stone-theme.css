@@ -1,0 +1,76 @@
+/*
+ * "Batu & Sayap" - the dark theme for /screen.
+ *
+ * Andesite-stone canvas (the megaliths), warm off-white ink, brighter orange
+ * accent. Applied by re-pointing the colour tokens, so every shared kiosk
+ * component (cards, galleries, modals) turns dark without being copied.
+ *
+ * Scope: `:root:has([data-screen-theme='stone'])` - the rules exist only while
+ * the /screen shell is mounted. /kiosk never renders that attribute, so it is
+ * untouched. The selector sits on :root (not on the shell) because Radix
+ * dialogs portal into <body>, outside the shell.
+ *
+ * Contrast (WCAG AA): ink #f3eee9 on #1b1917 ≈ 15:1; ink-muted #c7bbb1 ≈ 9:1;
+ * dark text #1b1917 on accent #fb923c ≈ 7.8:1. Orange fills therefore carry
+ * DARK text here (`--color-kiosk-on-green`), the opposite of the light theme.
+ */
+:root:has([data-screen-theme='stone']) {
+  --stone-900: #141211;
+  --stone-850: #1b1917;
+  --stone-800: #231f1d;
+  --stone-700: #2d2926;
+  --stone-600: #3a342f;
+  --stone-500: #4b433c;
+
+  --color-kiosk-bg: var(--stone-850);
+  --color-kiosk-surface: var(--stone-800);
+  --color-kiosk-surface-tint: var(--stone-700);
+  --color-kiosk-orange-50: var(--stone-800);
+  --color-kiosk-orange-100: var(--stone-600);
+  --color-kiosk-orange-200: var(--stone-500);
+  --color-kiosk-orange-300: #fdba74;
+  --color-kiosk-orange-400: #fb923c;
+  --color-kiosk-orange-500: #fb923c;
+  --color-kiosk-orange-600: #f97316;
+  --color-kiosk-orange-700: #fb923c;
+  --color-kiosk-orange-800: #fdba74;
+  --color-kiosk-orange-900: #fed7aa;
+  --color-kiosk-ink: #f3eee9;
+  --color-kiosk-ink-muted: #c7bbb1;
+  --color-kiosk-on-green: var(--stone-850);
+  --color-kiosk-accent-amber: #fbbf24;
+  --color-kiosk-accent-teal: #fb923c;
+
+  /* /screen's own chrome uses the brand-* names */
+  --color-brand-bg: var(--stone-850);
+  --color-brand-surface: var(--stone-800);
+  --color-brand-surface-tint: var(--stone-700);
+  --color-brand-orange-100: var(--stone-600);
+  --color-brand-orange-200: var(--stone-500);
+  --color-brand-orange-300: #fdba74;
+  --color-brand-orange-500: #fb923c;
+  --color-brand-orange-600: #f97316;
+  --color-brand-orange-700: #fb923c;
+  --color-brand-orange-800: #fdba74;
+  --color-brand-ink: #f3eee9;
+  --color-brand-ink-muted: #c7bbb1;
+
+  /* White cards and photo frames in shared components become stone panels.
+     Text that must stay white on photos is pinned to #fff in the /screen copies. */
+  --color-white: var(--stone-700);
+
+  /* One sans family: display headings are Plus Jakarta Sans, not the serif.
+     Point at next/font's variable (--font-jakarta, set on <html> in the root
+     layout); the literal 'Plus Jakarta Sans' name in globals.css does not match
+     the family name next/font generates, so it silently falls back. */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-sans);
+
+  background-color: var(--stone-850);
+  color-scheme: dark;
+}
+
+/* Dialog scrims in shared components use ink/40-55, which is light here. */
+:root:has([data-screen-theme='stone']) :is(.bg-kiosk-ink\/40, .bg-kiosk-ink\/55) {
+  background-color: rgb(12 11 10 / 0.72);
+}

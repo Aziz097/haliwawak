@@ -1,52 +1,44 @@
 'use client';
 
 /**
- * ScreenNavControls - the slim footer for the /screen surface.
+ * ScreenNavControls - slim footer for /screen with story progress.
  *
- * Behaviour is identical to the kiosk `NavControls`:
- * - Back is hidden (not disabled) when there is no history.
- * - Forward is hidden when there is no successor screen.
- * - Home is always available.
+ * Behaviour is the same as the /kiosk NavControls: Back hides (not disables)
+ * without history, Next hides at the end of the flow, Home is always there.
+ * Added: a 10-segment progress bar with "Cerita N dari 10", and the Next
+ * button names where it goes ("Lanjut: Metamorfosis"), so a group knows how
+ * much story is left and what comes next.
  *
- * Only the box got smaller. `py-2` → `py-0`, `border-t-2` → `border-t`, the
- * upward drop shadow is gone, the icon medallion and label stepped down a
- * notch. The buttons themselves keep `min-h-[clamp(44px,4.8vh,52px)]` - 52px at
- * 1080p (owner decision; SRS Req 1.4 says 64px, WCAG floor is 44px) - so they, not
- * the padding, set the bar height.
- *
- * The height formula is deliberately the same expression as ScreenTopBar's
- * language button, so the two bars stay exactly equal at every viewport height.
- * A fixed 52px here would match the header only on a display at least ~1083px
- * tall; below that the header shrinks with `6vh` and a fixed footer would not.
+ * White text sits only on orange-700 (TEXT_PAIRINGS contrast rule). Buttons
+ * keep `min-h-[clamp(44px,4.8vh,52px)]`, the same expression as the header's
+ * language toggle, so both bars stay equal at every height.
  */
 
 import { ChevronLeft, ChevronRight, Home } from 'lucide-react';
 
+import { SCREEN_FLOW, SITE_MAP_TILES, type Screen } from '../../kiosk/navigation/screens';
 import { useLang } from '../../kiosk/language';
 
 export interface ScreenNavControlsProps {
-  /** Whether there is history to go back to; back is hidden when false. */
+  /** The screen currently displayed (drives progress and the Next label). */
+  current: Screen;
   canGoBack: boolean;
-  /** Whether a successor screen exists; forward is hidden when false. */
   hasNext: boolean;
-  /** Navigate to the previous screen (pop history). */
   onBack: () => void;
-  /** Navigate home to the Site Map. */
   onHome: () => void;
-  /** Navigate forward to the successor screen. */
   onForward: () => void;
 }
 
-const BUTTON_SIZE = 'min-h-[clamp(44px,4.8vh,52px)] min-w-[clamp(44px,4.8vh,52px)]';
+const LABELS: Partial<Record<Screen, { id: string; en: string }>> = {
+  SITE_MAP: { id: 'Peta Situs', en: 'Site Map' },
+  ...Object.fromEntries(SITE_MAP_TILES.map((tile) => [tile.screen, tile.label])),
+};
 
-const BUTTON_BASE = `group flex ${BUTTON_SIZE} items-center justify-center rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] focus-visible:outline focus-visible:outline-4 focus-visible:outline-brand-orange-300 active:scale-[0.98]`;
-
-/** Icon medallion inside each control, one step smaller than the kiosk's. */
-const ICON_CIRCLE = 'h-[clamp(1.75rem,3.4vh,2.25rem)] w-[clamp(1.75rem,3.4vh,2.25rem)]';
-
-const LABEL = 'text-[clamp(0.8125rem,1.1vw,0.9375rem)] font-semibold';
+const BUTTON =
+  'group flex min-h-[clamp(44px,4.8vh,52px)] items-center gap-2 rounded-full px-5 text-[clamp(1rem,1.15vw,1.2rem)] font-bold transition-colors focus-visible:outline focus-visible:outline-4 focus-visible:outline-brand-orange-300 active:scale-[0.98]';
 
 export default function ScreenNavControls({
+  current,
   canGoBack,
   hasNext,
   onBack,
@@ -54,68 +46,82 @@ export default function ScreenNavControls({
   onForward,
 }: ScreenNavControlsProps) {
   const { lang } = useLang();
+  const index = SCREEN_FLOW.indexOf(current);
+  const next = index >= 0 ? SCREEN_FLOW[index + 1] : undefined;
+  const nextLabel = next ? LABELS[next]?.[lang] : undefined;
   const L = {
     back: lang === 'id' ? 'Kembali' : 'Back',
     home: lang === 'id' ? 'Beranda' : 'Home',
     next: lang === 'id' ? 'Lanjut' : 'Next',
+    step:
+      lang === 'id'
+        ? `Cerita ${index + 1} dari ${SCREEN_FLOW.length}`
+        : `Story ${index + 1} of ${SCREEN_FLOW.length}`,
   };
 
   return (
     <nav
       aria-label="Navigasi kios / Kiosk navigation"
-      className="flex shrink-0 items-center justify-between gap-3 border-t border-brand-orange-200 bg-brand-surface px-[clamp(0.75rem,1.6vw,1.25rem)]"
+      className="flex shrink-0 items-center gap-[clamp(0.75rem,1.6vw,1.5rem)] border-t border-brand-orange-200 bg-brand-surface px-[clamp(0.75rem,1.6vw,1.5rem)] py-[0.4rem]"
     >
-      {/* Back - hidden when there is no history */}
-      <div className="flex flex-1 justify-start">
+      <div className="flex shrink-0 items-center gap-3">
+        <button
+          type="button"
+          onClick={onHome}
+          aria-label={L.home}
+          className={`${BUTTON} bg-brand-orange-700 text-white hover:bg-brand-orange-800`}
+        >
+          <Home className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+          {L.home}
+        </button>
         {canGoBack && (
           <button
             type="button"
             onClick={onBack}
             aria-label={L.back}
-            className={`${BUTTON_BASE} gap-2 bg-brand-surface-tint/80 pl-1.5 pr-4 text-brand-ink ring-1 ring-brand-orange-200 hover:bg-brand-orange-100`}
+            className={`${BUTTON} bg-brand-surface-tint text-brand-ink ring-1 ring-brand-orange-200 hover:bg-brand-orange-100`}
           >
-            <span
-              className={`flex ${ICON_CIRCLE} items-center justify-center rounded-full bg-white/50 transition-transform duration-500 group-hover:-translate-x-1`}
-            >
-              <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
-            </span>
-            <span className={LABEL}>{L.back}</span>
+            <ChevronLeft
+              className="h-5 w-5 transition-transform group-hover:-translate-x-0.5"
+              aria-hidden="true"
+            />
+            {L.back}
           </button>
         )}
       </div>
 
-      {/* Home - always available */}
-      <div className="flex flex-1 justify-center">
-        <button
-          type="button"
-          onClick={onHome}
-          aria-label={L.home}
-          className={`${BUTTON_BASE} gap-2 bg-brand-orange-700 pl-1.5 pr-4 text-white hover:bg-brand-orange-800`}
-        >
-          <span
-            className={`flex ${ICON_CIRCLE} items-center justify-center rounded-full bg-white/15 transition-transform duration-500 group-hover:rotate-12`}
-          >
-            <Home className="h-4 w-4" strokeWidth={1.75} />
-          </span>
-          <span className={LABEL}>{L.home}</span>
-        </button>
+      {/* Story progress */}
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5" aria-label={L.step}>
+        {index >= 0 && (
+          <>
+            <div className="grid grid-cols-10 gap-1.5" aria-hidden="true">
+              {SCREEN_FLOW.map((s, i) => (
+                <i
+                  key={s}
+                  className={`h-1.5 rounded-full ${i <= index ? 'bg-brand-orange-600' : 'bg-brand-orange-200'}`}
+                />
+              ))}
+            </div>
+            <span className="text-[clamp(0.95rem,1vw,1.1rem)] font-semibold text-brand-ink-muted">
+              {L.step}
+            </span>
+          </>
+        )}
       </div>
 
-      {/* Forward - hidden when there is no successor screen */}
-      <div className="flex flex-1 justify-end">
+      <div className="flex shrink-0 justify-end">
         {hasNext && (
           <button
             type="button"
             onClick={onForward}
-            aria-label={L.next}
-            className={`${BUTTON_BASE} gap-2 bg-brand-orange-600 pl-4 pr-1.5 text-white hover:bg-brand-orange-700`}
+            aria-label={nextLabel ? `${L.next}: ${nextLabel}` : L.next}
+            className={`${BUTTON} bg-brand-orange-700 pr-4 text-white hover:bg-brand-orange-800`}
           >
-            <span className={LABEL}>{L.next}</span>
-            <span
-              className={`flex ${ICON_CIRCLE} items-center justify-center rounded-full bg-white/15 transition-transform duration-500 group-hover:translate-x-1`}
-            >
-              <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
-            </span>
+            {nextLabel ? `${L.next}: ${nextLabel}` : L.next}
+            <ChevronRight
+              className="h-5 w-5 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </button>
         )}
       </div>

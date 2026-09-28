@@ -19,10 +19,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     .then((r) => r[0]);
 
   return (
-    <div className="min-h-screen flex bg-kiosk-bg">
+    <div className="min-h-screen flex bg-brand-bg">
       <AdminSidebar user={user} />
-      <div className="flex-1 ml-[260px] min-h-screen">
-        <main className="p-3 md:p-8 max-w-[1200px] text-kiosk-ink">{children}</main>
+      <div className="min-h-screen min-w-0 flex-1 pt-14 transition-[margin] duration-300 md:ml-[260px] md:pt-0 md:peer-data-[collapsed=true]:ml-[72px]">
+        <main className="mx-auto max-w-[1200px] p-3 text-brand-ink md:p-8">{children}</main>
       </div>
       <ToastContainer />
     </div>

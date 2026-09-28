@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Save, Plus, Check } from 'lucide-react';
+import { Input } from '@/components/ui/input';
 
 type TabGroup = 'umum' | 'seo' | 'kiosk' | 'backup';
 
@@ -97,7 +98,7 @@ export default function AdminSettingsPage() {
     setShowAddForm(false);
   };
 
-  if (loading) return <p className="text-kiosk-ink-muted">Memuat...</p>;
+  if (loading) return <p className="text-brand-ink-muted">Memuat...</p>;
 
   const tabSettings = settings.filter((s) => s.group === activeTab);
 
@@ -111,18 +112,18 @@ export default function AdminSettingsPage() {
       )}
 
       <div className="flex items-center justify-between mb-6">
-        <h1 className="font-heading text-2xl font-bold text-kiosk-ink">Pengaturan</h1>
+        <h1 className="font-heading text-2xl font-bold text-brand-ink">Pengaturan</h1>
       </div>
 
-      <div className="flex gap-1 bg-white border border-kiosk-orange-100 rounded-[1.618rem] p-1 mb-6">
+      <div className="flex gap-1 bg-white border border-brand-orange-100 rounded-[1.618rem] p-1 mb-6">
         {TABS.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
             className={`px-4 py-2 rounded-[1rem] text-sm font-medium transition-all ${
               activeTab === tab.key
-                ? 'bg-kiosk-orange-600 text-white shadow-sm'
-                : 'text-kiosk-ink-muted hover:bg-kiosk-bg'
+                ? 'bg-brand-orange-600 text-white shadow-sm'
+                : 'text-brand-ink-muted hover:bg-brand-bg'
             }`}
           >
             {tab.label}
@@ -130,33 +131,37 @@ export default function AdminSettingsPage() {
         ))}
       </div>
 
-      <div className="bg-white border border-kiosk-orange-100 rounded-[1.618rem] p-6">
+      <div className="bg-white border border-brand-orange-100 rounded-[1.618rem] p-6">
         {tabSettings.length === 0 && !showAddForm ? (
-          <p className="text-kiosk-ink-muted text-center py-8">
+          <p className="text-brand-ink-muted text-center py-8">
             Belum ada pengaturan untuk tab ini.
           </p>
         ) : (
           <div className="space-y-5">
             {tabSettings.map((s) => (
               <div key={s.id || s.key}>
-                <label className="block text-sm font-medium text-kiosk-ink mb-1.5">
+                <label
+                  htmlFor={`setting-${s.id}`}
+                  className="block text-sm font-medium text-brand-ink mb-1.5"
+                >
                   {s.key.replace(/_/g, ' ')}
                 </label>
                 {KEY_DESCRIPTIONS[s.key] && (
-                  <p className="text-xs text-kiosk-ink-muted mb-1.5">{KEY_DESCRIPTIONS[s.key]}</p>
+                  <p className="text-xs text-brand-ink-muted mb-1.5">{KEY_DESCRIPTIONS[s.key]}</p>
                 )}
                 {isLongField(s.key) ? (
                   <textarea
+                    id={`setting-${s.id}`}
                     value={s.value || ''}
                     onChange={(e) => updateSetting(s.id, e.target.value)}
                     rows={3}
-                    className="w-full px-4 py-2.5 bg-kiosk-bg border border-kiosk-orange-100 rounded-[1rem] text-sm focus:outline-none focus:border-kiosk-orange-600 focus:ring-1 focus:ring-kiosk-orange-600 resize-y"
+                    className="w-full px-4 py-2.5 bg-brand-bg border border-brand-orange-100 rounded-[1rem] text-sm focus:outline-none focus:border-brand-orange-600 focus:ring-1 focus:ring-brand-orange-600 resize-y"
                   />
                 ) : (
-                  <input
+                  <Input
+                    id={`setting-${s.id}`}
                     value={s.value || ''}
                     onChange={(e) => updateSetting(s.id, e.target.value)}
-                    className="w-full px-4 py-2.5 bg-kiosk-bg border border-kiosk-orange-100 rounded-[1rem] text-sm focus:outline-none focus:border-kiosk-orange-600 focus:ring-1 focus:ring-kiosk-orange-600"
                   />
                 )}
               </div>
@@ -165,36 +170,47 @@ export default function AdminSettingsPage() {
         )}
 
         {showAddForm && (
-          <div className="mt-5 pt-5 border-t border-kiosk-orange-100">
-            <h3 className="text-xs font-bold text-kiosk-orange-600 uppercase tracking-wider mb-3">
+          <div className="mt-5 pt-5 border-t border-brand-orange-100">
+            <h3 className="text-xs font-bold text-brand-orange-600 uppercase tracking-wider mb-3">
               Tambah Pengaturan Baru
             </h3>
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-kiosk-ink-muted mb-1">Key</label>
-                <input
+                <label
+                  htmlFor="setting-1"
+                  className="block text-xs font-medium text-brand-ink-muted mb-1"
+                >
+                  Key
+                </label>
+                <Input
+                  id="setting-1"
                   value={newKey}
                   onChange={(e) => setNewKey(e.target.value)}
                   placeholder="contoh: site_tagline"
-                  className="w-full px-4 py-2.5 bg-kiosk-bg border border-kiosk-orange-100 rounded-[1rem] text-sm focus:outline-none focus:border-kiosk-orange-600 focus:ring-1 focus:ring-kiosk-orange-600"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-kiosk-ink-muted mb-1">Value</label>
+                <label
+                  htmlFor="setting-new-value"
+                  className="block text-xs font-medium text-brand-ink-muted mb-1"
+                >
+                  Value
+                </label>
                 {isLongField(newKey) ? (
                   <textarea
+                    id="setting-new-value"
                     value={newValue}
                     onChange={(e) => setNewValue(e.target.value)}
                     rows={3}
                     placeholder="Nilai pengaturan"
-                    className="w-full px-4 py-2.5 bg-kiosk-bg border border-kiosk-orange-100 rounded-[1rem] text-sm focus:outline-none focus:border-kiosk-orange-600 focus:ring-1 focus:ring-kiosk-orange-600 resize-y"
+                    className="w-full px-4 py-2.5 bg-brand-bg border border-brand-orange-100 rounded-[1rem] text-sm focus:outline-none focus:border-brand-orange-600 focus:ring-1 focus:ring-brand-orange-600 resize-y"
                   />
                 ) : (
-                  <input
+                  <Input
+                    id="setting-new-value"
                     value={newValue}
                     onChange={(e) => setNewValue(e.target.value)}
                     placeholder="Nilai pengaturan"
-                    className="w-full px-4 py-2.5 bg-kiosk-bg border border-kiosk-orange-100 rounded-[1rem] text-sm focus:outline-none focus:border-kiosk-orange-600 focus:ring-1 focus:ring-kiosk-orange-600"
                   />
                 )}
               </div>
@@ -205,13 +221,13 @@ export default function AdminSettingsPage() {
                     setNewKey('');
                     setNewValue('');
                   }}
-                  className="px-4 py-2 rounded-[1rem] text-sm text-kiosk-ink-muted hover:bg-kiosk-bg transition-colors"
+                  className="px-4 py-2 rounded-[1rem] text-sm text-brand-ink-muted hover:bg-brand-bg transition-colors"
                 >
                   Batal
                 </button>
                 <button
                   onClick={handleAdd}
-                  className="flex items-center gap-1.5 bg-kiosk-orange-600 hover:bg-kiosk-orange-700 text-white px-4 py-2 rounded-[1rem] text-sm font-bold transition-all"
+                  className="flex items-center gap-1.5 bg-brand-orange-600 hover:bg-brand-orange-700 text-white px-4 py-2 rounded-[1rem] text-sm font-bold transition-all"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Tambah
@@ -225,7 +241,7 @@ export default function AdminSettingsPage() {
       <div className="flex items-center justify-between mt-6">
         <button
           onClick={() => setShowAddForm(true)}
-          className="flex items-center gap-1.5 text-sm font-medium text-kiosk-orange-600 hover:underline"
+          className="flex items-center gap-1.5 text-sm font-medium text-brand-orange-600 hover:underline"
         >
           <Plus className="w-4 h-4" />
           Tambah Pengaturan
@@ -233,7 +249,7 @@ export default function AdminSettingsPage() {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="flex items-center gap-2 bg-kiosk-orange-600 hover:bg-kiosk-orange-700 text-white px-6 py-3 rounded-[1rem] font-bold text-sm transition-all disabled:opacity-50"
+          className="flex items-center gap-2 bg-brand-orange-600 hover:bg-brand-orange-700 text-white px-6 py-3 rounded-[1rem] font-bold text-sm transition-all disabled:opacity-50"
         >
           <Save className="w-4 h-4" />
           {saving ? 'Menyimpan...' : 'Simpan Pengaturan'}

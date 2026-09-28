@@ -106,15 +106,15 @@ export default function RichTextEditor({ content, onChange }: RichTextEditorProp
     <button
       type="button"
       onClick={onClick}
-      className={`p-2 rounded-[1rem] transition-colors ${active ? 'bg-kiosk-orange-600 text-white' : 'text-kiosk-ink-muted hover:bg-kiosk-orange-50'}`}
+      className={`p-2 rounded-[1rem] transition-colors ${active ? 'bg-brand-orange-600 text-white' : 'text-brand-ink-muted hover:bg-brand-orange-50'}`}
     >
       {children}
     </button>
   );
 
   return (
-    <div className="border border-kiosk-orange-100 rounded-[1.618rem] overflow-hidden bg-white">
-      <div className="flex flex-wrap gap-1 p-2 border-b border-kiosk-orange-100 bg-kiosk-bg">
+    <div className="border border-brand-orange-100 rounded-[1.618rem] overflow-hidden bg-white">
+      <div className="flex flex-wrap gap-1 p-2 border-b border-brand-orange-100 bg-brand-bg">
         <ToolButton
           onClick={() => editor.chain().focus().toggleBold().run()}
           active={editor.isActive('bold')}
@@ -127,7 +127,7 @@ export default function RichTextEditor({ content, onChange }: RichTextEditorProp
         >
           <Italic className="w-4 h-4" />
         </ToolButton>
-        <span className="w-px h-6 bg-kiosk-orange-100 mx-1 self-center" />
+        <span className="w-px h-6 bg-brand-orange-100 mx-1 self-center" />
         <ToolButton
           onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
           active={editor.isActive('heading', { level: 1 })}
@@ -146,7 +146,7 @@ export default function RichTextEditor({ content, onChange }: RichTextEditorProp
         >
           <Heading3 className="w-4 h-4" />
         </ToolButton>
-        <span className="w-px h-6 bg-kiosk-orange-100 mx-1 self-center" />
+        <span className="w-px h-6 bg-brand-orange-100 mx-1 self-center" />
         <ToolButton
           onClick={() => editor.chain().focus().toggleBulletList().run()}
           active={editor.isActive('bulletList')}
@@ -165,18 +165,18 @@ export default function RichTextEditor({ content, onChange }: RichTextEditorProp
         >
           <Quote className="w-4 h-4" />
         </ToolButton>
-        <span className="w-px h-6 bg-kiosk-orange-100 mx-1 self-center" />
+        <span className="w-px h-6 bg-brand-orange-100 mx-1 self-center" />
         <div className="relative">
           <ToolButton onClick={() => setShowImageModal(!showImageModal)} active={showImageModal}>
             <ImagePlus className="w-4 h-4" />
           </ToolButton>
           {showImageModal && (
-            <div className="absolute top-full left-0 mt-2 z-50 bg-white rounded-[1.618rem] border border-kiosk-orange-100 shadow-lg w-72 p-3">
+            <div className="absolute top-full left-0 mt-2 z-50 bg-white rounded-[1.618rem] border border-brand-orange-100 shadow-lg w-72 p-3">
               <div className="flex gap-1 mb-3">
                 <button
                   type="button"
                   onClick={() => setActiveTab('upload')}
-                  className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-sm rounded-[1rem] transition-colors ${activeTab === 'upload' ? 'bg-kiosk-orange-600 text-white' : 'text-kiosk-ink-muted hover:bg-kiosk-orange-50'}`}
+                  className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-sm rounded-[1rem] transition-colors ${activeTab === 'upload' ? 'bg-brand-orange-600 text-white' : 'text-brand-ink-muted hover:bg-brand-orange-50'}`}
                 >
                   <Upload className="w-3.5 h-3.5" />
                   Upload File
@@ -184,7 +184,7 @@ export default function RichTextEditor({ content, onChange }: RichTextEditorProp
                 <button
                   type="button"
                   onClick={() => setActiveTab('url')}
-                  className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-sm rounded-[1rem] transition-colors ${activeTab === 'url' ? 'bg-kiosk-orange-600 text-white' : 'text-kiosk-ink-muted hover:bg-kiosk-orange-50'}`}
+                  className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-sm rounded-[1rem] transition-colors ${activeTab === 'url' ? 'bg-brand-orange-600 text-white' : 'text-brand-ink-muted hover:bg-brand-orange-50'}`}
                 >
                   <LinkIcon className="w-3.5 h-3.5" />
                   Insert URL
@@ -195,7 +195,7 @@ export default function RichTextEditor({ content, onChange }: RichTextEditorProp
                   type="button"
                   disabled={uploading}
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-full px-3 py-2 text-sm border-2 border-dashed border-kiosk-orange-200 rounded-[1rem] text-kiosk-ink-muted hover:border-kiosk-orange-600 hover:text-kiosk-orange-600 hover:bg-kiosk-orange-50 transition-colors disabled:opacity-50"
+                  className="w-full px-3 py-2 text-sm border-2 border-dashed border-brand-orange-200 rounded-[1rem] text-brand-ink-muted hover:border-brand-orange-600 hover:text-brand-orange-600 hover:bg-brand-orange-50 transition-colors disabled:opacity-50"
                 >
                   {uploading ? 'Uploading...' : 'Click to select an image'}
                 </button>
@@ -206,14 +206,14 @@ export default function RichTextEditor({ content, onChange }: RichTextEditorProp
                     placeholder="https://example.com/image.jpg"
                     value={imageUrl}
                     onChange={(e) => setImageUrl(e.target.value)}
-                    className="flex-1 px-3 py-1.5 text-sm bg-kiosk-bg border border-kiosk-orange-100 rounded-[1rem] text-kiosk-ink focus:outline-none focus:border-kiosk-orange-600 focus:ring-1 focus:ring-kiosk-orange-600 transition-all placeholder:text-kiosk-ink-muted"
+                    className="flex-1 px-3 py-1.5 text-sm bg-brand-bg border border-brand-orange-100 rounded-[1rem] text-brand-ink focus:outline-none focus:border-brand-orange-600 focus:ring-1 focus:ring-brand-orange-600 transition-all placeholder:text-brand-ink-muted"
                     onKeyDown={(e) => e.key === 'Enter' && insertImage(imageUrl)}
                   />
                   <button
                     type="button"
                     onClick={() => insertImage(imageUrl)}
                     disabled={!imageUrl}
-                    className="px-3 py-1.5 text-sm bg-kiosk-orange-600 hover:bg-kiosk-orange-700 text-white rounded-[1rem] font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-3 py-1.5 text-sm bg-brand-orange-600 hover:bg-brand-orange-700 text-white rounded-[1rem] font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Insert
                   </button>
@@ -229,7 +229,7 @@ export default function RichTextEditor({ content, onChange }: RichTextEditorProp
             </div>
           )}
         </div>
-        <span className="w-px h-6 bg-kiosk-orange-100 mx-1 self-center" />
+        <span className="w-px h-6 bg-brand-orange-100 mx-1 self-center" />
         <ToolButton onClick={() => editor.chain().focus().undo().run()}>
           <Undo className="w-4 h-4" />
         </ToolButton>

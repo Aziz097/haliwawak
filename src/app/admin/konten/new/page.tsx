@@ -5,13 +5,14 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ChevronLeft, Upload, X, FileText, Send, Sparkles } from 'lucide-react';
 import RichTextEditor from '@/components/shared/rich-text-editor';
+import { Input } from '@/components/ui/input';
 
 const INPUT_CLS =
-  'bg-kiosk-bg px-4 py-2.5 border border-kiosk-orange-100 rounded-[1rem] text-sm text-kiosk-ink focus:outline-none focus:border-kiosk-orange-600 focus:ring-1 focus:ring-kiosk-orange-600 transition-all placeholder:text-kiosk-ink-muted';
-const LABEL_CLS = 'text-sm font-semibold text-kiosk-ink';
-const SECTION_CLS = 'bg-white border border-kiosk-orange-100 rounded-[1.618rem] p-6';
+  'bg-brand-bg px-4 py-2.5 border border-brand-orange-100 rounded-[1rem] text-sm text-brand-ink focus:outline-none focus:border-brand-orange-600 focus:ring-1 focus:ring-brand-orange-600 transition-all placeholder:text-brand-ink-muted';
+const LABEL_CLS = 'text-sm font-semibold text-brand-ink';
+const SECTION_CLS = 'bg-white border border-brand-orange-100 rounded-[1.618rem] p-6';
 const SECTION_TITLE_CLS =
-  'text-xs font-bold text-kiosk-orange-600 uppercase tracking-wider border-b border-kiosk-orange-100 pb-3 mb-5';
+  'text-xs font-bold text-brand-orange-600 uppercase tracking-wider border-b border-brand-orange-100 pb-3 mb-5';
 
 const CATEGORIES = ['Edukasi', 'Penelitian', 'Konservasi', 'Berita'];
 
@@ -69,15 +70,15 @@ export default function NewArticlePage() {
   };
 
   return (
-    <div className="min-h-screen bg-kiosk-bg">
+    <div className="min-h-screen bg-brand-bg">
       <div className="max-w-3xl mx-auto px-4 py-8">
         <Link
           href="/admin/konten"
-          className="inline-flex items-center gap-2 text-kiosk-ink-muted hover:text-kiosk-ink mb-6 text-sm transition-colors"
+          className="inline-flex items-center gap-2 text-brand-ink-muted hover:text-brand-ink mb-6 text-sm transition-colors"
         >
           <ChevronLeft className="w-4 h-4" /> Kembali ke Daftar Artikel
         </Link>
-        <h1 className="font-heading text-2xl font-bold text-kiosk-ink mb-8">Tambah Artikel Baru</h1>
+        <h1 className="font-heading text-2xl font-bold text-brand-ink mb-8">Tambah Artikel Baru</h1>
 
         <form
           onSubmit={(e) => {
@@ -91,21 +92,25 @@ export default function NewArticlePage() {
             <h2 className={SECTION_TITLE_CLS}>Informasi Dasar</h2>
             <div className="space-y-5">
               <div>
-                <label className={`block ${LABEL_CLS} mb-1.5`}>Judul Artikel</label>
-                <input
+                <label htmlFor="konten-1" className={`block ${LABEL_CLS} mb-1.5`}>
+                  Judul Artikel
+                </label>
+                <Input
+                  id="konten-1"
                   value={form.title}
                   onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
-                  className={`w-full ${INPUT_CLS}`}
                   placeholder="Masukkan judul artikel..."
                   required
                 />
               </div>
               <div>
-                <label className={`block ${LABEL_CLS} mb-1.5`}>Slug</label>
-                <input
+                <label htmlFor="konten-2" className={`block ${LABEL_CLS} mb-1.5`}>
+                  Slug
+                </label>
+                <Input
+                  id="konten-2"
                   value={form.slug}
                   onChange={(e) => setForm((f) => ({ ...f, slug: e.target.value }))}
-                  className={`w-full ${INPUT_CLS}`}
                   placeholder="auto-generated-jika-dikosongkan"
                 />
               </div>
@@ -119,8 +124,8 @@ export default function NewArticlePage() {
                       onClick={() => setForm((f) => ({ ...f, category: cat }))}
                       className={`px-4 py-2 rounded-[1rem] text-sm font-medium transition-all border ${
                         form.category === cat
-                          ? 'bg-kiosk-orange-50 border-kiosk-orange-600 text-kiosk-orange-600'
-                          : 'bg-kiosk-bg border-kiosk-orange-100 text-kiosk-ink-muted hover:border-kiosk-orange-200 hover:text-kiosk-ink'
+                          ? 'bg-brand-orange-50 border-brand-orange-600 text-brand-orange-600'
+                          : 'bg-brand-bg border-brand-orange-100 text-brand-ink-muted hover:border-brand-orange-200 hover:text-brand-ink'
                       }`}
                     >
                       {cat}
@@ -146,7 +151,7 @@ export default function NewArticlePage() {
                   onClick={() => setForm((f) => ({ ...f, thumbnailUrl: '' }))}
                   className="absolute top-2 right-2 bg-white/90 hover:bg-white rounded-[1rem] p-1.5 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity"
                 >
-                  <X className="w-4 h-4 text-kiosk-ink-muted" />
+                  <X className="w-4 h-4 text-brand-ink-muted" />
                 </button>
               </div>
             ) : (
@@ -159,12 +164,12 @@ export default function NewArticlePage() {
                 onDrop={handleDrop}
                 className={`flex flex-col items-center justify-center h-48 rounded-[1.618rem] cursor-pointer transition-all border-2 border-dashed ${
                   dragOver
-                    ? 'border-kiosk-orange-600 bg-kiosk-orange-50'
-                    : 'border-kiosk-orange-200 hover:border-kiosk-orange-600 hover:bg-kiosk-orange-50'
+                    ? 'border-brand-orange-600 bg-brand-orange-50'
+                    : 'border-brand-orange-200 hover:border-brand-orange-600 hover:bg-brand-orange-50'
                 }`}
               >
-                <Upload className="w-8 h-8 text-kiosk-ink-muted mb-2" />
-                <span className="text-sm text-kiosk-ink-muted">
+                <Upload className="w-8 h-8 text-brand-ink-muted mb-2" />
+                <span className="text-sm text-brand-ink-muted">
                   Drag & drop atau klik untuk upload
                 </span>
                 <input
@@ -185,8 +190,11 @@ export default function NewArticlePage() {
             <h2 className={SECTION_TITLE_CLS}>Konten Artikel</h2>
             <div className="space-y-5">
               <div>
-                <label className={`block ${LABEL_CLS} mb-1.5`}>Ringkasan</label>
+                <label htmlFor="konten2-1" className={`block ${LABEL_CLS} mb-1.5`}>
+                  Ringkasan
+                </label>
                 <textarea
+                  id="konten2-1"
                   value={form.summary}
                   onChange={(e) => setForm((f) => ({ ...f, summary: e.target.value }))}
                   rows={2}
@@ -212,7 +220,7 @@ export default function NewArticlePage() {
                 type="button"
                 onClick={() => handleSubmit('draft')}
                 disabled={saving}
-                className="px-5 py-2.5 border-2 border-kiosk-orange-100 text-kiosk-ink-muted rounded-[1.618rem] font-bold text-sm hover:bg-kiosk-bg transition-all disabled:opacity-50 flex items-center gap-2"
+                className="px-5 py-2.5 border-2 border-brand-orange-100 text-brand-ink-muted rounded-[1.618rem] font-bold text-sm hover:bg-brand-bg transition-all disabled:opacity-50 flex items-center gap-2"
               >
                 <FileText className="w-4 h-4" />
                 {saving ? 'Menyimpan...' : 'Simpan sebagai Draft'}
@@ -230,7 +238,7 @@ export default function NewArticlePage() {
                 type="button"
                 onClick={() => handleSubmit('active')}
                 disabled={saving}
-                className="px-5 py-2.5 bg-kiosk-orange-600 hover:bg-kiosk-orange-700 text-white rounded-[1.618rem] font-bold text-sm transition-all disabled:opacity-50 flex items-center gap-2"
+                className="px-5 py-2.5 bg-brand-orange-600 hover:bg-brand-orange-700 text-white rounded-[1.618rem] font-bold text-sm transition-all disabled:opacity-50 flex items-center gap-2"
               >
                 <Sparkles className="w-4 h-4" />
                 Publikasikan

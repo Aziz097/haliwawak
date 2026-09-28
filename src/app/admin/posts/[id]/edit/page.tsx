@@ -22,7 +22,7 @@ export default function EditPostPage() {
       });
   }, [params.id]);
 
-  if (loading) return <p className="text-kiosk-ink-muted">Memuat...</p>;
+  if (loading) return <p className="text-brand-ink-muted">Memuat...</p>;
   if (!data) return <p className="text-danger">Data tidak ditemukan</p>;
 
   return <SpeciesForm initialData={data} isEdit speciesId={String(params.id)} />;

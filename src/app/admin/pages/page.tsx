@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Edit, Check, X, LayoutList } from 'lucide-react';
+import { Input } from '@/components/ui/input';
 
 interface StaticPage {
   id: number;
@@ -70,12 +71,12 @@ export default function AdminPagesPage() {
     setSaving(false);
   };
 
-  if (loading) return <p className="text-kiosk-ink-muted">Memuat...</p>;
+  if (loading) return <p className="text-brand-ink-muted">Memuat...</p>;
 
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="font-heading text-2xl font-bold text-kiosk-ink">Halaman Statis</h1>
+        <h1 className="font-heading text-2xl font-bold text-brand-ink">Halaman Statis</h1>
       </div>
 
       <div className="space-y-4">
@@ -84,16 +85,16 @@ export default function AdminPagesPage() {
           return (
             <div
               key={page.id}
-              className="bg-white border border-kiosk-orange-100 rounded-[1.618rem] overflow-hidden"
+              className="bg-white border border-brand-orange-100 rounded-[1.618rem] overflow-hidden"
             >
-              <div className="flex items-center justify-between px-5 py-4 border-b border-kiosk-orange-100">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-brand-orange-100">
                 <div className="flex items-center gap-3">
-                  <LayoutList className="w-4 h-4 text-kiosk-orange-600" />
+                  <LayoutList className="w-4 h-4 text-brand-orange-600" />
                   <div>
-                    <h3 className="font-semibold text-kiosk-ink">
+                    <h3 className="font-semibold text-brand-ink">
                       {isEditing ? (editForm.title ?? page.title) : page.title}
                     </h3>
-                    <p className="text-xs text-kiosk-ink-muted">/{page.slug}</p>
+                    <p className="text-xs text-brand-ink-muted">/{page.slug}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -102,13 +103,13 @@ export default function AdminPagesPage() {
                       <button
                         onClick={() => handleSave(page.slug)}
                         disabled={saving}
-                        className="flex items-center gap-1.5 bg-kiosk-orange-600 hover:bg-kiosk-orange-700 text-white px-3 py-1.5 rounded-[1rem] text-xs font-bold transition-all disabled:opacity-50"
+                        className="flex items-center gap-1.5 bg-brand-orange-600 hover:bg-brand-orange-700 text-white px-3 py-1.5 rounded-[1rem] text-xs font-bold transition-all disabled:opacity-50"
                       >
                         <Check className="w-3.5 h-3.5" /> {saving ? 'Menyimpan...' : 'Simpan'}
                       </button>
                       <button
                         onClick={cancelEdit}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-[1rem] text-xs font-bold text-kiosk-ink-muted hover:bg-kiosk-bg transition-colors"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-[1rem] text-xs font-bold text-brand-ink-muted hover:bg-brand-bg transition-colors"
                       >
                         <X className="w-3.5 h-3.5" /> Batal
                       </button>
@@ -116,14 +117,14 @@ export default function AdminPagesPage() {
                   ) : (
                     <>
                       <span
-                        className={`text-xs font-semibold px-2.5 py-1 rounded-full ${page.isActive ? 'text-success bg-success/10 border border-success/30' : 'text-kiosk-ink-muted bg-kiosk-orange-100'}`}
+                        className={`text-xs font-semibold px-2.5 py-1 rounded-full ${page.isActive ? 'text-success bg-success/10 border border-success/30' : 'text-brand-ink-muted bg-brand-orange-100'}`}
                       >
                         {page.isActive ? 'Aktif' : 'Nonaktif'}
                       </span>
-                      <span className="text-xs text-kiosk-ink-muted">Urutan: {page.navOrder}</span>
+                      <span className="text-xs text-brand-ink-muted">Urutan: {page.navOrder}</span>
                       <button
                         onClick={() => startEdit(page)}
-                        className="p-2 rounded-[1rem] hover:bg-kiosk-bg text-kiosk-ink-muted hover:text-kiosk-orange-600 transition-colors"
+                        className="p-2 rounded-[1rem] hover:bg-brand-bg text-brand-ink-muted hover:text-brand-orange-600 transition-colors"
                       >
                         <Edit className="w-4 h-4" />
                       </button>
@@ -136,51 +137,64 @@ export default function AdminPagesPage() {
                 <div className="p-5 space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-kiosk-ink mb-1.5">
+                      <label
+                        htmlFor={`page-${page.id}-1`}
+                        className="block text-sm font-medium text-brand-ink mb-1.5"
+                      >
                         Judul
                       </label>
-                      <input
+                      <Input
+                        id={`page-${page.id}-1`}
                         value={editForm.title ?? ''}
                         onChange={(e) => setEditForm((f) => ({ ...f, title: e.target.value }))}
-                        className="w-full px-4 py-2.5 bg-kiosk-bg border border-kiosk-orange-100 rounded-[1rem] text-sm focus:outline-none focus:border-kiosk-orange-600 focus:ring-1 focus:ring-kiosk-orange-600"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-kiosk-ink mb-1.5">
+                      <label
+                        htmlFor={`page-${page.id}-2`}
+                        className="block text-sm font-medium text-brand-ink mb-1.5"
+                      >
                         Slug
                       </label>
-                      <input
+                      <Input
+                        id={`page-${page.id}-2`}
                         value={editForm.slug ?? ''}
                         onChange={(e) => setEditForm((f) => ({ ...f, slug: e.target.value }))}
-                        className="w-full px-4 py-2.5 bg-kiosk-bg border border-kiosk-orange-100 rounded-[1rem] text-sm focus:outline-none focus:border-kiosk-orange-600 focus:ring-1 focus:ring-kiosk-orange-600"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-kiosk-ink mb-1.5">
+                    <label
+                      htmlFor={`page-${page.id}-3`}
+                      className="block text-sm font-medium text-brand-ink mb-1.5"
+                    >
                       Konten (HTML)
                     </label>
                     <textarea
+                      id={`page-${page.id}-3`}
                       value={editForm.content ?? ''}
                       onChange={(e) => setEditForm((f) => ({ ...f, content: e.target.value }))}
                       rows={10}
-                      className="w-full px-4 py-2.5 bg-kiosk-bg border border-kiosk-orange-100 rounded-[1rem] text-sm font-mono focus:outline-none focus:border-kiosk-orange-600 focus:ring-1 focus:ring-kiosk-orange-600"
+                      className="w-full px-4 py-2.5 bg-brand-bg border border-brand-orange-100 rounded-[1rem] text-sm font-mono focus:outline-none focus:border-brand-orange-600 focus:ring-1 focus:ring-brand-orange-600"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-kiosk-ink mb-1.5">
+                      <label
+                        htmlFor={`page-${page.id}-4`}
+                        className="block text-sm font-medium text-brand-ink mb-1.5"
+                      >
                         Urutan Navigasi
                       </label>
-                      <input
+                      <Input
+                        id={`page-${page.id}-4`}
                         type="number"
                         value={editForm.navOrder ?? 0}
                         onChange={(e) =>
                           setEditForm((f) => ({ ...f, navOrder: parseInt(e.target.value) || 0 }))
                         }
-                        className="w-full px-4 py-2.5 bg-kiosk-bg border border-kiosk-orange-100 rounded-[1rem] text-sm focus:outline-none focus:border-kiosk-orange-600 focus:ring-1 focus:ring-kiosk-orange-600"
                       />
                     </div>
                     <div className="flex items-center gap-3 pt-6">
@@ -192,7 +206,7 @@ export default function AdminPagesPage() {
                           className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${editForm.isActive ? 'translate-x-5' : ''}`}
                         />
                       </button>
-                      <span className="text-sm font-medium text-kiosk-ink">
+                      <span className="text-sm font-medium text-brand-ink">
                         {editForm.isActive ? 'Aktif' : 'Nonaktif'}
                       </span>
                     </div>
@@ -200,25 +214,31 @@ export default function AdminPagesPage() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-kiosk-ink mb-1.5">
+                      <label
+                        htmlFor={`page-${page.id}-5`}
+                        className="block text-sm font-medium text-brand-ink mb-1.5"
+                      >
                         Meta Title
                       </label>
-                      <input
+                      <Input
+                        id={`page-${page.id}-5`}
                         value={editForm.metaTitle ?? ''}
                         onChange={(e) => setEditForm((f) => ({ ...f, metaTitle: e.target.value }))}
-                        className="w-full px-4 py-2.5 bg-kiosk-bg border border-kiosk-orange-100 rounded-[1rem] text-sm focus:outline-none focus:border-kiosk-orange-600 focus:ring-1 focus:ring-kiosk-orange-600"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-kiosk-ink mb-1.5">
+                      <label
+                        htmlFor={`page-${page.id}-6`}
+                        className="block text-sm font-medium text-brand-ink mb-1.5"
+                      >
                         Meta Description
                       </label>
-                      <input
+                      <Input
+                        id={`page-${page.id}-6`}
                         value={editForm.metaDescription ?? ''}
                         onChange={(e) =>
                           setEditForm((f) => ({ ...f, metaDescription: e.target.value }))
                         }
-                        className="w-full px-4 py-2.5 bg-kiosk-bg border border-kiosk-orange-100 rounded-[1rem] text-sm focus:outline-none focus:border-kiosk-orange-600 focus:ring-1 focus:ring-kiosk-orange-600"
                       />
                     </div>
                   </div>
@@ -228,8 +248,8 @@ export default function AdminPagesPage() {
           );
         })}
         {pages.length === 0 && (
-          <div className="bg-white border border-kiosk-orange-100 rounded-[1.618rem] p-8 text-center">
-            <p className="text-kiosk-ink-muted">Belum ada halaman statis.</p>
+          <div className="bg-white border border-brand-orange-100 rounded-[1.618rem] p-8 text-center">
+            <p className="text-brand-ink-muted">Belum ada halaman statis.</p>
           </div>
         )}
       </div>

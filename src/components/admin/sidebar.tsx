@@ -14,7 +14,10 @@ import {
   LayoutList,
   ChevronLeft,
   ChevronRight,
+  Menu,
+  X,
 } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const NAV = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, group: 'Menu Utama' },
@@ -34,10 +37,24 @@ const ROLE_LABEL: Record<string, string> = {
   editor: 'Editor',
 };
 
+/**
+ * Admin navigation.
+ *
+ * - Desktop (md+): fixed rail, collapsible 260px ⇄ 72px. The content column in
+ *   `admin/layout.tsx` is the next sibling and reads the state through
+ *   `peer-data-[collapsed=true]`, so the margin follows the rail with no shared
+ *   state or context.
+ * - Mobile: off-canvas drawer behind a hamburger button, with an overlay.
+ *   Collapse does not apply there; the drawer is always full width.
+ */
 export default function AdminSidebar({ user }: { user?: { name: string; role: string } }) {
   const pathname = usePathname();
   const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  // Rail is icon-only only on desktop when collapsed.
+  const iconOnly = collapsed && !open;
 
   const handleLogout = async () => {
     await fetch('/api/auth/logout', { method: 'POST' });
@@ -45,89 +62,141 @@ export default function AdminSidebar({ user }: { user?: { name: string; role: st
   };
 
   return (
-    <aside
-      className={`fixed left-0 top-0 bottom-0 ${collapsed ? 'w-[72px]' : 'w-[260px]'} bg-kiosk-ink text-white flex flex-col z-50 transition-all duration-300`}
-    >
-      <div
-        className={`p-5 border-b border-white/10 flex items-center ${collapsed ? 'justify-center' : 'gap-3'}`}
-      >
-        <div className="w-9 h-9 rounded-full bg-kiosk-orange-600 flex items-center justify-center shrink-0">
-          <Bug className="w-5 h-5 text-white" />
-        </div>
-        {!collapsed && (
-          <span className="font-heading font-bold text-lg tracking-tight">CMS Pugung</span>
-        )}
+    <>
+      {/* Mobile top bar with menu button */}
+      <div className="fixed inset-x-0 top-0 z-40 flex h-14 items-center gap-3 bg-brand-ink px-3 text-white md:hidden">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Buka menu"
+          aria-expanded={open}
+          className="flex size-10 items-center justify-center rounded-lg hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange-300"
+        >
+          <Menu className="size-5" />
+        </button>
+        <span className="font-heading text-lg font-bold">CMS Pugung</span>
       </div>
 
-      <nav className="flex-1 py-4 overflow-y-auto overflow-x-hidden">
-        {GROUPS.map((group) => {
-          const items = NAV.filter((n) => n.group === group);
-          if (items.length === 0) return null;
-          return (
+      {/* Mobile overlay */}
+      {open && (
+        <div
+          className="fixed inset-0 z-40 bg-brand-ink/50 md:hidden"
+          onClick={() => setOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        data-collapsed={collapsed}
+        className={cn(
+          'peer fixed bottom-0 left-0 top-0 z-50 flex w-[260px] flex-col bg-brand-ink text-white transition-all duration-300',
+          open ? 'translate-x-0' : '-translate-x-full',
+          'md:translate-x-0',
+          collapsed && 'md:w-[72px]',
+        )}
+      >
+        <div
+          className={cn(
+            'flex items-center gap-3 border-b border-white/10 p-5',
+            iconOnly && 'md:justify-center md:gap-0',
+          )}
+        >
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-orange-600">
+            <Bug className="size-5 text-white" />
+          </div>
+          <span
+            className={cn('font-heading text-lg font-bold tracking-tight', iconOnly && 'md:hidden')}
+          >
+            CMS Pugung
+          </span>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Tutup menu"
+            className="ml-auto flex size-9 items-center justify-center rounded-lg hover:bg-white/10 md:hidden"
+          >
+            <X className="size-5" />
+          </button>
+        </div>
+
+        <nav className="flex-1 overflow-y-auto overflow-x-hidden py-4">
+          {GROUPS.map((group) => (
             <div key={group} className="mb-4">
-              {!collapsed && (
-                <p className="px-5 mb-2 text-[10px] font-bold text-white/40 uppercase tracking-widest">
-                  {group}
-                </p>
-              )}
-              {items.map(({ href, label, icon: Icon }) => {
+              <p
+                className={cn(
+                  'mb-2 px-5 text-[10px] font-bold uppercase tracking-widest text-white/40',
+                  iconOnly && 'md:hidden',
+                )}
+              >
+                {group}
+              </p>
+              {NAV.filter((n) => n.group === group).map(({ href, label, icon: Icon }) => {
                 const isActive =
                   pathname === href || (href !== '/admin' && pathname.startsWith(href));
                 return (
                   <Link
                     key={href}
                     href={href}
-                    title={collapsed ? label : undefined}
-                    className={`flex items-center gap-3 ${collapsed ? 'justify-center px-3' : 'px-5'} py-2.5 text-sm font-medium transition-all ${
+                    onClick={() => setOpen(false)}
+                    title={iconOnly ? label : undefined}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={cn(
+                      'flex items-center gap-3 px-5 py-2.5 text-sm font-medium transition-colors',
+                      iconOnly && 'md:justify-center md:px-3',
                       isActive
-                        ? 'bg-kiosk-orange-600 !text-white font-semibold'
-                        : 'text-white/60 hover:bg-white/10 hover:text-white'
-                    }`}
+                        ? 'bg-brand-orange-600 font-semibold text-white'
+                        : 'text-white/60 hover:bg-white/10 hover:text-white',
+                    )}
                   >
-                    <Icon className="w-[18px] h-[18px] shrink-0" />
-                    {!collapsed && <span>{label}</span>}
+                    <Icon className="size-[18px] shrink-0" />
+                    <span className={cn(iconOnly && 'md:hidden')}>{label}</span>
                   </Link>
                 );
               })}
             </div>
-          );
-        })}
-      </nav>
+          ))}
+        </nav>
 
-      <div className="border-t border-white/10 p-4">
-        {!collapsed && (
-          <div className="flex items-center gap-3 mb-3 px-2">
-            <div className="w-8 h-8 rounded-full bg-kiosk-orange-600 flex items-center justify-center text-xs font-bold shrink-0">
+        <div className="border-t border-white/10 p-4">
+          <div className={cn('mb-3 flex items-center gap-3 px-2', iconOnly && 'md:hidden')}>
+            <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-orange-600 text-xs font-bold">
               {(user?.name ?? '?').charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-medium text-white truncate">{user?.name ?? 'Pengguna'}</p>
-              <p className="text-[11px] text-white/40 truncate">
+              <p className="truncate text-sm font-medium text-white">{user?.name ?? 'Pengguna'}</p>
+              <p className="truncate text-[11px] text-white/40">
                 {ROLE_LABEL[user?.role ?? ''] ?? user?.role ?? '-'}
               </p>
             </div>
           </div>
-        )}
-        <button
-          onClick={handleLogout}
-          title={collapsed ? 'Keluar' : undefined}
-          className={`flex items-center gap-3 ${collapsed ? 'justify-center px-3' : 'px-4'} py-2.5 rounded-[1.618rem] text-sm font-medium text-red-300 hover:bg-red-500/10 w-full transition-colors`}
-        >
-          <LogOut className="w-[18px] h-[18px] shrink-0" />
-          {!collapsed && <span>Keluar</span>}
-        </button>
-      </div>
+          <button
+            type="button"
+            onClick={handleLogout}
+            title={iconOnly ? 'Keluar' : undefined}
+            className={cn(
+              'flex w-full items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium text-red-300 transition-colors hover:bg-red-500/10',
+              iconOnly && 'md:justify-center md:px-3',
+            )}
+          >
+            <LogOut className="size-[18px] shrink-0" />
+            <span className={cn(iconOnly && 'md:hidden')}>Keluar</span>
+          </button>
+        </div>
 
-      <button
-        onClick={() => setCollapsed(!collapsed)}
-        className="absolute -right-3 top-20 w-6 h-6 bg-kiosk-orange-600 rounded-full flex items-center justify-center shadow-lg hover:bg-kiosk-orange-700 transition-colors cursor-pointer z-10"
-      >
-        {collapsed ? (
-          <ChevronRight className="w-3.5 h-3.5 text-white" />
-        ) : (
-          <ChevronLeft className="w-3.5 h-3.5 text-white" />
-        )}
-      </button>
-    </aside>
+        <button
+          type="button"
+          onClick={() => setCollapsed(!collapsed)}
+          aria-label={collapsed ? 'Perluas sidebar' : 'Ciutkan sidebar'}
+          aria-expanded={!collapsed}
+          className="absolute -right-3 top-20 z-10 hidden size-6 cursor-pointer items-center justify-center rounded-full bg-brand-orange-600 shadow-lg transition-colors hover:bg-brand-orange-700 md:flex"
+        >
+          {collapsed ? (
+            <ChevronRight className="size-3.5 text-white" />
+          ) : (
+            <ChevronLeft className="size-3.5 text-white" />
+          )}
+        </button>
+      </aside>
+    </>
   );
 }

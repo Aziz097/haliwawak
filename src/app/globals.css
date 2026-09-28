@@ -6,54 +6,84 @@
   --font-heading: 'Playfair Display', Georgia, serif;
   --font-serif: 'Playfair Display', Georgia, serif;
 
-  --color-bg: #fff7ed;
-  --color-fg: #431407;
-  --color-fg-muted: #9a3412;
-  --color-primary: #f97316;
-  --color-primary-light: #ffe8d9;
-  --color-accent-warm: #f59e0b;
-  --color-accent-teal: #f97316;
-  --color-card-bg: #ffffff;
-  --color-card-border: #ffe8d9;
-  --color-section-dark: #431407;
+  /* ── Brand palette: the ONE colour vocabulary for the whole app ───────── */
+  --color-brand-bg: #fff7ed; /* page canvas */
+  --color-brand-surface: #ffffff; /* cards, bars, modals */
+  --color-brand-surface-tint: #ffe8d9; /* tinted panels, card borders */
+
+  --color-brand-orange-50: #fff7ed;
+  --color-brand-orange-100: #ffe8d9;
+  --color-brand-orange-200: #fed7aa;
+  --color-brand-orange-300: #fdba74;
+  --color-brand-orange-400: #fb923c;
+  --color-brand-orange-500: #f97316; /* primary: fills, icons, borders, large display text */
+  --color-brand-orange-600: #ea580c;
+  --color-brand-orange-700: #c2410c; /* lightest orange allowed under white text */
+  --color-brand-orange-800: #9a3412;
+  --color-brand-orange-900: #7c2d12;
+
+  --color-brand-ink: #431407;
+  --color-brand-ink-muted: #9a3412;
+  --color-brand-accent-amber: #f59e0b;
+
+  --color-brand-iucn-lc: #4a725d;
+  --color-brand-iucn-nt: #eba741;
+  --color-brand-iucn-vu: #d05a3d;
+  --color-brand-iucn-en: #b91c1c;
+  --color-brand-iucn-cr: #7f1d1d;
+  --color-brand-iucn-na: #6b7280;
+
+  /* Semantic status colours */
   --color-danger: #dc2626;
   --color-warning: #d97706;
   --color-success: #2b7a4b;
 
-  /* ── Kiosk: Claude-inspired Orange Palette ─────────────── */
-  /* Canvas / surfaces - warm cream paper */
-  --color-kiosk-bg: #fff7ed; /* page canvas */
-  --color-kiosk-surface: #ffffff; /* cards */
-  --color-kiosk-surface-tint: #ffe8d9; /* tinted panels */
-
-  /* Orange scale - bright Claude orange */
-  --color-kiosk-orange-50: #fff7ed;
-  --color-kiosk-orange-100: #ffe8d9;
-  --color-kiosk-orange-200: #fed7aa;
-  --color-kiosk-orange-300: #fdba74;
-  --color-kiosk-orange-400: #fb923c;
-  --color-kiosk-orange-500: #f97316; /* primary orange */
-  --color-kiosk-orange-600: #ea580c;
-  --color-kiosk-orange-700: #c2410c;
-  --color-kiosk-orange-800: #9a3412;
-  --color-kiosk-orange-900: #7c2d12;
-
-  /* Text inks */
-  --color-kiosk-ink: #431407;
-  --color-kiosk-ink-muted: #9a3412;
+  /* ── Legacy kiosk aliases ─────────────────────────────────────────────
+     ponytail: kept ONLY because /kiosk is frozen and still uses these names.
+     They point at the brand tokens, so there is one source of truth. Delete
+     this block when /screen replaces /kiosk. `teal` is orange; do not reuse. */
+  --color-kiosk-bg: var(--color-brand-bg);
+  --color-kiosk-surface: var(--color-brand-surface);
+  --color-kiosk-surface-tint: var(--color-brand-surface-tint);
+  --color-kiosk-orange-50: var(--color-brand-orange-50);
+  --color-kiosk-orange-100: var(--color-brand-orange-100);
+  --color-kiosk-orange-200: var(--color-brand-orange-200);
+  --color-kiosk-orange-300: var(--color-brand-orange-300);
+  --color-kiosk-orange-400: var(--color-brand-orange-400);
+  --color-kiosk-orange-500: var(--color-brand-orange-500);
+  --color-kiosk-orange-600: var(--color-brand-orange-600);
+  --color-kiosk-orange-700: var(--color-brand-orange-700);
+  --color-kiosk-orange-800: var(--color-brand-orange-800);
+  --color-kiosk-orange-900: var(--color-brand-orange-900);
+  --color-kiosk-ink: var(--color-brand-ink);
+  --color-kiosk-ink-muted: var(--color-brand-ink-muted);
   --color-kiosk-on-green: #ffffff;
+  --color-kiosk-accent-amber: var(--color-brand-accent-amber);
+  --color-kiosk-accent-teal: var(--color-brand-orange-500);
+  --color-kiosk-iucn-lc: var(--color-brand-iucn-lc);
+  --color-kiosk-iucn-nt: var(--color-brand-iucn-nt);
+  --color-kiosk-iucn-vu: var(--color-brand-iucn-vu);
+  --color-kiosk-iucn-en: var(--color-brand-iucn-en);
+  --color-kiosk-iucn-cr: var(--color-brand-iucn-cr);
+  --color-kiosk-iucn-na: var(--color-brand-iucn-na);
 
-  /* Supporting accents */
-  --color-kiosk-accent-amber: #f59e0b; /* amber */
-  --color-kiosk-accent-teal: #f97316; /* claude orange */
+  /* ── Golden-ratio radius scale (rounded-brand-*) ──────────────────────
+     Namespaced so it does not override Tailwind's rounded-sm/xl/2xl, which
+     the app already uses with their default values. */
+  --radius-brand-xs: 0.618rem;
+  --radius-brand-sm: 1rem;
+  --radius-brand-md: 1.5rem;
+  --radius-brand-lg: 1.618rem;
+  --radius-brand-xl: 2rem;
+  --radius-brand-2xl: 2.618rem;
 
-  /* IUCN status */
-  --color-kiosk-iucn-lc: #4a725d;
-  --color-kiosk-iucn-nt: #eba741;
-  --color-kiosk-iucn-vu: #d05a3d;
-  --color-kiosk-iucn-en: #b91c1c;
-  --color-kiosk-iucn-cr: #7f1d1d;
-  --color-kiosk-iucn-na: #6b7280;
+  /* ── Elevation (shadow-*), tinted with brand ink instead of the old green */
+  --shadow-rest: 0 8px 30px rgba(67, 20, 7, 0.04);
+  --shadow-hover: 0 12px 40px rgba(67, 20, 7, 0.08);
+  --shadow-hero: 0 20px 60px rgba(67, 20, 7, 0.1);
+  --shadow-modal: 0 20px 60px rgba(67, 20, 7, 0.18);
+  --shadow-bar-up: 0 -8px 30px rgba(67, 20, 7, 0.06);
+  --shadow-glow-primary: 0 4px 20px rgba(194, 65, 12, 0.25);
 }
 
 @layer base {
@@ -64,8 +94,8 @@
     scroll-behavior: smooth;
   }
   body {
-    background-color: var(--color-bg);
-    color: var(--color-fg);
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
@@ -82,32 +112,8 @@
     margin-inline: auto;
   }
 
-  .icon-slot {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .icon-slot-sm {
-    width: 32px;
-    height: 32px;
-  }
-  .icon-slot-md {
-    width: 44px;
-    height: 44px;
-  }
-  .icon-slot-lg {
-    width: 56px;
-    height: 56px;
-  }
-
-  .iucn-badge {
-    @apply text-xs font-bold px-2 py-0.5 rounded;
-  }
-
   .section-kicker {
-    @apply text-xs font-bold uppercase tracking-[0.16em] text-primary;
+    @apply text-xs font-bold uppercase tracking-[0.16em] text-brand-orange-500;
   }
 }
 

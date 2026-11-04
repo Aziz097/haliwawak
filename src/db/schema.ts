@@ -99,6 +99,31 @@ export const staticPages = pgTable('static_pages', {
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
 
+// M4. Reservasi Kunjungan Situs
+export const reservations = pgTable(
+  'reservations',
+  {
+    id: serial('id').primaryKey(),
+    groupName: text('group_name').notNull(),
+    institution: text('institution'),
+    leaderName: text('leader_name').notNull(),
+    phone: text('phone').notNull(),
+    email: text('email'),
+    visitDate: text('visit_date').notNull(), // YYYY-MM-DD
+    visitTime: text('visit_time').default('09:00').notNull(),
+    visitorCount: integer('visitor_count').notNull(),
+    purpose: text('purpose').default('Edukasi').notNull(), // Edukasi, Penelitian, Wisata Sejarah, Kunjungan Instansi
+    notes: text('notes'),
+    status: text('status').default('pending').notNull(), // pending, confirmed, completed, cancelled
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  },
+  (table) => [
+    index('reservations_visit_date_idx').on(table.visitDate),
+    index('reservations_status_idx').on(table.status),
+  ],
+);
+
 // M6. Pengaturan (key-value store)
 export const settings = pgTable('settings', {
   id: serial('id').primaryKey(),
@@ -120,6 +145,7 @@ export const activityLogs = pgTable('activity_logs', {
   ipAddress: text('ip_address'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
 });
+
 export const media = pgTable('media', {
   id: serial('id').primaryKey(),
   filename: text('filename').notNull(),

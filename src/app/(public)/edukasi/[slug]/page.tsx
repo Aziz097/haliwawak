@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
 import { getPublicArticleBySlug } from '@/lib/public-data';
 import PublicImage from '@/components/shared/public-image';
+import ShareButtons from '@/components/shared/share-buttons';
 
 export default async function ArticleDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -39,9 +40,15 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
             <span className="inline-block text-xs font-bold text-brand-accent-amber bg-brand-accent-amber/10 px-3 py-1.5 rounded-md mb-4">
               {article.category}
             </span>
-            <h1 className="font-heading text-4xl md:text-5xl font-bold text-brand-ink leading-tight mb-6">
+            <h1 className="font-heading text-4xl md:text-5xl font-bold text-brand-ink leading-tight mb-4">
               {article.title}
             </h1>
+
+            {/* Share buttons top */}
+            <div className="mb-6 pb-4 border-b border-brand-surface-tint">
+              <ShareButtons title={article.title} slug={slug} />
+            </div>
+
             {article.summary && (
               <blockquote className="font-serif text-lg md:text-xl italic text-brand-ink-muted mb-8 rounded-xl bg-brand-surface px-6 py-4">
                 {article.summary}
@@ -58,16 +65,23 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                 {article.content || 'Konten artikel tidak tersedia.'}
               </div>
             )}
-            {article.publishedAt && (
-              <div className="mt-12 pt-8 border-t border-brand-surface-tint text-sm text-brand-ink-muted/50">
-                Dipublikasikan pada{' '}
-                {new Date(article.publishedAt).toLocaleDateString('id-ID', {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric',
-                })}
-              </div>
-            )}
+
+            {/* Share buttons bottom & publication date */}
+            <div className="mt-12 pt-8 border-t border-brand-surface-tint flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              {article.publishedAt && (
+                <div className="text-sm text-brand-ink-muted/60">
+                  Dipublikasikan pada{' '}
+                  <span className="font-medium text-brand-ink">
+                    {new Date(article.publishedAt).toLocaleDateString('id-ID', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                    })}
+                  </span>
+                </div>
+              )}
+              <ShareButtons title={article.title} slug={slug} />
+            </div>
           </div>
         </article>
       </div>

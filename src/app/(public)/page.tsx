@@ -3,6 +3,7 @@ export const revalidate = 300;
 import { getPublicArticles, getPublicSpecies } from '@/lib/public-data';
 import Hero from '@/components/landing/hero';
 import InfoBar from '@/components/landing/info-bar';
+import SiteProfileSection from '@/components/landing/site-profile-section';
 import ExploreThemes from '@/components/landing/explore-themes';
 import FeaturedSpecies from '@/components/landing/featured-species';
 import PollinatorSection from '@/components/landing/pollinator-section';
@@ -21,6 +22,7 @@ export default async function HomePage() {
     <>
       <Hero />
       <InfoBar />
+      <SiteProfileSection />
       <ExploreThemes />
       <FeaturedSpecies species={allSpecies} featuredSpecies={featuredSpecies} />
       <PollinatorSection />

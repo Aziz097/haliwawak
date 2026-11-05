@@ -9,22 +9,21 @@ export default function Hero() {
     <section className="relative overflow-hidden bg-brand-bg">
       <div className="page-container grid min-h-[80vh] grid-cols-1 items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
         <div className="order-2 lg:order-1">
-          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-orange-500/30 bg-brand-orange-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-brand-orange-500">
-            Lampung Timur, Indonesia
-          </span>
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-orange-500">
+            Lampung Timur
+          </p>
           <h1 className="font-heading text-4xl font-medium leading-[1.08] text-brand-ink sm:text-5xl lg:text-6xl">
             Situs Purbakala & <span className="text-brand-orange-500">Surga Polinator</span>
           </h1>
           <p className="mb-8 mt-6 max-w-lg text-lg leading-relaxed text-brand-ink-muted">
-            Temukan keanekaragaman kupu-kupu dan pelajari perannya yang tak tergantikan dalam
-            menjaga ketahanan pangan di ekosistem Situs Purbakala Pugung Raharjo.
+            Jelajahi keanekaragaman kupu-kupu dan perannya menjaga ketahanan pangan di ekosistem Situs Pugung Raharjo.
           </p>
           <div className="flex flex-col gap-4 sm:flex-row">
             <Link
               href="/katalog"
               className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-brand-orange-500 bg-white px-8 py-4 font-bold text-brand-orange-500 transition-all hover:bg-brand-surface-tint"
             >
-              <Bug className="h-5 w-5" /> Jelajahi Spesies
+              <Bug className="h-5 w-5" /> Spesies
             </Link>
           </div>
         </div>

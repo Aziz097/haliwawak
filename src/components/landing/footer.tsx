@@ -1,13 +1,12 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { MapPin, Phone, Mail, Building2 } from 'lucide-react';
 
 const NAV_ITEMS = [
-  ['Katalog Spesies', '/katalog'],
-  ['Artikel Edukasi', '/edukasi'],
-  ['Tentang Situs', '/tentang'],
-  ['Cara Berkunjung & Reservasi', '/kunjungi'],
-  ['Help Desk & Kontak Balai', '/kontak'],
+  ['Katalog', '/katalog'],
+  ['Edukasi', '/edukasi'],
+  ['Tentang', '/tentang'],
+  ['Kunjungan', '/kunjungi'],
+  ['Kontak', '/kontak'],
 ];
 
 export default function Footer() {
@@ -40,7 +39,7 @@ export default function Footer() {
           {/* Kolom 2: Navigasi */}
           <div>
             <p className="mb-4 font-heading text-sm font-bold uppercase tracking-wider text-white">
-              Navigasi Halaman
+              Menu
             </p>
             <div className="flex flex-col gap-2.5 text-sm">
               {NAV_ITEMS.map(([label, href]) => (
@@ -58,53 +57,32 @@ export default function Footer() {
 
           {/* Kolom 3: Alamat Fisik Situs */}
           <div>
-            <p className="mb-4 font-heading text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-brand-accent-amber" /> Lokasi Fisik Situs
+            <p className="mb-4 font-heading text-sm font-bold uppercase tracking-wider text-white">
+              Lokasi Situs
             </p>
-            <div className="space-y-3 text-sm text-white/80">
-              <p className="leading-relaxed">
-                <span className="font-semibold text-white block">Situs Purbakala Pugung Raharjo</span>
-                Jalan Taman Purbakala No. 03, Desa Pugung Raharjo, Kec. Sekampung Udik, Kab. Lampung Timur, Provinsi Lampung 34371
-              </p>
-              <div className="pt-1">
-                <span className="inline-block rounded-md bg-white/10 px-2.5 py-1 text-xs text-brand-orange-200">
-                  Buka: 08.00 &ndash; 16.00 WIB (Gratis)
-                </span>
-              </div>
+            <div className="text-sm leading-relaxed flex flex-col gap-2">
+              <p className="font-semibold text-white">Situs Purbakala Pugung Raharjo</p>
+              <p>Desa Pugung Raharjo, Kec. Sekampung Udik, Kab. Lampung Timur, Lampung 34383</p>
+              <p className="text-xs text-brand-orange-300/80">Jam Buka: Setiap Hari (08.00 - 16.00 WIB)</p>
             </div>
           </div>
 
-          {/* Kolom 4: Kantor Balai & Help Desk */}
+          {/* Kolom 4: Kantor Balai BPK */}
           <div>
-            <p className="mb-4 font-heading text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-brand-accent-amber" /> Kantor Pengelola Balai
+            <p className="mb-4 font-heading text-sm font-bold uppercase tracking-wider text-white">
+              Kantor Pengelola
             </p>
-            <div className="space-y-3 text-sm text-white/80">
-              <p className="leading-relaxed">
-                <span className="font-semibold text-white block">Balai Pelestarian Kebudayaan Wilayah VII</span>
-                Kantor Kerja Lampung: Jl. Zainal Abidin Pagaralam No. 36, Kec. Kedaton, Kota Bandar Lampung 35145
-              </p>
-              <div className="space-y-1.5 pt-1 text-xs">
-                <p className="flex items-center gap-2">
-                  <Phone className="h-3.5 w-3.5 text-brand-accent-amber shrink-0" />
-                  <span>Help Desk: +62 812-7890-4321 / (0721) 701-234</span>
-                </p>
-                <p className="flex items-center gap-2">
-                  <Mail className="h-3.5 w-3.5 text-brand-accent-amber shrink-0" />
-                  <span>bpk.wilayah7@kemdikbud.go.id</span>
-                </p>
-              </div>
+            <div className="text-sm leading-relaxed flex flex-col gap-2">
+              <p className="font-semibold text-white">Balai Pelestarian Kebudayaan Wil. VII</p>
+              <p>Jl. Teuku Umar No. 20, Kedaton, Kec. Kedaton, Kota Bandar Lampung, Lampung 35141</p>
+              <p className="text-xs text-brand-orange-300/80">Help Desk & Administrasi Kedinasan</p>
             </div>
           </div>
         </div>
 
-        {/* Footer Bottom */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs sm:text-sm md:flex-row">
-          <p>&copy; 2026 Eduwisata Polinator Situs Pugung Raharjo. All rights reserved.</p>
-          <p className="text-white/60 text-center md:text-right">
-            Kerja sama Pengabdian Masyarakat <span className="font-medium text-white">Institut Teknologi Sumatera (ITERA)</span>,
-            Kemdiktisaintek RI, dan <span className="font-medium text-white">Balai Pelestarian Kebudayaan (BPK) Wilayah VII</span>.
-          </p>
+        <div className="border-t border-brand-orange-950/80 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+          <p>© {new Date().getFullYear()} Eduwisata Polinator Pugung Raharjo. All rights reserved.</p>
+          <p>Kolaborasi BPK Wilayah VII & Tim Pengabdian Masyarakat ITERA</p>
         </div>
       </div>
     </footer>

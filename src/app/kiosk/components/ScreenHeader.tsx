@@ -48,10 +48,10 @@ export default function ScreenHeader({
     <FadeUp>
       <header className="flex flex-wrap items-end justify-between gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-2 border-b border-kiosk-orange-200 pb-[clamp(0.5rem,1.3vh,1rem)]">
         <div className="flex max-w-[60ch] flex-col gap-2">
-          <span className="inline-flex w-max items-center gap-2 rounded-full border border-kiosk-orange-300 bg-kiosk-orange-100 px-4 py-1.5 font-sans text-[clamp(0.75rem,0.85vw,0.95rem)] font-bold uppercase tracking-[0.2em] text-kiosk-orange-700">
+          <p className="inline-flex w-max items-center gap-2 font-sans text-[clamp(0.85rem,0.95vw,1.05rem)] font-bold uppercase tracking-[0.2em] text-kiosk-orange-700">
             <Icon className="h-4 w-4" aria-hidden="true" />
             {t(eyebrow)}
-          </span>
+          </p>
 
           <h2 className="font-serif text-[clamp(1.75rem,2.6vw,2.75rem)] font-medium leading-tight text-kiosk-ink">
             {t(title)}

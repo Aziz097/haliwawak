@@ -148,9 +148,7 @@ export default function IdleScreen({ species, onStart }: IdleScreenProps) {
           transition={{ duration: 1.2, delay: 0.2 }}
           className="flex flex-col items-start gap-[1.618rem]"
         >
-          <span className="flex items-center gap-2 rounded-full border border-kiosk-orange-300 bg-kiosk-orange-100 px-4 py-1.5 font-sans text-[1rem] font-semibold text-kiosk-orange-700">
-            <Sparkles className="h-4 w-4" /> Virtual Insektarium
-          </span>
+          <p className="font-sans text-[clamp(0.85rem,1vw,1.1rem)] font-bold uppercase tracking-[0.2em] text-kiosk-orange-700">Virtual Insektarium</p>
 
           <h1 className="font-serif text-[4.236rem] leading-[1.05] tracking-tight text-kiosk-ink">
             Eduwisata

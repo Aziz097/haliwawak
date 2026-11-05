@@ -4,11 +4,11 @@ import MobileNav from './mobile-nav';
 
 const NAV_LINKS = [
   { label: 'Beranda', href: '/' },
-  { label: 'Katalog Spesies', href: '/katalog' },
-  { label: 'Artikel Edukasi', href: '/edukasi' },
-  { label: 'Tentang Situs', href: '/tentang' },
-  { label: 'Kunjungan & Reservasi', href: '/kunjungi' },
-  { label: 'Help Desk & Kontak', href: '/kontak' },
+  { label: 'Katalog', href: '/katalog' },
+  { label: 'Edukasi', href: '/edukasi' },
+  { label: 'Tentang', href: '/tentang' },
+  { label: 'Kunjungan', href: '/kunjungi' },
+  { label: 'Kontak', href: '/kontak' },
 ];
 
 export default function Navbar() {

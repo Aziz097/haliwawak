@@ -71,10 +71,9 @@ export default function ReservationForm() {
         <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-green-100 text-green-600">
           <CheckCircle2 className="size-8" />
         </div>
-        <h3 className="font-heading text-2xl font-bold">Reservasi Berhasil Terkirim!</h3>
+        <h3 className="font-heading text-2xl font-bold">Reservasi Berhasil Terkirim</h3>
         <p className="mx-auto mt-2 max-w-md text-sm text-green-800 leading-relaxed">
-          Terima kasih. Permohonan reservasi kunjungan Anda telah masuk ke sistem pengelola Situs Pugung Raharjo.
-          Petugas kami akan menghubungi nomor kontak penanggung jawab untuk konfirmasi jadwal kunjungan.
+          Permohonan kunjungan telah tersimpan. Petugas akan menghubungi kontak penanggung jawab untuk konfirmasi.
         </p>
         <div className="mt-6">
           <Button
@@ -96,14 +95,13 @@ export default function ReservationForm() {
     >
       <div className="border-b border-brand-surface-tint pb-4">
         <div className="flex items-center gap-2 text-brand-orange-600 font-semibold text-sm">
-          <Calendar className="w-4 h-4" /> Formulir Resmi Kunjungan
+          <Calendar className="w-4 h-4" /> Reservasi Rombongan
         </div>
         <h3 className="font-heading text-xl sm:text-2xl font-bold text-brand-ink mt-1">
-          Pendaftaran & Reservasi Kunjungan Rombongan
+          Formulir Kunjungan
         </h3>
         <p className="text-xs sm:text-sm text-brand-ink-muted mt-1">
-          Dianjurkan bagi sekolah, perguruan tinggi, komunitas, atau instansi yang akan berkunjung
-          secara berkelompok (lebih dari 5 orang) agar didampingi oleh petugas edukasi situs.
+          Untuk kunjungan rombongan studi, komunitas, atau instansi (&gt;5 orang).
         </p>
       </div>
 
@@ -116,42 +114,42 @@ export default function ReservationForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <Label htmlFor="groupName">Nama Rombongan / Komunitas *</Label>
+          <Label htmlFor="groupName">Nama Rombongan *</Label>
           <Input
             id="groupName"
             value={formData.groupName}
             onChange={(e) => setFormData({ ...formData, groupName: e.target.value })}
-            placeholder="Contoh: SMA Negeri 1 Bandar Lampung"
+            placeholder="Contoh: SMAN 1 Bandar Lampung"
             required
             className="mt-1.5"
           />
         </div>
 
         <div>
-          <Label htmlFor="institution">Asal Instansi / Sekolah (Opsional)</Label>
+          <Label htmlFor="institution">Instansi / Sekolah</Label>
           <Input
             id="institution"
             value={formData.institution}
             onChange={(e) => setFormData({ ...formData, institution: e.target.value })}
-            placeholder="Contoh: Dinas Pendidikan / Universitas"
+            placeholder="Nama instansi (opsional)"
             className="mt-1.5"
           />
         </div>
 
         <div>
-          <Label htmlFor="leaderName">Nama Penanggung Jawab / Koordinator *</Label>
+          <Label htmlFor="leaderName">Penanggung Jawab *</Label>
           <Input
             id="leaderName"
             value={formData.leaderName}
             onChange={(e) => setFormData({ ...formData, leaderName: e.target.value })}
-            placeholder="Nama lengkap pemohon"
+            placeholder="Nama lengkap"
             required
             className="mt-1.5"
           />
         </div>
 
         <div>
-          <Label htmlFor="phone">Nomor WhatsApp / HP Aktif *</Label>
+          <Label htmlFor="phone">WhatsApp / No. HP *</Label>
           <Input
             id="phone"
             type="tel"
@@ -164,7 +162,7 @@ export default function ReservationForm() {
         </div>
 
         <div>
-          <Label htmlFor="visitDate">Rencana Tanggal Kunjungan *</Label>
+          <Label htmlFor="visitDate">Tanggal Kunjungan *</Label>
           <Input
             id="visitDate"
             type="date"
@@ -176,7 +174,7 @@ export default function ReservationForm() {
         </div>
 
         <div>
-          <Label htmlFor="visitTime">Jam Kunjungan (08.00 - 15.00 WIB)</Label>
+          <Label htmlFor="visitTime">Jam Kunjungan</Label>
           <Input
             id="visitTime"
             type="time"
@@ -187,21 +185,21 @@ export default function ReservationForm() {
         </div>
 
         <div>
-          <Label htmlFor="visitorCount">Jumlah Pengunjung (Orang) *</Label>
+          <Label htmlFor="visitorCount">Jumlah Peserta *</Label>
           <Input
             id="visitorCount"
             type="number"
             min="1"
             value={formData.visitorCount}
             onChange={(e) => setFormData({ ...formData, visitorCount: e.target.value })}
-            placeholder="Perkiraan jumlah orang"
+            placeholder="Jumlah orang"
             required
             className="mt-1.5"
           />
         </div>
 
         <div>
-          <Label htmlFor="purpose">Tujuan Kunjungan</Label>
+          <Label htmlFor="purpose">Tujuan</Label>
           <select
             id="purpose"
             value={formData.purpose}
@@ -218,31 +216,31 @@ export default function ReservationForm() {
       </div>
 
       <div>
-        <Label htmlFor="notes">Catatan Tambahan (Kebutuhan Pemandu / Khusus)</Label>
+        <Label htmlFor="notes">Catatan Khusus</Label>
         <textarea
           id="notes"
           rows={3}
           value={formData.notes}
           onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-          placeholder="Tuliskan jika ada kebutuhan khusus atau permohonan pemandu edukasi..."
+          placeholder="Kebutuhan pemandu atau catatan lain..."
           className="mt-1.5 w-full rounded-xl border border-brand-orange-200 bg-white p-3 text-sm text-brand-ink focus:border-brand-orange-500 focus:outline-none focus:ring-2 focus:ring-brand-orange-200"
         />
       </div>
 
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
         <p className="text-xs text-brand-ink-muted">
-          * Konfirmasi resmi akan dikirim melalui WhatsApp atau Telepon oleh staf situs.
+          * Konfirmasi akan dikirim melalui WhatsApp oleh petugas.
         </p>
         <Button
           type="submit"
           disabled={loading}
-          className="w-full sm:w-auto min-w-[180px] bg-brand-orange-500 hover:bg-brand-orange-600 text-white font-bold"
+          className="w-full sm:w-auto min-w-[160px] bg-brand-orange-500 hover:bg-brand-orange-600 text-white font-bold"
         >
           {loading ? (
             'Mengirim...'
           ) : (
             <span className="flex items-center gap-2">
-              <Send className="w-4 h-4" /> Ajukan Reservasi
+              <Send className="w-4 h-4" /> Kirim Reservasi
             </span>
           )}
         </Button>

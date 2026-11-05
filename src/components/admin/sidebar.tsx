@@ -25,7 +25,7 @@ const NAV = [
   { href: '/admin/posts', label: 'Spesies', icon: Bug, group: 'Menu Utama' },
   { href: '/admin/konten', label: 'Konten', icon: FileText, group: 'Menu Utama' },
   { href: '/admin/reservasi', label: 'Reservasi', icon: CalendarCheck, group: 'Menu Utama' },
-  { href: '/admin/pages', label: 'Halaman Statis', icon: LayoutList, group: 'Menu Utama' },
+  { href: '/admin/pages', label: 'Halaman', icon: LayoutList, group: 'Menu Utama' },
   { href: '/admin/media', label: 'Media', icon: Image, group: 'Menu Utama' },
   { href: '/admin/users', label: 'Pengguna', icon: Users, group: 'Sistem' },
   { href: '/admin/settings', label: 'Pengaturan', icon: Settings, group: 'Sistem' },

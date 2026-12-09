@@ -22,7 +22,7 @@ export default function MobileNav({ links }: { links: { label: string; href: str
       </DialogTrigger>
       <DialogContent className="max-w-sm">
         <DialogTitle className="mb-4">Menu</DialogTitle>
-        <nav className="flex flex-col">
+        <nav aria-label="Menu seluler" className="flex flex-col">
           {links.map((link) => (
             <DialogClose asChild key={link.href}>
               <Link

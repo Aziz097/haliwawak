@@ -14,7 +14,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
   if (!article || article.status !== 'active') notFound();
 
   return (
-    <main className="min-h-screen bg-brand-bg py-12">
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-brand-bg py-12">
       <div className="page-container">
         <Link
           href="/edukasi"

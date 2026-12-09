@@ -19,6 +19,7 @@
  */
 
 import { useMemo } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { useKioskNavigation } from './navigation/useKioskNavigation';
 import { useIdleTimer } from './hooks/useIdleTimer';
 import { IDLE_TIMEOUT_MS } from './kiosk-theme/motion';
@@ -49,22 +50,24 @@ export default function KioskPage() {
   };
 
   return (
-    <KioskOrientationGuard>
-      <LanguageProvider initial="id">
-        <KioskShell
-          current={state.current}
-          direction={state.direction}
-          species={species}
-          canGoBack={canGoBack}
-          hasNext={nextScreen !== null}
-          usedFallback={false}
-          onStart={handleStart}
-          onSelectTile={go}
-          onBack={back}
-          onForward={() => nextScreen && go(nextScreen)}
-          onHome={home}
-        />
-      </LanguageProvider>
-    </KioskOrientationGuard>
+    <MotionConfig reducedMotion="user">
+      <KioskOrientationGuard>
+        <LanguageProvider initial="id">
+          <KioskShell
+            current={state.current}
+            direction={state.direction}
+            species={species}
+            canGoBack={canGoBack}
+            hasNext={nextScreen !== null}
+            usedFallback={false}
+            onStart={handleStart}
+            onSelectTile={go}
+            onBack={back}
+            onForward={() => nextScreen && go(nextScreen)}
+            onHome={home}
+          />
+        </LanguageProvider>
+      </KioskOrientationGuard>
+    </MotionConfig>
   );
 }

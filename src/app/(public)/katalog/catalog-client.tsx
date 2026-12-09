@@ -25,51 +25,63 @@ export default function CatalogClient({ species }: { species: PublicSpeciesListI
 
   return (
     <div>
-      <div className="mb-8">
-        <div className="relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-ink-muted" />
-          <Input
-            type="search"
-            aria-label="Cari spesies"
-            placeholder="Cari spesies..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="py-3 pl-11"
-          />
+      <search aria-label="Cari dan saring spesies kupu-kupu">
+        <div className="mb-8">
+          <div className="relative">
+            <Search
+              aria-hidden="true"
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-ink-muted"
+            />
+            <Input
+              type="search"
+              name="q"
+              aria-label="Cari spesies"
+              placeholder="Cari spesies..."
+              spellCheck={false}
+              autoCapitalize="none"
+              enterKeyHint="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="py-3 pl-11"
+            />
+          </div>
         </div>
-      </div>
 
-      <div className="flex flex-wrap gap-2 mb-8">
-        {families.map((f) => (
-          <button
-            key={f}
-            onClick={() => setFamily(f)}
-            aria-pressed={family === f}
-            className={`min-h-11 px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
-              family === f
-                ? 'bg-brand-orange-500 text-white'
-                : 'bg-brand-surface border border-brand-surface-tint text-brand-ink-muted hover:border-brand-orange-500/30'
-            }`}
-          >
-            {f}
-          </button>
-        ))}
-      </div>
+        <div className="flex flex-wrap gap-2 mb-8">
+          {families.map((f) => (
+            <button
+              key={f}
+              type="button"
+              onClick={() => setFamily(f)}
+              aria-pressed={family === f}
+              className={`min-h-11 px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
+                family === f
+                  ? 'bg-brand-orange-500 text-white'
+                  : 'bg-brand-surface border border-brand-surface-tint text-brand-ink-muted hover:border-brand-orange-500/30'
+              }`}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+      </search>
 
       {filtered.length === 0 ? (
         <div className="text-center py-20">
-          <Bug className="w-12 h-12 text-brand-ink-muted mx-auto mb-4" />
+          <Bug aria-hidden="true" className="w-12 h-12 text-brand-ink-muted mx-auto mb-4" />
           <p className="text-brand-ink-muted text-lg">Tidak ada spesies ditemukan</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((s) => {
+          {filtered.map((s, idx) => {
             const href = `/katalog/${s.slug || slugify(s.commonName, s.id)}`;
             return (
               <Link
                 key={s.id}
                 href={href}
-                className="group bg-brand-surface border border-brand-surface-tint rounded-2xl overflow-hidden hover:border-brand-orange-500/30 hover:shadow-lg transition-all"
+                className={`group bg-brand-surface border border-brand-surface-tint rounded-2xl overflow-hidden hover:border-brand-orange-500/30 hover:shadow-lg transition-all ${
+                  idx >= 6 ? 'offscreen-card' : ''
+                }`}
               >
                 <div className="aspect-[4/3] bg-brand-orange-100 relative">
                   {s.primaryPhotoUrl ? (
@@ -82,7 +94,10 @@ export default function CatalogClient({ species }: { species: PublicSpeciesListI
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
-                      <ImageOff className="w-10 h-10 text-brand-orange-500/30" />
+                      <ImageOff
+                        aria-hidden="true"
+                        className="w-10 h-10 text-brand-orange-500/30"
+                      />
                     </div>
                   )}
                   {s.iucnStatus && (
@@ -90,9 +105,9 @@ export default function CatalogClient({ species }: { species: PublicSpeciesListI
                   )}
                 </div>
                 <div className="p-5">
-                  <h3 className="font-heading font-bold text-brand-ink text-xl mb-1 group-hover:text-brand-orange-500 transition-colors">
+                  <h2 className="font-heading font-bold text-brand-ink text-xl mb-1 group-hover:text-brand-orange-500 transition-colors">
                     {s.commonName}
-                  </h3>
+                  </h2>
                   <p className="text-brand-ink-muted italic text-sm mb-3">{s.scientificName}</p>
                   {s.family && (
                     <span className="inline-block text-xs font-medium text-brand-accent-amber bg-brand-accent-amber/10 px-2 py-1 rounded">

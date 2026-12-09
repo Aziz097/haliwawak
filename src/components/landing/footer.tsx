@@ -22,6 +22,7 @@ export default function Footer() {
                 alt="Logo Eduwisata Polinator"
                 width={40}
                 height={40}
+                loading="lazy"
                 className="opacity-90"
               />
               <span className="font-heading text-lg font-bold tracking-wide text-white">
@@ -37,23 +38,27 @@ export default function Footer() {
           </div>
 
           {/* Kolom 2: Navigasi */}
-          <div>
+          <nav aria-label="Footer">
             <p className="mb-4 font-heading text-sm font-bold uppercase tracking-wider text-white">
               Menu
             </p>
-            <div className="flex flex-col gap-2.5 text-sm">
+            <ul className="flex flex-col gap-2.5 text-sm">
               {NAV_ITEMS.map(([label, href]) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className="flex items-center gap-2 transition-colors hover:text-brand-orange-300"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand-accent-amber shrink-0" />
-                  <span>{label}</span>
-                </Link>
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="flex items-center gap-2 transition-colors hover:text-brand-orange-300"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-brand-accent-amber shrink-0"
+                    />
+                    <span>{label}</span>
+                  </Link>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </nav>
 
           {/* Kolom 3: Alamat Fisik Situs */}
           <div>

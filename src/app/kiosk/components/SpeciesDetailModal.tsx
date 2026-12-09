@@ -35,7 +35,7 @@ export default function SpeciesDetailModal({ open, onClose, species }: SpeciesDe
                 initial="initial"
                 animate="animate"
                 exit="exit"
-                className="fixed inset-0 z-50 bg-kiosk-ink/55 backdrop-blur-sm"
+                className="fixed inset-0 z-50 overscroll-contain bg-kiosk-ink/55 backdrop-blur-sm"
                 onClick={onClose}
               />
             </Dialog.Overlay>
@@ -70,7 +70,7 @@ export default function SpeciesDetailModal({ open, onClose, species }: SpeciesDe
               </div>
 
               {/* Info */}
-              <div className="flex w-full flex-col overflow-y-auto p-8 md:w-1/2">
+              <div className="flex w-full flex-col overflow-y-auto overscroll-contain p-8 md:w-1/2">
                 <div className="mb-6 flex items-start justify-between">
                   <div>
                     <span className="text-xs font-bold uppercase tracking-[0.2em] text-kiosk-orange-700">

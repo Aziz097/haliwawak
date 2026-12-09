@@ -90,14 +90,28 @@
   * {
     box-sizing: border-box;
   }
-  html {
-    scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
     background-color: var(--color-brand-bg);
     color: var(--color-brand-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  main p {
+    text-wrap: pretty;
+  }
+  :where(a:any-link, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid var(--color-brand-orange-700);
+    outline-offset: 2px;
   }
 }
 
@@ -114,6 +128,36 @@
 
   .section-kicker {
     @apply text-xs font-bold uppercase tracking-[0.16em] text-brand-orange-500;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    border-radius: 0.75rem;
+    background-color: var(--color-brand-orange-700);
+    color: #ffffff;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-modal);
+  }
+  .skip-link:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .offscreen-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 340px;
   }
 }
 
@@ -184,15 +228,5 @@
 @container (max-height: 72px) {
   .kiosk-tile-icon {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }

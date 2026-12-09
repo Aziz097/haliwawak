@@ -19,8 +19,8 @@ export default function InfoModal({ open, onClose, card }: InfoModalProps) {
   return (
     <Dialog.Root open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-kiosk-ink/40" onClick={onClose} />
-        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-[2rem] bg-white p-0 shadow-[0_20px_60px_rgba(30,51,40,0.18)] outline-none">
+        <Dialog.Overlay className="fixed inset-0 z-50 overscroll-contain bg-kiosk-ink/40" onClick={onClose} />
+        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-[900px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[2rem] bg-white p-0 shadow-[0_20px_60px_rgba(30,51,40,0.18)] outline-none">
           <div className="flex max-h-[85vh] flex-col">
             <div className="flex items-start justify-between border-b border-kiosk-orange-100 p-8">
               <div>
@@ -41,7 +41,7 @@ export default function InfoModal({ open, onClose, card }: InfoModalProps) {
               </button>
             </div>
 
-            <div className="overflow-y-auto p-8">
+            <div className="overflow-y-auto overscroll-contain p-8">
               <Dialog.Description asChild>
                 <p className="text-lg leading-relaxed text-kiosk-ink-muted">{sci(t(card.body))}</p>
               </Dialog.Description>

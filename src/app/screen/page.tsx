@@ -28,6 +28,7 @@
  */
 
 import { useMemo } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { useKioskNavigation } from '../kiosk/navigation/useKioskNavigation';
 import { useIdleTimer } from '../kiosk/hooks/useIdleTimer';
 import { IDLE_TIMEOUT_MS } from '../kiosk/kiosk-theme/motion';
@@ -57,22 +58,24 @@ export default function ScreenPage() {
   };
 
   return (
-    <KioskOrientationGuard>
-      <LanguageProvider initial="id">
-        <ScreenShell
-          current={state.current}
-          direction={state.direction}
-          species={species}
-          canGoBack={canGoBack}
-          hasNext={nextScreen !== null}
-          usedFallback={false}
-          onStart={handleStart}
-          onSelectTile={go}
-          onBack={back}
-          onForward={() => nextScreen && go(nextScreen)}
-          onHome={home}
-        />
-      </LanguageProvider>
-    </KioskOrientationGuard>
+    <MotionConfig reducedMotion="user">
+      <KioskOrientationGuard>
+        <LanguageProvider initial="id">
+          <ScreenShell
+            current={state.current}
+            direction={state.direction}
+            species={species}
+            canGoBack={canGoBack}
+            hasNext={nextScreen !== null}
+            usedFallback={false}
+            onStart={handleStart}
+            onSelectTile={go}
+            onBack={back}
+            onForward={() => nextScreen && go(nextScreen)}
+            onHome={home}
+          />
+        </LanguageProvider>
+      </KioskOrientationGuard>
+    </MotionConfig>
   );
 }

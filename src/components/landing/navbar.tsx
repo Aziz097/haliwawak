@@ -14,7 +14,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-brand-orange-200 bg-brand-bg/95 backdrop-blur-sm">
-      <nav className="page-container flex items-center justify-between gap-4 py-3.5">
+      <nav aria-label="Utama" className="page-container flex items-center justify-between gap-4 py-3.5">
         <Link href="/" className="flex items-center gap-3 shrink-0">
           <Image
             src="/kupu2-logo-black.svg"

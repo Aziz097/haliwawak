@@ -19,7 +19,7 @@ export default async function HomePage() {
   const featuredSpecies = flagged.length > 0 ? flagged : allSpecies.slice(0, 4);
 
   return (
-    <>
+    <main id="main-content" tabIndex={-1}>
       <Hero />
       <InfoBar />
       <SiteProfileSection />
@@ -28,6 +28,6 @@ export default async function HomePage() {
       <PollinatorSection />
       <LatestArticles articles={activeArticles} />
       <VisitCta />
-    </>
+    </main>
   );
 }

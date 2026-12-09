@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function KontakPage() {
   return (
-    <main className="min-h-screen bg-brand-bg">
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-brand-bg">
       {/* Header Banner */}
       <section className="bg-brand-ink text-white py-20 border-b border-brand-orange-950">
         <div className="page-container text-center">

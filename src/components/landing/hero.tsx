@@ -23,7 +23,7 @@ export default function Hero() {
               href="/katalog"
               className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-brand-orange-500 bg-white px-8 py-4 font-bold text-brand-orange-500 transition-all hover:bg-brand-surface-tint"
             >
-              <Bug className="h-5 w-5" /> Spesies
+              <Bug className="h-5 w-5" aria-hidden="true" /> Spesies
             </Link>
           </div>
         </div>
@@ -35,10 +35,14 @@ export default function Hero() {
               alt="Punden Berundak VI Taman Purbakala Pugung Raharjo"
               fill
               priority
+              fetchPriority="high"
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-tr from-brand-ink/20 to-transparent" />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-tr from-brand-ink/20 to-transparent"
+            />
           </div>
         </div>
       </div>

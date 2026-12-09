@@ -22,11 +22,11 @@ export function DialogContent({
 }: React.ComponentProps<typeof DialogPrimitive.Content>) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-brand-ink/50 backdrop-blur-sm" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 overscroll-contain bg-brand-ink/50 backdrop-blur-sm" />
       <DialogPrimitive.Content
         className={cn(
           // max-h + overflow so long content stays reachable on short screens.
-          'fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-brand-lg bg-brand-surface p-6 shadow-modal outline-none',
+          'fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-brand-lg bg-brand-surface p-6 shadow-modal outline-none',
           className,
         )}
         {...props}

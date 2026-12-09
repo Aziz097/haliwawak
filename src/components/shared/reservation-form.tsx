@@ -91,13 +91,17 @@ export default function ReservationForm() {
   return (
     <form
       onSubmit={handleSubmit}
+      aria-labelledby="reservation-form-title"
       className="rounded-2xl border border-brand-surface-tint bg-white p-6 sm:p-8 shadow-sm space-y-6"
     >
       <div className="border-b border-brand-surface-tint pb-4">
         <div className="flex items-center gap-2 text-brand-orange-600 font-semibold text-sm">
-          <Calendar className="w-4 h-4" /> Reservasi Rombongan
+          <Calendar aria-hidden="true" className="w-4 h-4" /> Reservasi Rombongan
         </div>
-        <h3 className="font-heading text-xl sm:text-2xl font-bold text-brand-ink mt-1">
+        <h3
+          id="reservation-form-title"
+          className="font-heading text-xl sm:text-2xl font-bold text-brand-ink mt-1"
+        >
           Formulir Kunjungan
         </h3>
         <p className="text-xs sm:text-sm text-brand-ink-muted mt-1">
@@ -106,8 +110,11 @@ export default function ReservationForm() {
       </div>
 
       {error && (
-        <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-xs sm:text-sm text-red-700">
-          <AlertCircle className="w-5 h-5 shrink-0 text-red-500 mt-0.5" />
+        <div
+          role="alert"
+          className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-xs sm:text-sm text-red-700"
+        >
+          <AlertCircle aria-hidden="true" className="w-5 h-5 shrink-0 text-red-500 mt-0.5" />
           <span>{error}</span>
         </div>
       )}
@@ -117,6 +124,8 @@ export default function ReservationForm() {
           <Label htmlFor="groupName">Nama Rombongan *</Label>
           <Input
             id="groupName"
+            name="groupName"
+            enterKeyHint="next"
             value={formData.groupName}
             onChange={(e) => setFormData({ ...formData, groupName: e.target.value })}
             placeholder="Contoh: SMAN 1 Bandar Lampung"
@@ -129,6 +138,9 @@ export default function ReservationForm() {
           <Label htmlFor="institution">Instansi / Sekolah</Label>
           <Input
             id="institution"
+            name="institution"
+            autoComplete="organization"
+            enterKeyHint="next"
             value={formData.institution}
             onChange={(e) => setFormData({ ...formData, institution: e.target.value })}
             placeholder="Nama instansi (opsional)"
@@ -140,6 +152,9 @@ export default function ReservationForm() {
           <Label htmlFor="leaderName">Penanggung Jawab *</Label>
           <Input
             id="leaderName"
+            name="leaderName"
+            autoComplete="name"
+            enterKeyHint="next"
             value={formData.leaderName}
             onChange={(e) => setFormData({ ...formData, leaderName: e.target.value })}
             placeholder="Nama lengkap"
@@ -152,7 +167,11 @@ export default function ReservationForm() {
           <Label htmlFor="phone">WhatsApp / No. HP *</Label>
           <Input
             id="phone"
+            name="phone"
             type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            enterKeyHint="next"
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
             placeholder="0812-xxxx-xxxx"
@@ -165,6 +184,7 @@ export default function ReservationForm() {
           <Label htmlFor="visitDate">Tanggal Kunjungan *</Label>
           <Input
             id="visitDate"
+            name="visitDate"
             type="date"
             value={formData.visitDate}
             onChange={(e) => setFormData({ ...formData, visitDate: e.target.value })}
@@ -177,6 +197,7 @@ export default function ReservationForm() {
           <Label htmlFor="visitTime">Jam Kunjungan</Label>
           <Input
             id="visitTime"
+            name="visitTime"
             type="time"
             value={formData.visitTime}
             onChange={(e) => setFormData({ ...formData, visitTime: e.target.value })}
@@ -188,7 +209,9 @@ export default function ReservationForm() {
           <Label htmlFor="visitorCount">Jumlah Peserta *</Label>
           <Input
             id="visitorCount"
+            name="visitorCount"
             type="number"
+            inputMode="numeric"
             min="1"
             value={formData.visitorCount}
             onChange={(e) => setFormData({ ...formData, visitorCount: e.target.value })}
@@ -202,6 +225,7 @@ export default function ReservationForm() {
           <Label htmlFor="purpose">Tujuan</Label>
           <select
             id="purpose"
+            name="purpose"
             value={formData.purpose}
             onChange={(e) => setFormData({ ...formData, purpose: e.target.value })}
             className="mt-1.5 w-full rounded-xl border border-brand-orange-200 bg-white px-3.5 py-2.5 text-sm text-brand-ink focus:border-brand-orange-500 focus:outline-none focus:ring-2 focus:ring-brand-orange-200"
@@ -219,6 +243,7 @@ export default function ReservationForm() {
         <Label htmlFor="notes">Catatan Khusus</Label>
         <textarea
           id="notes"
+          name="notes"
           rows={3}
           value={formData.notes}
           onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
@@ -240,7 +265,7 @@ export default function ReservationForm() {
             'Mengirim...'
           ) : (
             <span className="flex items-center gap-2">
-              <Send className="w-4 h-4" /> Kirim Reservasi
+              <Send aria-hidden="true" className="w-4 h-4" /> Kirim Reservasi
             </span>
           )}
         </Button>

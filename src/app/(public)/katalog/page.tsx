@@ -7,7 +7,7 @@ export default async function KatalogPage() {
   const allSpecies = await getPublicSpecies();
 
   return (
-    <main className="min-h-screen bg-brand-bg">
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-brand-bg">
       <div className="page-container py-12">
         <div className="mb-10">
           <p className="section-kicker mb-2">Ensiklopedia Spesies</p>

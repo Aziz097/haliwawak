@@ -42,7 +42,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-brand-orange-600 shadow-lg">
-            <Bug className="size-7 text-white" />
+            <Bug aria-hidden="true" className="size-7 text-white" />
           </div>
           <h1 className="font-heading text-3xl font-bold text-white">CMS Pugung</h1>
         </div>
@@ -64,9 +64,13 @@ export default function LoginPage() {
             </Label>
             <Input
               id="email"
+              name="email"
               type="email"
               required
-              autoComplete="email"
+              autoComplete="username"
+              spellCheck={false}
+              autoCapitalize="none"
+              enterKeyHint="next"
               placeholder="admin@haliwawak.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -80,9 +84,11 @@ export default function LoginPage() {
             <div className="relative">
               <Input
                 id="password"
+                name="password"
                 type={showPassword ? 'text' : 'password'}
                 required
                 autoComplete="current-password"
+                enterKeyHint="done"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -90,11 +96,16 @@ export default function LoginPage() {
               />
               <button
                 type="button"
+                aria-pressed={showPassword}
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-brand-ink-muted hover:text-brand-ink"
                 aria-label={showPassword ? 'Sembunyikan password' : 'Lihat password'}
               >
-                {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                {showPassword ? (
+                  <EyeOff aria-hidden="true" className="size-4" />
+                ) : (
+                  <Eye aria-hidden="true" className="size-4" />
+                )}
               </button>
             </div>
           </div>

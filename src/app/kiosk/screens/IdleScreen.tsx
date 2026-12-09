@@ -12,7 +12,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Hand, MapPin, Sparkles } from 'lucide-react';
+import { Hand, MapPin } from 'lucide-react';
 import type { KioskSpecies } from '../lib/speciesMapping';
 import { idleCycleIndex } from '../lib/idleCycle';
 import { IDLE_CYCLE_MS } from '../kiosk-theme/motion';

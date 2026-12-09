@@ -60,7 +60,7 @@ export default function KetahananPanganScreen() {
       >
         <KioskImage
           src={KIOSK_ASSETS.scenes.ketahananPangan}
-          alt="Kupu-kupu penyerbuk di sekitar ladang Situs Pugung Raharjo"
+          alt="Foto udara kawasan Situs Pugung Raharjo dan lahan pertanian sekitarnya"
           imgClassName="object-center"
           className="w-full"
         />

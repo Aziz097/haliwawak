@@ -90,7 +90,7 @@ export const SITE_MAP_TILES: TileMeta[] = [
     screen: 'LIVING_HERITAGE',
     label: { id: 'The Living Heritage', en: 'The Living Heritage' },
     icon: 'Landmark',
-    image: '/kiosk/scenes/living-heritage-2.webp',
+    image: '/kiosk/scenes/batu-mayat-v2.webp',
   },
   {
     screen: 'VIRTUAL_INSEKTARIUM',
@@ -114,13 +114,13 @@ export const SITE_MAP_TILES: TileMeta[] = [
     screen: 'KETAHANAN_PANGAN',
     label: { id: 'Ketahanan Pangan', en: 'Food Security' },
     icon: 'Wheat',
-    image: '/kiosk/scenes/ketahanan-pangan.webp',
+    image: '/kiosk/scenes/foto-udara-v2.webp',
   },
   {
     screen: 'KOLAM_MEGALITIK',
     label: { id: 'Menjaga Kolam Megalitik', en: 'Protecting the Megalithic Spring' },
     icon: 'Droplets',
-    image: '/kiosk/scenes/kolam-1.webp',
+    image: '/kiosk/scenes/kolam-megalitik-v2.webp',
   },
   {
     screen: 'CALL_TO_ACTION',

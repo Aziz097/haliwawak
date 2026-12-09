@@ -80,7 +80,7 @@ const PAGES = [
 <section style="padding:4rem 1rem; background:#FFE8D9; border-top:1px solid #e5e7eb;">
   <div style="max-width:720px; margin:0 auto;">
     <h2 style="font-size:1.875rem; font-weight:bold; margin-bottom:1.5rem;">Lokasi</h2>
-    <p style="color:#6b7280; line-height:1.75; margin-bottom:2rem;">Jl. Pugung Raharjo, Kecamatan Sekampung Udik, Kabupaten Lampung Timur, Provinsi Lampung 34192</p>
+    <p style="color:#6b7280; line-height:1.75; margin-bottom:2rem;">Jl. Taman Purbakala No.03, Desa Pugung Raharjo, Kecamatan Sekampung Udik, Kabupaten Lampung Timur, Provinsi Lampung, 34384</p>
 
     <h2 style="font-size:1.5rem; font-weight:bold; margin-bottom:1rem;">Call to Action</h2>
     <p style="color:#6b7280; line-height:1.75; margin-bottom:1.5rem;">Kepakan sayap kupu-kupu di Pugung Raharjo adalah tanda alam yang sehat. Mari ambil peran nyata untuk menjaga kelestarian mereka hari ini!</p>
@@ -125,13 +125,13 @@ const PAGES = [
 <section style="padding:4rem 1rem;">
   <div style="max-width:720px; margin:0 auto;">
     <div style="background:white; border:1px solid #e5e7eb; border-radius:1rem; padding:2rem; margin-bottom:2rem;">
-      <h2 style="font-size:1.5rem; font-weight:bold; margin-bottom:1rem;">Alamat</h2>
-      <p style="color:#6b7280; line-height:1.75;">Jl. Pugung Raharjo, Kecamatan Sekampung Udik, Kabupaten Lampung Timur, Provinsi Lampung 34192</p>
+      <h2 style="font-size:1.5rem; font-weight:bold; margin-bottom:1rem;">Lokasi Situs</h2>
+      <p style="color:#6b7280; line-height:1.75;">Situs Cagar Budaya Peringkat Nasional Taman Purbakala Pugungraharjo &mdash; Jl. Taman Purbakala No.03, Desa Pugung Raharjo, Kecamatan Sekampung Udik, Kabupaten Lampung Timur, Provinsi Lampung, 34384</p>
     </div>
     <div style="background:white; border:1px solid #e5e7eb; border-radius:1rem; padding:2rem; margin-bottom:2rem;">
-      <h2 style="font-size:1.5rem; font-weight:bold; margin-bottom:1rem;">Telepon &amp; Email</h2>
-      <p style="color:#6b7280; margin-bottom:0.5rem;">Telepon: (0725) 123456</p>
-      <p style="color:#6b7280;">Email: info@pugungraharjo.go.id</p>
+      <h2 style="font-size:1.5rem; font-weight:bold; margin-bottom:1rem;">Kantor Pengelola &amp; Email</h2>
+      <p style="color:#6b7280; margin-bottom:0.5rem;">Balai Pelestarian Kebudayaan Lampung &mdash; Jl. Zainal Abidin Pagaralam No. 36, Gedong Meneng/Kedaton, Kota Bandar Lampung, Lampung 35147</p>
+      <p style="color:#6b7280;">Email: bpkebudayaanlampung@kemenbud.go.id</p>
     </div>
     <div style="background:white; border:1px solid #e5e7eb; border-radius:1rem; padding:2rem;">
       <h2 style="font-size:1.5rem; font-weight:bold; margin-bottom:1rem;">Jam Operasional</h2>
@@ -161,7 +161,7 @@ const PAGES = [
         <p style="margin-bottom:0.5rem;"><strong style="color:#111;">Senin &mdash; Jumat</strong></p>
         <p style="margin-bottom:1rem;">08.00 &mdash; 16.00 WIB</p>
         <p style="margin-bottom:0.5rem;"><strong style="color:#111;">Sabtu &mdash; Minggu</strong></p>
-        <p>08.00 &mdash; 17.00 WIB</p>
+        <p>08.00 &mdash; 16.00 WIB</p>
       </div>
     </div>
     <div style="background:white; border:1px solid #e5e7eb; border-radius:1rem; padding:2rem;">
@@ -184,7 +184,7 @@ const PAGES = [
     <ul style="list-style:none; padding:0; color:#6b7280; text-align:left;">
       <li style="margin-bottom:0.75rem; padding-left:1.5rem; position:relative;">
         <span style="position:absolute; left:0; color:#F97316;">&bull;</span>
-        Tiket dapat dibeli langsung di lokasi pada hari kunjungan.
+        Tiket masuk gratis; pengunjung cukup mengisi buku tamu di pos penjagaan.
       </li>
       <li style="margin-bottom:0.75rem; padding-left:1.5rem; position:relative;">
         <span style="position:absolute; left:0; color:#F97316;">&bull;</span>

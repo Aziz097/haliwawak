@@ -46,6 +46,7 @@ const PHOTO_SLUGS: Record<string, { under: boolean }> = {
   'hypolimnas-bolina-betina': { under: true },
   'melanitis-leda': { under: true },
   'junonia-iphita': { under: true },
+  'zizina-otis': { under: false },
 };
 
 /** Scientific names whose photos are split by sex in the asset set. */

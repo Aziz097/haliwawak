@@ -15,7 +15,7 @@ export default function ShareButtons({ title, slug }: ShareButtonsProps) {
   const baseUrl =
     typeof window !== 'undefined' && window.location.origin
       ? window.location.origin
-      : 'https://haliwawak.com';
+      : 'https://haliwawakpugung.com';
   const articleUrl = `${baseUrl}/edukasi/${slug}`;
   const encodedUrl = encodeURIComponent(articleUrl);
   const encodedTitle = encodeURIComponent(`${title} — Eduwisata Polinator Pugung Raharjo`);

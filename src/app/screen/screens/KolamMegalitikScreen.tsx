@@ -73,7 +73,7 @@ export default function KolamMegalitikScreen() {
           <StaggerItem className={PHOTO_FRAME}>
             <KioskImage
               src={POOL_WIDE}
-              alt="Kolam megalitik Pugung Raharjo dikelilingi hutan rimbun"
+              alt="Kolam Megalitik Pugung Raharjo beserta pendopo dan anak tangga"
               hoverScale
               loading="eager"
               className="h-full w-full"
@@ -83,7 +83,7 @@ export default function KolamMegalitikScreen() {
           <StaggerItem className={`${PHOTO_FRAME} row-span-2`}>
             <KioskImage
               src={POOL_VISITORS}
-              alt="Pengunjung merendam kaki di tepi kolam megalitik"
+              alt="Prasasti Situs Cagar Budaya Taman Purbakala Pugung Raharjo"
               hoverScale
               loading="eager"
               className="h-full w-full"

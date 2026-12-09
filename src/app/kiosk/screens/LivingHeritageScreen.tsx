@@ -72,7 +72,7 @@ export default function LivingHeritageScreen({
         <div className="min-h-0 overflow-hidden rounded-[1.5rem] border-4 border-white shadow-[0_8px_30px_rgba(30,51,40,0.08)]">
           <KioskImage
             src={KIOSK_ASSETS.scenes.livingHeritage[2]}
-            alt="Punden berundak Situs Purbakala Pugung Raharjo"
+            alt="Punden berundak utama Situs Cagar Budaya Taman Purbakala Pugungraharjo"
             loading="eager"
             className="h-full w-full"
           />
@@ -81,7 +81,7 @@ export default function LivingHeritageScreen({
         <div className="min-h-0 overflow-hidden rounded-[1.5rem] border-4 border-white shadow-[0_8px_30px_rgba(30,51,40,0.08)]">
           <KioskImage
             src={KIOSK_ASSETS.scenes.livingHeritage[1]}
-            alt="Susunan batu megalitik di kompleks situs"
+            alt="Struktur Batu Mayat (Kandang Menjangan) di Taman Purbakala Pugung Raharjo"
             loading="eager"
             className="h-full w-full"
           />

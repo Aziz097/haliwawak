@@ -1,4 +1,4 @@
-import { Clock, Ticket, MapPin, Compass, ExternalLink } from 'lucide-react';
+import { Clock, Ticket, MapPin, ExternalLink } from 'lucide-react';
 import type { Metadata } from 'next';
 import ReservationForm from '@/components/shared/reservation-form';
 
@@ -56,10 +56,10 @@ export default function KunjungiPage() {
             <MapPin className="w-8 h-8 text-brand-orange-500 mb-3" />
             <h2 className="font-heading text-xl font-bold text-brand-ink mb-2">Lokasi Situs</h2>
             <p className="text-brand-ink font-semibold text-sm leading-relaxed mb-1">
-              Jl. Taman Purbakala No. 03, Pugung Raharjo
+              Situs Cagar Budaya Peringkat Nasional Taman Purbakala Pugungraharjo
             </p>
             <p className="text-brand-ink-muted text-xs leading-relaxed">
-              Kec. Sekampung Udik, Kab. Lampung Timur.
+              Jl. Taman Purbakala No.03, Desa Pugung Raharjo, Kecamatan Sekampung Udik, Kabupaten Lampung Timur, Provinsi Lampung, 34384.
             </p>
             <a
               href="https://maps.google.com/?q=Situs+Purbakala+Pugung+Raharjo"

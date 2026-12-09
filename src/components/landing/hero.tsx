@@ -3,7 +3,7 @@ import { Bug } from 'lucide-react';
 import Image from 'next/image';
 
 export default function Hero() {
-  const bgImage = '/kiosk/scenes/living-heritage-1.webp';
+  const bgImage = '/images/hero-punden-vi.webp';
 
   return (
     <section className="relative overflow-hidden bg-brand-bg">
@@ -32,7 +32,7 @@ export default function Hero() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2.618rem] border-4 border-white shadow-[0_20px_60px_rgba(30,51,40,0.1)]">
             <Image
               src={bgImage}
-              alt="Kupu-kupu di Pugung Raharjo"
+              alt="Punden Berundak VI Taman Purbakala Pugung Raharjo"
               fill
               priority
               sizes="(min-width: 1024px) 50vw, 100vw"

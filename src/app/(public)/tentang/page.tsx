@@ -1,40 +1,51 @@
+import Image from 'next/image';
 import { MapPin } from 'lucide-react';
 import type { Metadata } from 'next';
-import { getPublicStaticPage } from '@/lib/public-data';
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'Tentang - Situs Purbakala Pugung Raharjo',
+  title: 'Tentang - Situs Cagar Budaya Taman Purbakala Pugungraharjo',
+  description:
+    'Media Informasi, Edukasi, dan Dokumentasi Cagar Budaya Situs Cagar Budaya Peringkat Nasional Taman Purbakala Pugungraharjo.',
 };
 
-export default async function TentangPage() {
-  const page = await getPublicStaticPage('tentang-kami');
+const SITE_GALLERY = [
+  {
+    src: '/images/punden-kompleks.webp',
+    alt: 'Struktur Punden Berundak di Taman Purbakala Pugung Raharjo',
+    caption: 'Kompleks Punden Berundak Megalitik',
+  },
+  {
+    src: '/images/punden-bunga.webp',
+    alt: 'Punden berundak dikelilingi taman bunga habitat polinator',
+    caption: 'Harmoni Punden & Habitat Polinator',
+  },
+  {
+    src: '/images/papan-batu-mayat-1957.webp',
+    alt: 'Papan informasi Batu Mayat (Kandang Menjangan) temuan tahun 1957',
+    caption: 'Batu Mayat / Kandang Menjangan (Temuan 1957)',
+  },
+  {
+    src: '/images/batu-megalitik.webp',
+    alt: 'Tinggalan menhir dan batu megalitik di kawasan situs',
+    caption: 'Tinggalan Menhir & Batu Megalitik',
+  },
+];
 
-  if (page && page.isActive) {
-    return (
-      <main className="min-h-screen bg-brand-bg">
-        <div
-          className="content-narrow prose prose-stone max-w-none py-16 prose-headings:font-heading prose-headings:text-brand-ink prose-a:text-brand-orange-700"
-          dangerouslySetInnerHTML={{ __html: page.content }}
-        />
-      </main>
-    );
-  }
-
+export default function TentangPage() {
   return (
     <main className="min-h-screen bg-brand-bg">
-      <section className="bg-brand-ink text-white py-24">
-        <div className="page-container text-center">
-          <MapPin className="w-12 h-12 text-brand-orange-300 mx-auto mb-6" />
-          <h1 className="font-heading text-4xl md:text-5xl font-bold mb-6">
-            Situs Purbakala Pugung Raharjo
-          </h1>
-          <p className="text-white/60 max-w-2xl mx-auto text-lg leading-relaxed">
-            Kawasan cagar budaya dan alam di Lampung Timur yang menjadi rumah bagi keanekaragaman
-            hayati &mdash; khususnya polinator yang menjadi fondasi ketahanan pangan ekosistem
-            Lampung.
+      <section className="bg-brand-ink text-white py-20 border-b border-brand-orange-950">
+        <div className="page-container text-center max-w-4xl">
+          <MapPin className="w-11 h-11 text-brand-orange-300 mx-auto mb-5" />
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-brand-orange-400">
+            Media Informasi, Edukasi, dan Dokumentasi Cagar Budaya
           </p>
+          <h1 className="font-heading text-3xl md:text-5xl font-bold leading-tight mb-4">
+            Mengenal Warisan Sejarah Situs Cagar Budaya Peringkat Nasional Taman Purbakala
+            Pugungraharjo
+          </h1>
         </div>
       </section>
 
@@ -59,20 +70,54 @@ export default async function TentangPage() {
       </section>
 
       <section className="py-16 border-t border-brand-surface-tint">
-        <div className="content-narrow">
-          <h2 className="font-heading text-3xl font-bold text-brand-ink mb-6">
-            The Living Heritage
-          </h2>
-          <p className="text-brand-ink-muted leading-relaxed mb-8">
-            Taman Purbakala Situs Megalitik Pugung Raharjo di Lampung Timur merupakan kawasan yang
-            menyimpan nilai penting tidak hanya sebagai warisan budaya tetapi juga sebagai habitat
-            potensial bagi keanekaragaman hayati, khususnya kupu-kupu.
-          </p>
-          <p className="text-brand-ink-muted leading-relaxed italic text-sm">
-            The Pugung Raharjo Megalithic Site Archaeological Park in East Lampung holds profound
-            significance, serving not only as a vital cultural heritage site but also as a potential
-            sanctuary for biodiversity, particularly butterflies.
-          </p>
+        <div className="page-container max-w-5xl">
+          <div className="max-w-3xl mx-auto space-y-6 mb-14">
+            <h2 className="font-heading text-2xl md:text-3xl font-bold text-brand-ink">
+              Media Informasi, Edukasi, dan Dokumentasi Cagar Budaya
+            </h2>
+            <p className="text-brand-ink-muted leading-relaxed text-base md:text-lg">
+              Situs Cagar Budaya Peringkat Nasional Taman Purbakala Pugungraharjo merupakan salah
+              satu warisan sejarah dan kepurbakalaan yang menyimpan jejak kehidupan manusia pada
+              masa lampau. Berada di kawasan perbukitan dengan kondisi alam yang khas, situs ini
+              menjadi bukti penting perkembangan tradisi megalitik serta pengaruh kebudayaan
+              Hindu-Buddha di Indonesia.
+            </p>
+            <p className="text-brand-ink-muted leading-relaxed text-base md:text-lg">
+              Beragam tinggalan arkeologis ditemukan di kawasan ini, mulai dari parit, punden
+              berundak, arca, menhir, dolmen, lumpang batu, hingga prasasti abad XIV. Setiap
+              peninggalan menyimpan nilai sejarah, budaya, dan pengetahuan yang mencerminkan
+              kehidupan serta peradaban masyarakat pada masanya.
+            </p>
+            <p className="text-brand-ink-muted leading-relaxed text-base md:text-lg">
+              Melalui website ini, kami menghadirkan informasi, dokumentasi, dan pengetahuan mengenai
+              sejarah, tinggalan arkeologis, serta nilai penting Situs Cagar Budaya Taman
+              Purbakala Pugungraharjo. Website ini diharapkan menjadi media edukasi dan publikasi
+              untuk memperluas wawasan masyarakat sekaligus meningkatkan kepedulian terhadap
+              pelindungan dan pelestarian warisan budaya.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {SITE_GALLERY.map((item) => (
+              <figure
+                key={item.src}
+                className="overflow-hidden rounded-2xl border border-brand-surface-tint bg-white shadow-sm"
+              >
+                <div className="relative aspect-[4/3] w-full bg-brand-surface">
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="px-5 py-3 text-sm font-medium text-brand-ink">
+                  {item.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 

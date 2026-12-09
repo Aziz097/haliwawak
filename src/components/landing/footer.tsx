@@ -61,8 +61,12 @@ export default function Footer() {
               Lokasi Situs
             </p>
             <div className="text-sm leading-relaxed flex flex-col gap-2">
-              <p className="font-semibold text-white">Situs Purbakala Pugung Raharjo</p>
-              <p>Desa Pugung Raharjo, Kec. Sekampung Udik, Kab. Lampung Timur, Lampung 34383</p>
+              <p className="font-semibold text-white">
+                Situs Cagar Budaya Peringkat Nasional Taman Purbakala Pugungraharjo
+              </p>
+              <p>
+                Jl. Taman Purbakala No.03, Desa Pugung Raharjo, Kecamatan Sekampung Udik, Kabupaten Lampung Timur, Provinsi Lampung, 34384
+              </p>
               <p className="text-xs text-brand-orange-300/80">Jam Buka: Setiap Hari (08.00 - 16.00 WIB)</p>
             </div>
           </div>
@@ -73,8 +77,8 @@ export default function Footer() {
               Kantor Pengelola
             </p>
             <div className="text-sm leading-relaxed flex flex-col gap-2">
-              <p className="font-semibold text-white">Balai Pelestarian Kebudayaan Wil. VII</p>
-              <p>Jl. Teuku Umar No. 20, Kedaton, Kec. Kedaton, Kota Bandar Lampung, Lampung 35141</p>
+              <p className="font-semibold text-white">Balai Pelestarian Kebudayaan Lampung</p>
+              <p>Jl. Zainal Abidin Pagaralam No. 36, Gedong Meneng/Kedaton, Kota Bandar Lampung, Lampung 35147</p>
               <p className="text-xs text-brand-orange-300/80">Help Desk & Administrasi Kedinasan</p>
             </div>
           </div>
@@ -82,7 +86,7 @@ export default function Footer() {
 
         <div className="border-t border-brand-orange-950/80 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
           <p>© {new Date().getFullYear()} Eduwisata Polinator Pugung Raharjo. All rights reserved.</p>
-          <p>Kolaborasi BPK Wilayah VII & Tim Pengabdian Masyarakat ITERA</p>
+          <p>Kolaborasi Balai Pelestarian Kebudayaan Lampung & Tim Pengabdian Masyarakat ITERA</p>
         </div>
       </div>
     </footer>

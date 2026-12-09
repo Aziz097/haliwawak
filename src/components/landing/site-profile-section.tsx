@@ -68,8 +68,8 @@ export default function SiteProfileSection() {
                 Konservasi Berkelanjutan
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-brand-ink-muted">
-                Dikelola oleh BPK Wilayah VII bersama masyarakat dan didukung digitalisasi riset
-                biodiversitas dari ITERA.
+                Dikelola oleh Balai Pelestarian Kebudayaan Lampung bersama masyarakat dan didukung
+                digitalisasi riset biodiversitas dari ITERA.
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-brand-surface-tint/60 text-xs text-brand-ink-muted/80">

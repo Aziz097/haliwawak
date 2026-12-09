@@ -1,11 +1,8 @@
 import {
-  HelpCircle,
-  Phone,
   Mail,
   Building2,
   MapPin,
   Clock,
-  MessageSquare,
   ArrowRight,
 } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -14,7 +11,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Help Desk & Kontak Pengelola - Situs Pugung Raharjo',
   description:
-    'Layanan Help Desk resmi kantor pengelola Situs Purbakala Pugung Raharjo dan Balai Pelestarian Kebudayaan (BPK) Wilayah VII. Kontak koordinasi, penelitian, dan aduan cagar budaya.',
+    'Layanan Help Desk resmi kantor pengelola Situs Cagar Budaya Peringkat Nasional Taman Purbakala Pugungraharjo dan Balai Pelestarian Kebudayaan Lampung. Kontak koordinasi, penelitian, dan perizinan cagar budaya.',
 };
 
 export default function KontakPage() {
@@ -31,7 +28,7 @@ export default function KontakPage() {
           </h1>
           <p className="text-white/70 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
             Layanan informasi kedinasan, perizinan penelitian, dan koordinasi pelestarian cagar budaya
-            bersama Balai Pelestarian Kebudayaan (BPK) Wilayah VII.
+            bersama Balai Pelestarian Kebudayaan Lampung.
           </p>
         </div>
       </section>
@@ -67,51 +64,52 @@ export default function KontakPage() {
       <section className="py-16">
         <div className="page-container max-w-5xl">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            {/* Saluran 1: WhatsApp Help Desk */}
+            {/* Saluran 1: Email Resmi */}
             <div className="bg-white border border-brand-surface-tint rounded-2xl p-8 flex flex-col justify-between shadow-sm transition-shadow hover:shadow-md">
               <div>
-                <div className="size-12 rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-6">
-                  <MessageSquare className="size-6" />
+                <div className="size-12 rounded-xl bg-brand-orange-50 text-brand-orange-600 flex items-center justify-center mb-6">
+                  <Mail className="size-6" />
                 </div>
                 <h3 className="font-heading text-xl font-bold text-brand-ink mb-2">
-                  WhatsApp Help Desk
+                  Email Resmi
                 </h3>
                 <p className="text-sm text-brand-ink-muted leading-relaxed mb-4">
-                  Respon cepat untuk pertanyaan umum, bantuan teknis situs, dan konfirmasi reservasi.
+                  Korespondensi resmi terkait perizinan penelitian, kunjungan edukasi, dan layanan informasi cagar budaya.
                 </p>
-                <p className="text-sm font-semibold text-brand-ink mb-1">
+                <p className="text-sm font-semibold text-brand-ink break-all mb-1">
+                  bpkebudayaanlampung@kemenbud.go.id
+                </p>
+                <p className="text-xs text-brand-ink-muted">
                   Hari Kerja (08.00 - 16.00 WIB)
                 </p>
               </div>
               <a
-                href="https://wa.me/62811790700?text=Halo%20Admin%20BPK%20Wilayah%20VII%2C%20saya%20ingin%20bertanya%20mengenai%20Situs%20Pugung%20Raharjo"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-green-700"
+                href="mailto:bpkebudayaanlampung@kemenbud.go.id"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-orange-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-orange-600"
               >
-                Chat WhatsApp <ArrowRight className="size-4" />
+                Kirim Email <ArrowRight className="size-4" />
               </a>
             </div>
 
-            {/* Saluran 2: Kantor Balai BPK */}
+            {/* Saluran 2: Kantor Pengelola */}
             <div className="bg-white border border-brand-surface-tint rounded-2xl p-8 flex flex-col justify-between shadow-sm transition-shadow hover:shadow-md">
               <div>
                 <div className="size-12 rounded-xl bg-brand-orange-50 text-brand-orange-600 flex items-center justify-center mb-6">
                   <Building2 className="size-6" />
                 </div>
                 <h3 className="font-heading text-xl font-bold text-brand-ink mb-2">
-                  Kantor Balai (Kedaton)
+                  Kantor Pengelola
                 </h3>
                 <p className="text-sm text-brand-ink-muted leading-relaxed mb-4">
                   Pusat administrasi, surat kedinasan, legalitas cagar budaya, dan kerja sama penelitian.
                 </p>
                 <div className="text-xs text-brand-ink-muted space-y-1">
-                  <p className="font-semibold text-brand-ink">BPK Wilayah VII</p>
-                  <p>Jl. Teuku Umar No. 20, Kedaton, Kota Bandar Lampung</p>
+                  <p className="font-semibold text-brand-ink">Balai Pelestarian Kebudayaan Lampung</p>
+                  <p>Jl. Zainal Abidin Pagaralam No. 36, Gedong Meneng/Kedaton, Kota Bandar Lampung, Lampung 35147</p>
                 </div>
               </div>
               <a
-                href="https://maps.google.com/?q=Balai+Pelestarian+Kebudayaan+Wilayah+VII"
+                href="https://maps.google.com/?q=Jl.+Zainal+Abidin+Pagaralam+No.+36+Gedong+Meneng+Bandar+Lampung"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl border border-brand-orange-300 bg-brand-bg px-5 py-3 text-sm font-bold text-brand-orange-700 transition hover:bg-brand-surface-tint"
@@ -120,21 +118,25 @@ export default function KontakPage() {
               </a>
             </div>
 
-            {/* Saluran 3: Lokasi Lapangan Situs */}
+            {/* Saluran 3: Lokasi Situs */}
             <div className="bg-white border border-brand-surface-tint rounded-2xl p-8 flex flex-col justify-between shadow-sm transition-shadow hover:shadow-md">
               <div>
                 <div className="size-12 rounded-xl bg-brand-orange-50 text-brand-orange-600 flex items-center justify-center mb-6">
                   <MapPin className="size-6" />
                 </div>
                 <h3 className="font-heading text-xl font-bold text-brand-ink mb-2">
-                  Lokasi Lapangan
+                  Lokasi Situs
                 </h3>
                 <p className="text-sm text-brand-ink-muted leading-relaxed mb-4">
                   Pos jaga dan anjungan Kiosk informasi di kompleks cagar budaya.
                 </p>
                 <div className="text-xs text-brand-ink-muted space-y-1">
-                  <p className="font-semibold text-brand-ink">Situs Pugung Raharjo</p>
-                  <p>Sekampung Udik, Lampung Timur</p>
+                  <p className="font-semibold text-brand-ink">
+                    Situs Cagar Budaya Peringkat Nasional Taman Purbakala Pugungraharjo
+                  </p>
+                  <p>
+                    Jl. Taman Purbakala No.03, Desa Pugung Raharjo, Kecamatan Sekampung Udik, Kabupaten Lampung Timur, Provinsi Lampung, 34384
+                  </p>
                   <p className="text-brand-orange-700 font-semibold">Buka Setiap Hari (08.00 - 16.00 WIB)</p>
                 </div>
               </div>

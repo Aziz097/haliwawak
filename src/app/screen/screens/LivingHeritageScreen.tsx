@@ -3,16 +3,14 @@
 /**
  * LivingHeritageScreen (/screen, "Batu & Sayap") - the opening story screen.
  *
- * One full-bleed photograph (the butterfly on site foliage) under a stone
- * gradient, with the title and bilingual intro set large on the left. The
- * standing stones and the stepped pyramid stay on screen as two framed photos
- * on the right: the screen's claim is that culture and nature are one thing
- * here, so both must be visible together. Tapping the text opens the same
- * info card as /kiosk.
+ * Uses the light "Bright Organic Heritage" canvas (`bg-kiosk-bg` / `text-kiosk-ink`)
+ * paired with /kiosk's Golden Ratio triptych (61.8% imagery / 38.2% copy) and
+ * scaled display typography legible from 1-2 m.
  */
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Landmark } from 'lucide-react';
 import {
   LIVING_HERITAGE_TITLE,
   LIVING_HERITAGE_INTRO,
@@ -29,54 +27,83 @@ import KioskImage from '../../kiosk/components/KioskImage';
 
 const [HERO, STONES, PYRAMID] = KIOSK_ASSETS.scenes.livingHeritage;
 
+const PHOTO_FRAME =
+  'min-h-0 overflow-hidden rounded-[1.5rem] border-4 border-white shadow-[0_8px_30px_rgba(30,51,40,0.08)]';
+
 export default function LivingHeritageScreen() {
   const { lang, t } = useLang();
   const [infoCard, setInfoCard] = useState<InfoCard | null>(null);
   const secondary = lang === 'id' ? LIVING_HERITAGE_INTRO.en : LIVING_HERITAGE_INTRO.id;
 
   return (
-    <section className="relative h-full w-full overflow-hidden bg-kiosk-bg text-kiosk-ink">
-      <div className="absolute inset-0">
-        <KioskImage
-          src={HERO}
-          alt="Kupu-kupu ekor walet hinggap di dedaunan kawasan situs"
-          loading="eager"
-          className="h-full w-full"
-        />
-      </div>
-      <div
-        className="absolute inset-0 bg-[linear-gradient(90deg,var(--stone-850)_0%,rgb(27_25_23/0.93)_36%,rgb(27_25_23/0.55)_56%,rgb(27_25_23/0)_78%)]"
-        aria-hidden="true"
-      />
+    <section className="relative flex h-full w-full overflow-hidden bg-kiosk-bg text-kiosk-ink">
+      {/* Golden Ratio Left Panel (61.8% width): light triptych uniting nature and megalithic heritage. */}
+      <div className="relative z-10 grid h-full w-[61.8%] grid-cols-[1.3fr_1fr] grid-rows-[1.35fr_1fr] gap-[clamp(0.45rem,0.75vw,0.9rem)] overflow-hidden rounded-r-[40px] p-[clamp(0.5rem,0.85vw,1rem)] shadow-[20px_0_40px_rgba(30,51,40,0.05)]">
+        <div className={`row-span-2 ${PHOTO_FRAME}`}>
+          <KioskImage
+            src={HERO}
+            alt="Kupu-kupu ekor walet hinggap di dedaunan kawasan situs"
+            loading="eager"
+            className="h-full w-full"
+          />
+        </div>
 
-      <div className="relative z-10 grid h-full grid-cols-[minmax(0,46%)_1fr] items-center gap-[3vw] px-[4vw]">
+        <div className={PHOTO_FRAME}>
+          <KioskImage
+            src={PYRAMID}
+            alt="Punden berundak utama Situs Cagar Budaya Taman Purbakala Pugungraharjo"
+            loading="eager"
+            className="h-full w-full"
+          />
+        </div>
+
+        <div className={PHOTO_FRAME}>
+          <KioskImage
+            src={STONES}
+            alt="Struktur Batu Mayat (Kandang Menjangan) di Taman Purbakala Pugung Raharjo"
+            loading="eager"
+            className="h-full w-full"
+          />
+        </div>
+      </div>
+
+      {/* Golden Ratio Right Panel (38.2% width): high-contrast typography sized for 1-2 m viewing. */}
+      <div className="relative z-20 flex h-full w-[38.2%] flex-col justify-center px-[clamp(2rem,3.5vw,4.25rem)] py-8">
         <motion.div
           variants={stagger}
           initial="initial"
           animate="animate"
-          className="flex flex-col gap-7"
+          className="flex flex-col items-start gap-[clamp(1.25rem,2.4vh,2.5rem)]"
         >
-          <motion.span variants={fadeUp} className="text-[1.25rem] font-bold text-[#fb923c]">
-            Situs Purbakala Pugung Raharjo
-          </motion.span>
+          <motion.div
+            variants={fadeUp}
+            className="inline-flex items-center gap-3 text-[1.15rem] font-bold tracking-wide text-[#c2410c]"
+          >
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-kiosk-surface-tint text-kiosk-accent-teal shadow-inner">
+              <Landmark className="h-6 w-6" strokeWidth={1.75} />
+            </span>
+            <span>Situs Cagar Budaya Taman Purbakala Pugungraharjo</span>
+          </motion.div>
+
           <motion.h1
             variants={fadeUp}
-            className="text-[clamp(3.25rem,5vw,5.5rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#f3eee9]"
+            className="font-serif text-[clamp(3rem,4.3vw,4.5rem)] font-bold leading-[1.04] tracking-tight text-kiosk-ink"
           >
             {t(LIVING_HERITAGE_TITLE)}
           </motion.h1>
-          <motion.div variants={fadeUp}>
+
+          <motion.div variants={fadeUp} className="w-full">
             <ClickableCard
               onClick={() => setInfoCard(LIVING_HERITAGE_INFO)}
               ariaLabel={t(LIVING_HERITAGE_INFO.title)}
-              className="rounded-2xl p-2 -m-2"
+              className="relative w-full border-l-2 border-kiosk-accent-amber/50 py-5 pl-6 pr-4 transition-transform hover:-translate-y-1"
             >
-              <div className="flex items-start gap-5">
+              <div className="flex items-start gap-4">
                 <div className="flex min-w-0 flex-1 flex-col gap-3">
-                  <p className="text-[clamp(1.4rem,1.6vw,1.85rem)] leading-relaxed text-[#ece5de]">
+                  <p className="text-[clamp(1.2rem,1.45vw,1.6rem)] font-medium leading-relaxed text-kiosk-ink">
                     {t(LIVING_HERITAGE_INTRO)}
                   </p>
-                  <p className="text-[1.15rem] italic leading-relaxed text-[#b3a79d]">
+                  <p className="text-[1.05rem] italic leading-relaxed text-kiosk-ink-muted">
                     {secondary}
                   </p>
                 </div>
@@ -88,22 +115,6 @@ export default function LivingHeritageScreen() {
             </ClickableCard>
           </motion.div>
         </motion.div>
-
-        <div className="flex h-full flex-col justify-end gap-4 pb-[4vh]">
-          <div className="ml-auto flex gap-4">
-            {[
-              { src: STONES, alt: 'Susunan batu megalitik di kompleks situs' },
-              { src: PYRAMID, alt: 'Punden berundak Situs Purbakala Pugung Raharjo' },
-            ].map((p) => (
-              <div
-                key={p.src}
-                className="h-[22vh] w-[16vw] overflow-hidden rounded-2xl ring-2 ring-[#f3eee9]/80 shadow-[0_18px_40px_rgba(0,0,0,0.45)]"
-              >
-                <KioskImage src={p.src} alt={p.alt} loading="eager" className="h-full w-full" />
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
 
       <InfoModal open={infoCard !== null} onClose={() => setInfoCard(null)} card={infoCard} />

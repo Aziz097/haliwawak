@@ -14,8 +14,8 @@ export const KIOSK_ASSETS = {
   scenes: {
     livingHeritage: [
       '/kiosk/scenes/living-heritage-1.webp',
-      '/kiosk/scenes/living-heritage-2.webp',
-      '/kiosk/scenes/living-heritage-3.webp',
+      '/kiosk/scenes/batu-mayat-v2.webp',
+      '/kiosk/scenes/punden-utama-v2.webp',
     ],
     metamorfosis: '/kiosk/scenes/metamorfosis.webp',
     ekosistem: [
@@ -24,10 +24,10 @@ export const KIOSK_ASSETS = {
       '/kiosk/scenes/ekosistem-3.webp',
       '/kiosk/scenes/ekosistem-4.webp',
     ],
-    ketahananPangan: '/kiosk/scenes/ketahanan-pangan.webp',
+    ketahananPangan: '/kiosk/scenes/foto-udara-v2.webp',
     kolam: [
-      '/kiosk/scenes/kolam-1.webp',
-      '/kiosk/scenes/kolam-2.webp',
+      '/kiosk/scenes/kolam-megalitik-v2.webp',
+      '/kiosk/scenes/prasasti-situs-v2.webp',
       '/kiosk/scenes/kolam-3.webp',
     ],
     callToAction: ['/kiosk/scenes/cta-1.webp', '/kiosk/scenes/cta-2.webp'],

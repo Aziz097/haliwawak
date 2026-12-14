@@ -27,22 +27,18 @@
  * `false`; here it is wired to the real value.
  */
 
-import { useMemo } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { useKioskNavigation } from '../kiosk/navigation/useKioskNavigation';
 import { useIdleTimer } from '../kiosk/hooks/useIdleTimer';
+import { useSpeciesData } from '../kiosk/hooks/useSpeciesData';
 import { IDLE_TIMEOUT_MS } from '../kiosk/kiosk-theme/motion';
-import { STATIC_SPECIES } from '../kiosk/content/staticSpecies';
-import { enrichSpeciesPhotos } from '../kiosk/content/speciesPhotos';
 import { LanguageProvider } from '../kiosk/language';
 import KioskOrientationGuard from '../kiosk/components/KioskOrientationGuard';
 import ScreenShell from './components/ScreenShell';
 
 export default function ScreenPage() {
   const { state, go, back, home, start, resetIdle, canGoBack, nextScreen } = useKioskNavigation();
-
-  // Hard-coded curated species matching /kiosk (guarantees top/underside photos)
-  const species = useMemo(() => enrichSpeciesPhotos(STATIC_SPECIES), []);
+  const { species, usedFallback } = useSpeciesData();
 
   // Arm the inactivity timer only when away from the idle screen; on timeout it
   // returns to IDLE and clears transient navigation state (Req 4.1, 4.2).
@@ -67,7 +63,7 @@ export default function ScreenPage() {
             species={species}
             canGoBack={canGoBack}
             hasNext={nextScreen !== null}
-            usedFallback={false}
+            usedFallback={usedFallback}
             onStart={handleStart}
             onSelectTile={go}
             onBack={back}

@@ -2,7 +2,7 @@ import { unstable_cache } from 'next/cache';
 import type { InferSelectModel } from 'drizzle-orm';
 import { asc, desc, eq } from 'drizzle-orm';
 import { db } from '@/db';
-import { articles, species, staticPages } from '@/db/schema';
+import { articles, species } from '@/db/schema';
 import { withWebpPhotos } from '@/lib/kiosk-assets';
 
 export type PublicSpeciesListItem = {
@@ -115,17 +115,4 @@ export const getPublicArticleBySlug = (slug: string) =>
         .then((rows) => rows[0]),
     ['public-article-detail', slug],
     { revalidate: 300, tags: ['articles', `article:${slug}`] },
-  )();
-
-export const getPublicStaticPage = (slug: string) =>
-  unstable_cache(
-    async () =>
-      db
-        .select({ content: staticPages.content, isActive: staticPages.isActive })
-        .from(staticPages)
-        .where(eq(staticPages.slug, slug))
-        .limit(1)
-        .then((rows) => rows[0]),
-    ['public-static-page', slug],
-    { revalidate: 300, tags: ['static-pages', `static-page:${slug}`] },
   )();

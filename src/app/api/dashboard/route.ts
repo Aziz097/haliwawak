@@ -1,6 +1,6 @@
 import { db } from '@/db';
-import { species, articles, activityLogs, accounts } from '@/db/schema';
-import { count, desc, eq } from 'drizzle-orm';
+import { species, articles, activityLogs, accounts, pageViews } from '@/db/schema';
+import { count, desc, eq, gte, sql } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 
 export async function GET() {
@@ -49,12 +49,32 @@ export async function GET() {
     .orderBy(desc(species.createdAt))
     .limit(5);
 
+  const since30d = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+  let views30d = 0;
+  let uniqueVisitors30d = 0;
+  try {
+    const pvSummary = await db
+      .select({
+        views: sql<number>`count(*)::int`,
+        uniqueVisitors: sql<number>`count(distinct ${pageViews.visitorHash})::int`,
+      })
+      .from(pageViews)
+      .where(gte(pageViews.createdAt, since30d))
+      .then((r) => r[0]);
+    views30d = pvSummary?.views ?? 0;
+    uniqueVisitors30d = pvSummary?.uniqueVisitors ?? 0;
+  } catch {
+    // Graceful fallback before page_views migration runs.
+  }
+
   return NextResponse.json({
     speciesCount,
     articlesCount,
     activeArticlesCount,
     draftCount,
     usersCount,
+    views30d,
+    uniqueVisitors30d,
     recentActivity,
     recentSpecies,
   });

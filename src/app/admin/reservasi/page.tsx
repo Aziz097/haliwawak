@@ -233,9 +233,13 @@ export default function AdminReservasiPage() {
                       <Phone className="size-3" /> {item.phone}
                     </p>
                     {item.email && (
-                      <p className="text-xs text-brand-ink-muted flex items-center gap-1">
+                      <a
+                        href={`mailto:${item.email}`}
+                        className="text-xs text-brand-ink-muted hover:text-brand-orange-700 flex items-center gap-1 underline-offset-2 hover:underline"
+                        title={`Kirim email ke ${item.email}`}
+                      >
                         <Mail className="size-3" /> {item.email}
-                      </p>
+                      </a>
                     )}
                   </td>
                   <td className="px-4 py-3.5 text-center whitespace-nowrap">

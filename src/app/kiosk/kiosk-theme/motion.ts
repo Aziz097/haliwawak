@@ -15,7 +15,7 @@ import type { Variants } from 'framer-motion';
 export const EASING: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 /** Snappier easing for exits and button presses. */
-export const EASING_SNAP: [number, number, number, number] = [0.32, 0.72, 0, 1];
+const EASING_SNAP: [number, number, number, number] = [0.32, 0.72, 0, 1];
 
 /** Idle attract-loop imagery cycle interval (ms). */
 export const IDLE_CYCLE_MS = 5000;

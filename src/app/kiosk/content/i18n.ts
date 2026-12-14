@@ -538,12 +538,6 @@ export const EMPTY_STATE: Caption = {
   en: 'No data to display yet.',
 };
 
-/** Bilingual loading message (Req 16.2). */
-export const LOADING_MESSAGE: Caption = {
-  id: 'Memuat data…',
-  en: 'Loading data…',
-};
-
 /** Bilingual, non-blocking data-failure notice (Req 16.5). */
 export const DATA_NOTICE: Caption = {
   id: 'Menampilkan data cadangan. Beberapa informasi mungkin belum diperbarui.',

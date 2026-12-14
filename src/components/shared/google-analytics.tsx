@@ -1,4 +1,6 @@
+import { Suspense } from 'react';
 import Script from 'next/script';
+import GaSpaTracker from '@/components/shared/ga-spa-tracker';
 
 export default function GoogleAnalytics() {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
@@ -55,6 +57,10 @@ export default function GoogleAnalytics() {
           />
         </>
       )}
+
+      <Suspense fallback={null}>
+        <GaSpaTracker gaId={renderGa ? gaId : undefined} hasGtm={Boolean(renderGtm)} />
+      </Suspense>
     </>
   );
 }

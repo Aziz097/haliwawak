@@ -1,5 +1,7 @@
+import { Suspense } from 'react';
 import Navbar from '@/components/landing/navbar';
 import Footer from '@/components/landing/footer';
+import PageTracker from '@/components/shared/page-tracker';
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -10,6 +12,9 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       <Navbar />
       {children}
       <Footer />
+      <Suspense fallback={null}>
+        <PageTracker />
+      </Suspense>
     </>
   );
 }

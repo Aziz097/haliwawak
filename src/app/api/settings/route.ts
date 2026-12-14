@@ -2,8 +2,18 @@ import { db } from '@/db';
 import { settings } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { NextRequest, NextResponse } from 'next/server';
+import { DEFAULT_RESERVATION_NOTIFY_EMAIL } from '@/lib/mail';
 
 export async function GET() {
+  await db
+    .insert(settings)
+    .values({
+      key: 'reservation_notify_email',
+      value: DEFAULT_RESERVATION_NOTIFY_EMAIL,
+      group: 'umum',
+    })
+    .onConflictDoNothing({ target: settings.key });
+
   const data = await db.select().from(settings);
   return NextResponse.json(data);
 }

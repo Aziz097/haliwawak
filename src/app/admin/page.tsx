@@ -1,7 +1,18 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Bug, FileText, Clock, Users, Activity, Wifi, Database, ChevronRight } from 'lucide-react';
+import Link from 'next/link';
+import {
+  Bug,
+  FileText,
+  Clock,
+  Users,
+  Activity,
+  Wifi,
+  Database,
+  ChevronRight,
+  BarChart3,
+} from 'lucide-react';
 
 function timeAgo(dateStr: string): string {
   if (!dateStr) return '';
@@ -43,6 +54,8 @@ interface DashboardData {
   activeArticlesCount: number;
   draftCount: number;
   usersCount: number;
+  views30d?: number;
+  uniqueVisitors30d?: number;
   recentActivity: Array<{
     id: number;
     action: string;
@@ -232,6 +245,24 @@ export default function AdminDashboard() {
                 <p className="text-xs text-brand-ink-muted">Media tersedia</p>
               </div>
             </div>
+
+            <Link
+              href="/admin/analitik"
+              className="flex items-center justify-between gap-3 rounded-[1rem] border border-brand-orange-200 bg-brand-orange-50 px-4 py-3 hover:bg-brand-orange-100/60 transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <BarChart3 className="w-4 h-4 text-brand-orange-600 shrink-0" />
+                <div>
+                  <p className="text-sm font-semibold text-brand-ink">
+                    {data?.views30d ?? 0} Tayangan (30 Hari)
+                  </p>
+                  <p className="text-xs text-brand-ink-muted">
+                    {data?.uniqueVisitors30d ?? 0} pengunjung unik &bull; Lihat Detail
+                  </p>
+                </div>
+              </div>
+              <ChevronRight className="w-4 h-4 text-brand-orange-600 shrink-0" />
+            </Link>
           </div>
         </div>
       </div>

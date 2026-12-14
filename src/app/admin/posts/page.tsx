@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Plus, Edit, Trash2, Search, Bug, ChevronLeft, ChevronRight } from 'lucide-react';
 import IucnBadge from '@/components/shared/iucn-badge';
+import { toast } from '@/components/shared/toast';
 
 const PAGE_SIZE = 20;
 
@@ -22,6 +23,8 @@ export default function AdminPostsPage() {
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
+  const [selectedIds, setSelectedIds] = useState<number[]>([]);
+  const [bulkBusy, setBulkBusy] = useState(false);
 
   const fetchPosts = () => {
     fetch('/api/posts')
@@ -39,7 +42,35 @@ export default function AdminPostsPage() {
   const handleDelete = async (id: number) => {
     if (!confirm('Hapus spesies ini?')) return;
     await fetch(`/api/posts/${id}`, { method: 'DELETE' });
+    setSelectedIds((prev) => prev.filter((item) => item !== id));
+    toast.success('Spesies dihapus');
     fetchPosts();
+  };
+
+  const handleBulkAction = async (action: 'publish' | 'archive' | 'delete') => {
+    if (selectedIds.length === 0) return;
+    if (action === 'delete' && !confirm(`Hapus ${selectedIds.length} spesies terpilih?`)) return;
+    setBulkBusy(true);
+    try {
+      const res = await fetch('/api/posts/bulk', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, ids: selectedIds }),
+      });
+      if (!res.ok) throw new Error('Gagal memproses aksi massal');
+      const labels = {
+        publish: 'Spesies terpilih dipublikasikan',
+        archive: 'Spesies terpilih dijadikan draft',
+        delete: 'Spesies terpilih dihapus',
+      };
+      toast.success(labels[action]);
+      setSelectedIds([]);
+      fetchPosts();
+    } catch {
+      toast.error('Gagal memproses perubahan massal');
+    } finally {
+      setBulkBusy(false);
+    }
   };
 
   const filtered = posts.filter(
@@ -82,6 +113,22 @@ export default function AdminPostsPage() {
     );
   }
 
+  const allOnPageSelected =
+    paginated.length > 0 && paginated.every((p) => selectedIds.includes(p.id));
+
+  const toggleSelectAll = () => {
+    if (allOnPageSelected) {
+      const pageSet = new Set(paginated.map((p) => p.id));
+      setSelectedIds((prev) => prev.filter((id) => !pageSet.has(id)));
+    } else {
+      setSelectedIds((prev) => Array.from(new Set([...prev, ...paginated.map((p) => p.id)])));
+    }
+  };
+
+  const toggleSelectOne = (id: number) => {
+    setSelectedIds((prev) => (prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]));
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -116,12 +163,63 @@ export default function AdminPostsPage() {
         />
       </div>
 
+      {/* Bulk Action Bar */}
+      {selectedIds.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[1rem] border border-brand-orange-200 bg-brand-orange-50 px-4 py-3 text-sm">
+          <span className="font-semibold text-brand-ink">
+            {selectedIds.length} spesies dipilih
+          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={bulkBusy}
+              onClick={() => handleBulkAction('publish')}
+              className="rounded-lg bg-success px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50"
+            >
+              Publikasikan
+            </button>
+            <button
+              type="button"
+              disabled={bulkBusy}
+              onClick={() => handleBulkAction('archive')}
+              className="rounded-lg border border-brand-orange-200 bg-white px-3 py-1.5 text-xs font-semibold text-brand-ink hover:bg-brand-bg disabled:opacity-50"
+            >
+              Jadikan Draft
+            </button>
+            <button
+              type="button"
+              disabled={bulkBusy}
+              onClick={() => handleBulkAction('delete')}
+              className="rounded-lg bg-danger px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50"
+            >
+              Hapus Terpilih
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedIds([])}
+              className="px-2 py-1.5 text-xs text-brand-ink-muted hover:text-brand-ink"
+            >
+              Batal
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Table */}
       <div className="bg-white border border-brand-orange-100 rounded-[1.618rem] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-brand-bg border-b border-brand-orange-100">
               <tr>
+                <th className="w-10 px-4 py-3 text-left">
+                  <input
+                    type="checkbox"
+                    checked={allOnPageSelected}
+                    onChange={toggleSelectAll}
+                    aria-label="Pilih semua spesies pada halaman ini"
+                    className="size-4 accent-brand-orange-600 rounded"
+                  />
+                </th>
                 <th className="text-left px-4 py-3 text-xs font-semibold text-brand-ink-muted uppercase tracking-wider">
                   Foto
                 </th>
@@ -148,6 +246,15 @@ export default function AdminPostsPage() {
             <tbody className="divide-y divide-brand-orange-100">
               {paginated.map((p) => (
                 <tr key={p.id} className="hover:bg-brand-bg transition-colors">
+                  <td className="px-4 py-3">
+                    <input
+                      type="checkbox"
+                      checked={selectedIds.includes(p.id)}
+                      onChange={() => toggleSelectOne(p.id)}
+                      aria-label={`Pilih ${p.commonName}`}
+                      className="size-4 accent-brand-orange-600 rounded"
+                    />
+                  </td>
                   <td className="px-4 py-3">
                     {p.primaryPhotoUrl ? (
                       <img

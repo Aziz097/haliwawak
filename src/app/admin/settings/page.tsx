@@ -24,6 +24,8 @@ const KEY_DESCRIPTIONS: Record<string, string> = {
   site_name: 'Nama situs yang ditampilkan di browser dan header',
   site_description: 'Deskripsi singkat situs untuk mesin pencari',
   contact_email: 'Email kontak utama',
+  reservation_notify_email:
+    'Email penerima notifikasi reservasi baru (default: pugunghaliwawak@gmail.com)',
   contact_phone: 'Nomor telepon kontak',
   address: 'Alamat lokasi situs konservasi',
   google_analytics_id: 'ID Google Analytics (contoh: G-XXXXXXXXXX)',

@@ -181,6 +181,23 @@ export default function ReservationForm() {
         </div>
 
         <div>
+          <Label htmlFor="email">Email Pemohon</Label>
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            spellCheck={false}
+            autoCapitalize="none"
+            enterKeyHint="next"
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            placeholder="email@contoh.com"
+            className="mt-1.5"
+          />
+        </div>
+
+        <div>
           <Label htmlFor="visitDate">Tanggal Kunjungan *</Label>
           <Input
             id="visitDate"
@@ -221,7 +238,7 @@ export default function ReservationForm() {
           />
         </div>
 
-        <div>
+        <div className="sm:col-span-2">
           <Label htmlFor="purpose">Tujuan</Label>
           <select
             id="purpose"

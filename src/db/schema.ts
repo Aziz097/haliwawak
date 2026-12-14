@@ -168,3 +168,29 @@ export const media = pgTable('media', {
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
+
+// Analitik First-Party (Hybrid Analytics: Pages, Artikel, & Spesies)
+export const pageViews = pgTable(
+  'page_views',
+  {
+    id: serial('id').primaryKey(),
+    path: text('path').notNull(),
+    entityType: text('entity_type').notNull(), // page, article, species
+    entitySlug: text('entity_slug'),
+    referrerDomain: text('referrer_domain').notNull(), // Direct, Google Search, WhatsApp, dll.
+    utmSource: text('utm_source'),
+    utmMedium: text('utm_medium'),
+    utmCampaign: text('utm_campaign'),
+    country: text('country'),
+    region: text('region'),
+    city: text('city'),
+    deviceType: text('device_type').notNull(), // desktop, mobile, tablet
+    visitorHash: text('visitor_hash').notNull(),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+  },
+  (table) => [
+    index('page_views_created_idx').on(table.createdAt),
+    index('page_views_path_created_idx').on(table.path, table.createdAt),
+    index('page_views_entity_idx').on(table.entityType, table.entitySlug, table.createdAt),
+  ],
+);

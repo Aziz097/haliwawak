@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/db';
 import { reservations } from '@/db/schema';
 import { desc, eq } from 'drizzle-orm';
+import { sendReservationNotification } from '@/lib/mail';
 
 export async function GET(request: NextRequest) {
   try {
@@ -70,8 +71,17 @@ export async function POST(request: NextRequest) {
       })
       .returning();
 
+    const mailResult = await sendReservationNotification(created).catch((mailError) => {
+      console.error('Failed to send reservation notification email:', mailError);
+      return { sent: false, recipient: 'pugunghaliwawak@gmail.com', reason: 'mail_error' };
+    });
+
+    if (!mailResult.sent && mailResult.reason) {
+      console.info('[ReservationMail]', mailResult.reason, '-> target:', mailResult.recipient);
+    }
+
     return NextResponse.json(
-      { message: 'Reservasi berhasil dikirim', data: created },
+      { message: 'Reservasi berhasil dikirim', data: created, mailSent: mailResult.sent },
       { status: 201 },
     );
   } catch (error) {

@@ -7,7 +7,3 @@ export function invalidateSpeciesCache() {
 export function invalidateArticlesCache() {
   revalidateTag('articles');
 }
-
-export function invalidateStaticPagesCache() {
-  revalidateTag('static-pages');
-}

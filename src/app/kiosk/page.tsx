@@ -18,23 +18,18 @@
  * Requirements: 3.1, 3.4, 3.5, 4.1, 4.2, 4.4, 5.1, 5.2, 5.3, 6.2, 6.3, 16.1
  */
 
-import { useMemo } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { useKioskNavigation } from './navigation/useKioskNavigation';
 import { useIdleTimer } from './hooks/useIdleTimer';
+import { useSpeciesData } from './hooks/useSpeciesData';
 import { IDLE_TIMEOUT_MS } from './kiosk-theme/motion';
-import { STATIC_SPECIES } from './content/staticSpecies';
-import { enrichSpeciesPhotos } from './content/speciesPhotos';
 import { LanguageProvider } from './language';
 import KioskShell from './components/KioskShell';
 import KioskOrientationGuard from './components/KioskOrientationGuard';
 
 export default function KioskPage() {
   const { state, go, back, home, start, resetIdle, canGoBack, nextScreen } = useKioskNavigation();
-
-  // Hard-coded species (curated photos, no backend). Memoized so the array
-  // identity is stable across renders.
-  const species = useMemo(() => enrichSpeciesPhotos(STATIC_SPECIES), []);
+  const { species, usedFallback } = useSpeciesData();
 
   // Arm the inactivity timer only when away from the idle screen; on timeout it
   // returns the kiosk to IDLE and clears transient navigation state (Req 4.1, 4.2).
@@ -59,7 +54,7 @@ export default function KioskPage() {
             species={species}
             canGoBack={canGoBack}
             hasNext={nextScreen !== null}
-            usedFallback={false}
+            usedFallback={usedFallback}
             onStart={handleStart}
             onSelectTile={go}
             onBack={back}

@@ -44,10 +44,12 @@ const REQUEST_TIMEOUT_MS = 10_000;
  * result when `status === 'ready'`, or the static fallback list when
  * `status === 'error'` (in which case `usedFallback` is `true`).
  */
+const INITIAL_FALLBACK_SPECIES = enrichSpeciesPhotos(STATIC_SPECIES);
+
 export function useSpeciesData(): SpeciesData {
   const [state, setState] = useState<SpeciesData>({
     status: 'loading',
-    species: [],
+    species: INITIAL_FALLBACK_SPECIES,
     usedFallback: false,
   });
 
@@ -56,14 +58,11 @@ export function useSpeciesData(): SpeciesData {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
-    // Reset to loading on mount (also guards against React Strict Mode re-runs).
-    setState({ status: 'loading', species: [], usedFallback: false });
-
     const applyFallback = () => {
       if (cancelled) return;
       setState({
         status: 'error',
-        species: STATIC_SPECIES,
+        species: INITIAL_FALLBACK_SPECIES,
         usedFallback: true,
       });
     };
@@ -83,7 +82,7 @@ export function useSpeciesData(): SpeciesData {
         // Invalid JSON throws here and is caught below (Req 16.3).
         const payload: unknown = await response.json();
 
-        if (!Array.isArray(payload)) {
+        if (!Array.isArray(payload) || payload.length === 0) {
           applyFallback();
           return;
         }

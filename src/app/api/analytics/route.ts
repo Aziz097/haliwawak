@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { sql, gte, desc } from 'drizzle-orm';
+import { sql, gte, desc, and, eq } from 'drizzle-orm';
 import { db } from '@/db';
 import { pageViews, articles, species } from '@/db/schema';
 import { getSession } from '@/lib/auth';
@@ -70,7 +70,7 @@ export async function GET(request: NextRequest) {
         })
         .from(pageViews)
         .leftJoin(articles, sql`${articles.slug} = ${pageViews.entitySlug}`)
-        .where(sql`${pageViews.createdAt} >= ${since} AND ${pageViews.entityType} = 'article'`)
+        .where(and(gte(pageViews.createdAt, since), eq(pageViews.entityType, 'article')))
         .groupBy(pageViews.path, pageViews.entitySlug, articles.title, articles.category)
         .orderBy(desc(sql`count(*)`))
         .limit(15),
@@ -82,7 +82,7 @@ export async function GET(request: NextRequest) {
           uniqueVisitors: sql<number>`count(distinct ${pageViews.visitorHash})::int`,
         })
         .from(pageViews)
-        .where(sql`${pageViews.createdAt} >= ${since} AND ${pageViews.entityType} = 'page'`)
+        .where(and(gte(pageViews.createdAt, since), eq(pageViews.entityType, 'page')))
         .groupBy(pageViews.path)
         .orderBy(desc(sql`count(*)`))
         .limit(15),
@@ -97,7 +97,7 @@ export async function GET(request: NextRequest) {
         })
         .from(pageViews)
         .leftJoin(species, sql`${species.slug} = ${pageViews.entitySlug}`)
-        .where(sql`${pageViews.createdAt} >= ${since} AND ${pageViews.entityType} = 'species'`)
+        .where(and(gte(pageViews.createdAt, since), eq(pageViews.entityType, 'species')))
         .groupBy(pageViews.path, pageViews.entitySlug, species.commonName)
         .orderBy(desc(sql`count(*)`))
         .limit(10),

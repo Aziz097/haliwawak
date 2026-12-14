@@ -21,17 +21,26 @@ export default function ShareButtons({ title, slug }: ShareButtonsProps) {
   const encodedTitle = encodeURIComponent(`${title} — Eduwisata Polinator Pugung Raharjo`);
 
   const shareWhatsApp = () => {
-    window.open(`https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`, '_blank');
+    window.open(
+      `https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`,
+      '_blank',
+      'noopener,noreferrer',
+    );
   };
 
   const shareFacebook = () => {
-    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`, '_blank');
+    window.open(
+      `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+      '_blank',
+      'noopener,noreferrer',
+    );
   };
 
   const shareTwitter = () => {
     window.open(
       `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
       '_blank',
+      'noopener,noreferrer',
     );
   };
 

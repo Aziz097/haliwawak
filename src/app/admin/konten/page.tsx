@@ -60,21 +60,25 @@ export default function AdminKontenPage() {
       </div>
 
       <div className="flex items-center gap-3">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-ink-muted" />
+        <search aria-label="Cari artikel" className="relative flex-1">
+          <Search
+            aria-hidden="true"
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-ink-muted"
+          />
           <input
-            type="text"
+            type="search"
+            aria-label="Cari artikel"
             placeholder="Cari artikel..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full pl-10 pr-4 py-2.5 rounded-[1rem] border border-brand-orange-100 bg-brand-bg text-brand-ink placeholder-brand-ink-muted text-sm focus:outline-none focus:border-brand-orange-600 focus:ring-1 focus:ring-brand-orange-600 transition-colors"
           />
-        </div>
+        </search>
         <Link
           href="/admin/konten/new"
           className="flex items-center gap-2 bg-brand-orange-600 hover:bg-brand-orange-700 text-white px-4 py-2.5 rounded-[1rem] text-sm font-semibold transition-colors"
         >
-          <Plus className="w-4 h-4" /> Tambah Artikel
+          <Plus aria-hidden="true" className="w-4 h-4" /> Tambah Artikel
         </Link>
       </div>
 
@@ -135,15 +139,18 @@ export default function AdminKontenPage() {
                   <div className="flex items-center justify-end gap-1.5">
                     <Link
                       href={`/admin/konten/${a.id}/edit`}
+                      aria-label={`Edit ${a.title}`}
                       className="p-2 border border-brand-orange-100 rounded-[0.618rem] text-brand-ink-muted hover:text-brand-orange-600 hover:border-brand-orange-600/50 transition-colors"
                     >
-                      <Edit className="w-4 h-4" />
+                      <Edit aria-hidden="true" className="w-4 h-4" />
                     </Link>
                     <button
+                      type="button"
+                      aria-label={`Hapus ${a.title}`}
                       onClick={() => handleDelete(a.id)}
                       className="p-2 border border-brand-orange-100 rounded-[0.618rem] text-brand-ink-muted hover:text-danger hover:border-danger/40 transition-colors"
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <Trash2 aria-hidden="true" className="w-4 h-4" />
                     </button>
                   </div>
                 </td>

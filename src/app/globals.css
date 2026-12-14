@@ -209,6 +209,13 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .kiosk-particle {
+    animation: particleDrift var(--particle-duration, 10s) var(--particle-delay, 0s) ease-in-out
+      infinite;
+  }
+}
+
 @container (max-height: 100px) {
   .kiosk-tile-subtitle {
     display: none;

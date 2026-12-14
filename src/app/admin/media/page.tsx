@@ -140,35 +140,41 @@ export default function AdminMediaPage() {
           {media.map((m) => (
             <div
               key={m.id}
-              onClick={() => openDetail(m)}
-              className="group relative bg-white border border-brand-orange-100 rounded-[1.618rem] overflow-hidden cursor-pointer hover:shadow-md hover:border-brand-orange-600/30 transition-all"
+              className="group relative bg-white border border-brand-orange-100 rounded-[1.618rem] overflow-hidden hover:shadow-md hover:border-brand-orange-600/30 transition-all"
             >
-              <div className="aspect-square overflow-hidden">
-                {m.url ? (
-                  <img
-                    src={m.url}
-                    alt={m.altText || m.originalName || ''}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-brand-ink-muted text-xs">
-                    No preview
-                  </div>
-                )}
-              </div>
-              <p className="text-[11px] text-brand-ink px-2 py-1.5 truncate font-medium">
-                {m.originalName || m.filename}
-              </p>
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
-                <button
-                  onClick={(e) => handleDelete(e, m.id)}
-                  className="p-2 bg-white rounded-full text-danger hover:bg-danger/10 transition-colors"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => openDetail(m)}
+                aria-label={`Lihat detail media ${m.originalName || m.filename}`}
+                className="w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange-600"
+              >
+                <div className="aspect-square overflow-hidden">
+                  {m.url ? (
+                    <img
+                      src={m.url}
+                      alt={m.altText || m.originalName || ''}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-brand-ink-muted text-xs">
+                      No preview
+                    </div>
+                  )}
+                </div>
+                <p className="text-[11px] text-brand-ink px-2 py-1.5 truncate font-medium">
+                  {m.originalName || m.filename}
+                </p>
+              </button>
+              <button
+                type="button"
+                aria-label={`Hapus media ${m.originalName || m.filename}`}
+                onClick={(e) => handleDelete(e, m.id)}
+                className="absolute top-2 right-2 p-2 bg-white/95 rounded-full text-danger shadow-sm opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 hover:bg-danger/10 transition-opacity"
+              >
+                <Trash2 aria-hidden="true" className="w-4 h-4" />
+              </button>
               {m.category && m.category !== 'Umum' && (
-                <span className="absolute top-2 left-2 text-[10px] bg-brand-orange-600 text-white px-2 py-0.5 rounded-[1rem] font-medium">
+                <span className="pointer-events-none absolute top-2 left-2 text-[10px] bg-brand-orange-600 text-white px-2 py-0.5 rounded-[1rem] font-medium">
                   {m.category}
                 </span>
               )}
@@ -313,6 +319,7 @@ export default function AdminMediaPage() {
 
                 <div className="flex justify-end gap-3">
                   <button
+                    type="button"
                     onClick={() => {
                       setSelected(null);
                       setEditForm(null);
@@ -322,10 +329,11 @@ export default function AdminMediaPage() {
                     Batal
                   </button>
                   <button
+                    type="button"
                     onClick={handleSave}
                     className="flex items-center gap-2 bg-brand-orange-600 hover:bg-brand-orange-700 text-white px-5 py-2.5 rounded-[1rem] text-sm font-bold transition-all"
                   >
-                    <Save className="w-4 h-4" />
+                    <Save aria-hidden="true" className="w-4 h-4" />
                     Simpan
                   </button>
                 </div>

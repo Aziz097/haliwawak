@@ -1,6 +1,13 @@
 export const revalidate = 300;
 
+import type { Metadata } from 'next';
 import { getPublicArticles, getPublicSpecies } from '@/lib/public-data';
+
+export const metadata: Metadata = {
+  title: 'Beranda - Eduwisata Polinator Situs Purbakala Pugung Raharjo',
+  description:
+    'Pusat informasi dan edukasi keanekaragaman kupu-kupu polinator serta warisan megalitik di Taman Purbakala Pugung Raharjo, Lampung Timur.',
+};
 import Hero from '@/components/landing/hero';
 import InfoBar from '@/components/landing/info-bar';
 import SiteProfileSection from '@/components/landing/site-profile-section';

@@ -1,7 +1,14 @@
 export const revalidate = 300;
 
+import type { Metadata } from 'next';
 import { getPublicArticles } from '@/lib/public-data';
 import EdukasiClient from './edukasi-client';
+
+export const metadata: Metadata = {
+  title: 'Artikel Edukasi - Eduwisata Polinator Pugung Raharjo',
+  description:
+    'Kumpulan artikel edukasi tentang ekologi kupu-kupu, peran polinator bagi ketahanan pangan, konservasi, dan sejarah Situs Purbakala Pugung Raharjo.',
+};
 
 export default async function EdukasiPage() {
   const allArticles = await getPublicArticles();

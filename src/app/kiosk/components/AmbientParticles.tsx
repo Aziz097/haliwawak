@@ -39,7 +39,7 @@ export function AmbientParticles() {
       {particles.map((p) => (
         <div
           key={p.id}
-          className="absolute rounded-full opacity-0"
+          className="kiosk-particle absolute rounded-full opacity-0"
           style={
             {
               left: `${p.x}%`,
@@ -48,7 +48,8 @@ export function AmbientParticles() {
               height: p.size,
               background: 'radial-gradient(circle, rgba(249,115,22,0.55) 0%, transparent 70%)',
               boxShadow: `0 0 ${p.size * 5}px ${p.size * 2}px rgba(249,115,22,0.18)`,
-              animation: `particleDrift ${p.duration}s ${p.delay}s ease-in-out infinite`,
+              '--particle-duration': `${p.duration}s`,
+              '--particle-delay': `${p.delay}s`,
               '--drift': `${p.drift}px`,
             } as React.CSSProperties
           }

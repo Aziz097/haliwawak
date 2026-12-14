@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { eq } from 'drizzle-orm';
@@ -5,6 +6,11 @@ import { db } from '@/db';
 import { accounts } from '@/db/schema';
 import AdminSidebar from '@/components/admin/sidebar';
 import ToastContainer from '@/components/shared/toast';
+
+export const metadata: Metadata = {
+  title: 'Panel Admin - Eduwisata Polinator Pugung Raharjo',
+  robots: { index: false, follow: false },
+};
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();

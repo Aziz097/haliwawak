@@ -113,10 +113,11 @@ export default function AdminUsersPage() {
           <p className="text-sm text-brand-ink-muted mt-1">{users.length} pengguna</p>
         </div>
         <button
+          type="button"
           onClick={openAdd}
           className="flex items-center gap-2 bg-brand-orange-600 hover:bg-brand-orange-700 text-white px-4 py-2.5 rounded-[1rem] text-sm font-semibold transition-colors"
         >
-          <Plus className="w-4 h-4" /> Tambah Pengguna
+          <Plus aria-hidden="true" className="w-4 h-4" /> Tambah Pengguna
         </button>
       </div>
 
@@ -161,6 +162,9 @@ export default function AdminUsersPage() {
                 </td>
                 <td className="px-5 py-4">
                   <button
+                    type="button"
+                    aria-pressed={u.isActive}
+                    aria-label={`${u.isActive ? 'Nonaktifkan' : 'Aktifkan'} ${u.name}`}
                     onClick={() => toggleActive(u.id, u.isActive)}
                     className={`text-xs font-medium px-2.5 py-1 rounded-[0.618rem] border cursor-pointer transition-colors ${u.isActive ? statusBadge.active : statusBadge.inactive}`}
                   >
@@ -170,16 +174,20 @@ export default function AdminUsersPage() {
                 <td className="px-5 py-4 text-right">
                   <div className="flex items-center justify-end gap-1.5">
                     <button
+                      type="button"
+                      aria-label={`Edit ${u.name}`}
                       onClick={() => openEdit(u)}
                       className="p-2 border border-brand-orange-100 rounded-[0.618rem] text-brand-ink-muted hover:text-brand-orange-600 hover:border-brand-orange-600/50 transition-colors"
                     >
-                      <Edit className="w-4 h-4" />
+                      <Edit aria-hidden="true" className="w-4 h-4" />
                     </button>
                     <button
+                      type="button"
+                      aria-label={`Hapus ${u.name}`}
                       onClick={() => handleDelete(u.id)}
                       className="p-2 border border-brand-orange-100 rounded-[0.618rem] text-brand-ink-muted hover:text-danger hover:border-danger/40 transition-colors"
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <Trash2 aria-hidden="true" className="w-4 h-4" />
                     </button>
                   </div>
                 </td>
@@ -201,90 +209,110 @@ export default function AdminUsersPage() {
             <DialogTitle>{editUser ? 'Edit Pengguna' : 'Tambah Pengguna'}</DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-4">
-            <div>
-              <label
-                htmlFor="user-1"
-                className="block text-xs font-semibold text-brand-ink-muted uppercase tracking-wider mb-1.5"
-              >
-                Nama
-              </label>
-              <Input
-                id="user-1"
-                type="text"
-                value={form.name}
-                onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                placeholder="Nama lengkap"
-              />
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void handleSave();
+            }}
+          >
+            <div className="space-y-4">
+              <div>
+                <label
+                  htmlFor="user-1"
+                  className="block text-xs font-semibold text-brand-ink-muted uppercase tracking-wider mb-1.5"
+                >
+                  Nama
+                </label>
+                <Input
+                  id="user-1"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  value={form.name}
+                  onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                  placeholder="Nama lengkap"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="user-2"
+                  className="block text-xs font-semibold text-brand-ink-muted uppercase tracking-wider mb-1.5"
+                >
+                  Email
+                </label>
+                <Input
+                  id="user-2"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  spellCheck={false}
+                  autoCapitalize="none"
+                  required
+                  value={form.email}
+                  onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                  placeholder="email@contoh.com"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="user-3"
+                  className="block text-xs font-semibold text-brand-ink-muted uppercase tracking-wider mb-1.5"
+                >
+                  Password{' '}
+                  {editUser && (
+                    <span className="normal-case font-normal">(kosongkan jika tidak diubah)</span>
+                  )}
+                </label>
+                <Input
+                  id="user-3"
+                  name="password"
+                  type="password"
+                  autoComplete="new-password"
+                  required={!editUser}
+                  value={form.password}
+                  onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
+                  placeholder={editUser ? '••••••••' : 'Password'}
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="user-4"
+                  className="block text-xs font-semibold text-brand-ink-muted uppercase tracking-wider mb-1.5"
+                >
+                  Role
+                </label>
+                <select
+                  id="user-4"
+                  name="role"
+                  value={form.role}
+                  onChange={(e) => setForm((f) => ({ ...f, role: e.target.value }))}
+                  className="w-full px-3 py-2.5 rounded-[1rem] border border-brand-orange-100 bg-brand-bg text-brand-ink text-sm focus:outline-none focus:border-brand-orange-600 focus:ring-1 focus:ring-brand-orange-600 transition-colors"
+                >
+                  <option value="editor">Editor</option>
+                  <option value="admin">Admin</option>
+                  <option value="super_admin">Super Admin</option>
+                </select>
+              </div>
             </div>
-            <div>
-              <label
-                htmlFor="user-2"
-                className="block text-xs font-semibold text-brand-ink-muted uppercase tracking-wider mb-1.5"
-              >
-                Email
-              </label>
-              <Input
-                id="user-2"
-                type="email"
-                value={form.email}
-                onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                placeholder="email@contoh.com"
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="user-3"
-                className="block text-xs font-semibold text-brand-ink-muted uppercase tracking-wider mb-1.5"
-              >
-                Password{' '}
-                {editUser && (
-                  <span className="normal-case font-normal">(kosongkan jika tidak diubah)</span>
-                )}
-              </label>
-              <Input
-                id="user-3"
-                type="password"
-                value={form.password}
-                onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
-                placeholder={editUser ? '••••••••' : 'Password'}
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="user-4"
-                className="block text-xs font-semibold text-brand-ink-muted uppercase tracking-wider mb-1.5"
-              >
-                Role
-              </label>
-              <select
-                id="user-4"
-                value={form.role}
-                onChange={(e) => setForm((f) => ({ ...f, role: e.target.value }))}
-                className="w-full px-3 py-2.5 rounded-[1rem] border border-brand-orange-100 bg-brand-bg text-brand-ink text-sm focus:outline-none focus:border-brand-orange-600 focus:ring-1 focus:ring-brand-orange-600 transition-colors"
-              >
-                <option value="editor">Editor</option>
-                <option value="admin">Admin</option>
-                <option value="super_admin">Super Admin</option>
-              </select>
-            </div>
-          </div>
 
-          <div className="flex items-center justify-end gap-3 mt-6">
-            <button
-              onClick={() => setShowModal(false)}
-              className="px-4 py-2 rounded-[1rem] border border-brand-orange-100 text-sm font-medium text-brand-ink-muted hover:bg-brand-bg transition-colors"
-            >
-              Batal
-            </button>
-            <button
-              onClick={handleSave}
-              disabled={saving}
-              className="px-4 py-2 rounded-[1rem] bg-brand-orange-600 hover:bg-brand-orange-700 text-white text-sm font-semibold transition-colors disabled:opacity-50"
-            >
-              {saving ? 'Menyimpan...' : editUser ? 'Simpan' : 'Tambah'}
-            </button>
-          </div>
+            <div className="flex items-center justify-end gap-3 mt-6">
+              <button
+                type="button"
+                onClick={() => setShowModal(false)}
+                className="px-4 py-2 rounded-[1rem] border border-brand-orange-100 text-sm font-medium text-brand-ink-muted hover:bg-brand-bg transition-colors"
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                disabled={saving}
+                className="px-4 py-2 rounded-[1rem] bg-brand-orange-600 hover:bg-brand-orange-700 text-white text-sm font-semibold transition-colors disabled:opacity-50"
+              >
+                {saving ? 'Menyimpan...' : editUser ? 'Simpan' : 'Tambah'}
+              </button>
+            </div>
+          </form>
         </DialogContent>
       </Dialog>
     </div>

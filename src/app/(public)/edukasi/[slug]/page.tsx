@@ -1,11 +1,31 @@
 export const revalidate = 300;
 
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
 import { getPublicArticleBySlug } from '@/lib/public-data';
+import { sanitizeArticleHtml } from '@/lib/sanitize-html';
 import PublicImage from '@/components/shared/public-image';
 import ShareButtons from '@/components/shared/share-buttons';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const article = await getPublicArticleBySlug(slug);
+  if (!article || article.status !== 'active') {
+    return { title: 'Artikel Tidak Ditemukan - Eduwisata Polinator' };
+  }
+  return {
+    title: `${article.title} - Artikel Edukasi`,
+    description:
+      article.summary?.slice(0, 160) ||
+      `Baca artikel ${article.title} dalam kategori ${article.category} di Eduwisata Polinator Pugung Raharjo.`,
+  };
+}
 
 export default async function ArticleDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -57,8 +77,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
             {article.content && /<[a-z][\s\S]*>/i.test(article.content) ? (
               <div
                 className="prose prose-stone max-w-none prose-headings:font-heading prose-headings:text-brand-ink prose-a:text-brand-orange-700 md:prose-lg"
-                // Same trust model as static pages: only CMS editors write this HTML.
-                dangerouslySetInnerHTML={{ __html: article.content }}
+                dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(article.content) }}
               />
             ) : (
               <div className="text-brand-ink-muted leading-relaxed whitespace-pre-line font-light text-base md:text-lg">

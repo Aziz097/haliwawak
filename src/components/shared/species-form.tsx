@@ -76,21 +76,25 @@ function MultiCheckbox({
   const toggle = (opt: string) =>
     onChange(selected.includes(opt) ? selected.filter((x) => x !== opt) : [...selected, opt]);
   return (
-    <div className="flex flex-col gap-2">
-      <label className="text-sm font-semibold text-brand-ink">{label}</label>
+    <fieldset className="flex flex-col gap-2">
+      <legend className="text-sm font-semibold text-brand-ink mb-2">{label}</legend>
       <div className="flex flex-wrap gap-2">
-        {options.map((opt) => (
-          <button
-            key={opt}
-            type="button"
-            onClick={() => toggle(opt)}
-            className={`px-3 py-1.5 rounded-[1rem] border text-xs font-medium transition-all cursor-pointer ${selected.includes(opt) ? 'bg-brand-orange-600 text-white border-brand-orange-600' : 'bg-white text-brand-ink-muted border-brand-orange-100 hover:border-brand-orange-600/50'}`}
-          >
-            {opt}
-          </button>
-        ))}
+        {options.map((opt) => {
+          const isSelected = selected.includes(opt);
+          return (
+            <button
+              key={opt}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => toggle(opt)}
+              className={`px-3 py-1.5 rounded-[1rem] border text-xs font-medium transition-all cursor-pointer ${isSelected ? 'bg-brand-orange-600 text-white border-brand-orange-600' : 'bg-white text-brand-ink-muted border-brand-orange-100 hover:border-brand-orange-600/50'}`}
+            >
+              {opt}
+            </button>
+          );
+        })}
       </div>
-    </div>
+    </fieldset>
   );
 }
 
@@ -505,10 +509,11 @@ export default function SpeciesForm({ initialData, isEdit, speciesId }: SpeciesF
                     />
                     <button
                       type="button"
+                      aria-label={`Hapus foto galeri ${idx + 1}`}
                       onClick={() => handleRemoveGalleryUrl(idx)}
-                      className="absolute top-1 right-1 w-6 h-6 bg-danger text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                      className="absolute top-1 right-1 w-6 h-6 bg-danger text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer"
                     >
-                      <X className="w-3.5 h-3.5" />
+                      <X aria-hidden="true" className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 ))}
@@ -537,10 +542,11 @@ export default function SpeciesForm({ initialData, isEdit, speciesId }: SpeciesF
                 />
                 <button
                   type="button"
+                  aria-label="Hapus foto utama"
                   onClick={() => set('primaryPhotoUrl')('')}
                   className="absolute top-2 right-2 w-7 h-7 bg-danger/90 text-white rounded-full flex items-center justify-center hover:bg-danger transition-colors cursor-pointer shadow-md"
                 >
-                  <X className="w-4 h-4" />
+                  <X aria-hidden="true" className="w-4 h-4" />
                 </button>
               </div>
             ) : (
@@ -635,6 +641,7 @@ export default function SpeciesForm({ initialData, isEdit, speciesId }: SpeciesF
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
                   type="checkbox"
+                  aria-label="Publikasikan spesies ke website dan kiosk"
                   className="sr-only peer"
                   checked={form.isPublished}
                   onChange={(e) => set('isPublished')(e.target.checked)}
@@ -645,6 +652,7 @@ export default function SpeciesForm({ initialData, isEdit, speciesId }: SpeciesF
             <div className="flex items-center justify-between p-3 bg-warning/10 rounded-[1rem] border border-warning/30">
               <div className="flex items-center gap-3">
                 <Star
+                  aria-hidden="true"
                   className={`w-5 h-5 ${form.featuredOnHome ? 'text-warning fill-warning' : 'text-gray-300'}`}
                 />
                 <div>
@@ -655,6 +663,7 @@ export default function SpeciesForm({ initialData, isEdit, speciesId }: SpeciesF
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
                   type="checkbox"
+                  aria-label="Jadikan spesies unggulan di halaman utama"
                   className="sr-only peer"
                   checked={form.featuredOnHome}
                   onChange={(e) => set('featuredOnHome')(e.target.checked)}

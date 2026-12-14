@@ -160,11 +160,18 @@ export default function AdminReservasiPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-white p-4 rounded-xl border border-brand-surface-tint">
+      <search
+        aria-label="Cari dan filter reservasi"
+        className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-white p-4 rounded-xl border border-brand-surface-tint"
+      >
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-2.5 size-4 text-brand-ink-muted" />
+          <Search
+            aria-hidden="true"
+            className="absolute left-3 top-2.5 size-4 text-brand-ink-muted"
+          />
           <input
-            type="text"
+            type="search"
+            aria-label="Cari reservasi berdasarkan nama rombongan, koordinator, atau no HP"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari nama rombongan, koordinator, no HP..."
@@ -172,8 +179,9 @@ export default function AdminReservasiPage() {
           />
         </div>
         <div className="flex items-center gap-2">
-          <Filter className="size-4 text-brand-ink-muted shrink-0" />
+          <Filter aria-hidden="true" className="size-4 text-brand-ink-muted shrink-0" />
           <select
+            aria-label="Filter status reservasi"
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
             className="text-sm rounded-lg border border-brand-orange-200 bg-white px-3 py-2 text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-orange-400"
@@ -185,7 +193,7 @@ export default function AdminReservasiPage() {
             <option value="cancelled">Dibatalkan</option>
           </select>
         </div>
-      </div>
+      </search>
 
       {/* Reservation Table */}
       <div className="overflow-x-auto rounded-xl border border-brand-surface-tint bg-white shadow-xs">
@@ -290,14 +298,15 @@ export default function AdminReservasiPage() {
                         </Button>
                       )}
                       <Button
+                        type="button"
                         size="sm"
                         variant="ghost"
                         disabled={updatingId === item.id}
                         onClick={() => deleteReservation(item.id)}
+                        aria-label={`Hapus reservasi ${item.groupName}`}
                         className="text-gray-400 hover:text-red-600 hover:bg-red-50 text-xs h-8 px-2"
-                        title="Hapus Catatan"
                       >
-                        <Trash2 className="size-3.5" />
+                        <Trash2 aria-hidden="true" className="size-3.5" />
                       </Button>
                     </div>
                   </td>

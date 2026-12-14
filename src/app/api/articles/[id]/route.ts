@@ -3,6 +3,7 @@ import { articles } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { NextRequest, NextResponse } from 'next/server';
 import { invalidateArticlesCache } from '@/lib/public-cache';
+import { sanitizeArticleHtml } from '@/lib/sanitize-html';
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -19,6 +20,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const body = await req.json();
+  if (typeof body.content === 'string') {
+    body.content = sanitizeArticleHtml(body.content);
+  }
   const result = await db
     .update(articles)
     .set(body)

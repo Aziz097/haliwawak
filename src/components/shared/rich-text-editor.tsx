@@ -97,15 +97,22 @@ export default function RichTextEditor({ content, onChange }: RichTextEditorProp
   const ToolButton = ({
     onClick,
     active,
+    label,
+    expanded,
     children,
   }: {
     onClick: () => void;
     active?: boolean;
+    label: string;
+    expanded?: boolean;
     children: React.ReactNode;
   }) => (
     <button
       type="button"
       onClick={onClick}
+      aria-label={label}
+      {...(active !== undefined ? { 'aria-pressed': active } : {})}
+      {...(expanded !== undefined ? { 'aria-expanded': expanded } : {})}
       className={`p-2 rounded-[1rem] transition-colors ${active ? 'bg-brand-orange-600 text-white' : 'text-brand-ink-muted hover:bg-brand-orange-50'}`}
     >
       {children}
@@ -116,77 +123,103 @@ export default function RichTextEditor({ content, onChange }: RichTextEditorProp
     <div className="border border-brand-orange-100 rounded-[1.618rem] overflow-hidden bg-white">
       <div className="flex flex-wrap gap-1 p-2 border-b border-brand-orange-100 bg-brand-bg">
         <ToolButton
+          label="Tebal"
           onClick={() => editor.chain().focus().toggleBold().run()}
           active={editor.isActive('bold')}
         >
-          <Bold className="w-4 h-4" />
+          <Bold aria-hidden="true" className="w-4 h-4" />
         </ToolButton>
         <ToolButton
+          label="Miring"
           onClick={() => editor.chain().focus().toggleItalic().run()}
           active={editor.isActive('italic')}
         >
-          <Italic className="w-4 h-4" />
+          <Italic aria-hidden="true" className="w-4 h-4" />
         </ToolButton>
         <span className="w-px h-6 bg-brand-orange-100 mx-1 self-center" />
         <ToolButton
+          label="Judul 1"
           onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
           active={editor.isActive('heading', { level: 1 })}
         >
-          <Heading1 className="w-4 h-4" />
+          <Heading1 aria-hidden="true" className="w-4 h-4" />
         </ToolButton>
         <ToolButton
+          label="Judul 2"
           onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
           active={editor.isActive('heading', { level: 2 })}
         >
-          <Heading2 className="w-4 h-4" />
+          <Heading2 aria-hidden="true" className="w-4 h-4" />
         </ToolButton>
         <ToolButton
+          label="Judul 3"
           onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
           active={editor.isActive('heading', { level: 3 })}
         >
-          <Heading3 className="w-4 h-4" />
+          <Heading3 aria-hidden="true" className="w-4 h-4" />
         </ToolButton>
         <span className="w-px h-6 bg-brand-orange-100 mx-1 self-center" />
         <ToolButton
+          label="Daftar poin"
           onClick={() => editor.chain().focus().toggleBulletList().run()}
           active={editor.isActive('bulletList')}
         >
-          <List className="w-4 h-4" />
+          <List aria-hidden="true" className="w-4 h-4" />
         </ToolButton>
         <ToolButton
+          label="Daftar bernomor"
           onClick={() => editor.chain().focus().toggleOrderedList().run()}
           active={editor.isActive('orderedList')}
         >
-          <ListOrdered className="w-4 h-4" />
+          <ListOrdered aria-hidden="true" className="w-4 h-4" />
         </ToolButton>
         <ToolButton
+          label="Kutipan"
           onClick={() => editor.chain().focus().toggleBlockquote().run()}
           active={editor.isActive('blockquote')}
         >
-          <Quote className="w-4 h-4" />
+          <Quote aria-hidden="true" className="w-4 h-4" />
         </ToolButton>
         <span className="w-px h-6 bg-brand-orange-100 mx-1 self-center" />
-        <div className="relative">
-          <ToolButton onClick={() => setShowImageModal(!showImageModal)} active={showImageModal}>
-            <ImagePlus className="w-4 h-4" />
+        <div
+          className="relative"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape' && showImageModal) {
+              setShowImageModal(false);
+            }
+          }}
+        >
+          <ToolButton
+            label="Sisipkan gambar"
+            expanded={showImageModal}
+            onClick={() => setShowImageModal(!showImageModal)}
+            active={showImageModal}
+          >
+            <ImagePlus aria-hidden="true" className="w-4 h-4" />
           </ToolButton>
           {showImageModal && (
-            <div className="absolute top-full left-0 mt-2 z-50 bg-white rounded-[1.618rem] border border-brand-orange-100 shadow-lg w-72 p-3">
+            <div
+              role="region"
+              aria-label="Sisipkan gambar"
+              className="absolute top-full left-0 mt-2 z-50 bg-white rounded-[1.618rem] border border-brand-orange-100 shadow-lg w-72 p-3"
+            >
               <div className="flex gap-1 mb-3">
                 <button
                   type="button"
+                  aria-pressed={activeTab === 'upload'}
                   onClick={() => setActiveTab('upload')}
                   className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-sm rounded-[1rem] transition-colors ${activeTab === 'upload' ? 'bg-brand-orange-600 text-white' : 'text-brand-ink-muted hover:bg-brand-orange-50'}`}
                 >
-                  <Upload className="w-3.5 h-3.5" />
+                  <Upload aria-hidden="true" className="w-3.5 h-3.5" />
                   Upload File
                 </button>
                 <button
                   type="button"
+                  aria-pressed={activeTab === 'url'}
                   onClick={() => setActiveTab('url')}
                   className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-sm rounded-[1rem] transition-colors ${activeTab === 'url' ? 'bg-brand-orange-600 text-white' : 'text-brand-ink-muted hover:bg-brand-orange-50'}`}
                 >
-                  <LinkIcon className="w-3.5 h-3.5" />
+                  <LinkIcon aria-hidden="true" className="w-3.5 h-3.5" />
                   Insert URL
                 </button>
               </div>
@@ -203,6 +236,7 @@ export default function RichTextEditor({ content, onChange }: RichTextEditorProp
                 <div className="flex gap-2">
                   <input
                     type="url"
+                    aria-label="URL gambar"
                     placeholder="https://example.com/image.jpg"
                     value={imageUrl}
                     onChange={(e) => setImageUrl(e.target.value)}
@@ -230,11 +264,11 @@ export default function RichTextEditor({ content, onChange }: RichTextEditorProp
           )}
         </div>
         <span className="w-px h-6 bg-brand-orange-100 mx-1 self-center" />
-        <ToolButton onClick={() => editor.chain().focus().undo().run()}>
-          <Undo className="w-4 h-4" />
+        <ToolButton label="Urungkan" onClick={() => editor.chain().focus().undo().run()}>
+          <Undo aria-hidden="true" className="w-4 h-4" />
         </ToolButton>
-        <ToolButton onClick={() => editor.chain().focus().redo().run()}>
-          <Redo className="w-4 h-4" />
+        <ToolButton label="Ulangi" onClick={() => editor.chain().focus().redo().run()}>
+          <Redo aria-hidden="true" className="w-4 h-4" />
         </ToolButton>
       </div>
       <EditorContent editor={editor} />

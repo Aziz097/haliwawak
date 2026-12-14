@@ -1,7 +1,14 @@
 export const revalidate = 300;
 
+import type { Metadata } from 'next';
 import { getPublicSpecies } from '@/lib/public-data';
 import CatalogClient from './catalog-client';
+
+export const metadata: Metadata = {
+  title: 'Katalog Kupu-kupu - Eduwisata Polinator Pugung Raharjo',
+  description:
+    'Jelajahi daftar spesies kupu-kupu polinator yang terdokumentasi di Situs Purbakala Pugung Raharjo lengkap dengan famili dan status konservasinya.',
+};
 
 export default async function KatalogPage() {
   const allSpecies = await getPublicSpecies();

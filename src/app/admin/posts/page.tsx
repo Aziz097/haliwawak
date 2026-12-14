@@ -152,16 +152,22 @@ export default function AdminPostsPage() {
       </div>
 
       {/* Search */}
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-ink-muted" />
-        <input
-          type="text"
-          placeholder="Cari berdasarkan nama umum atau nama ilmiah..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 rounded-[1rem] border border-brand-orange-100 bg-brand-bg text-brand-ink text-sm placeholder:text-brand-ink-muted focus:outline-none focus:border-brand-orange-600 focus:ring-1 focus:ring-brand-orange-600 transition-colors"
-        />
-      </div>
+      <search aria-label="Cari spesies">
+        <div className="relative">
+          <Search
+            aria-hidden="true"
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-ink-muted"
+          />
+          <input
+            type="search"
+            aria-label="Cari spesies berdasarkan nama umum atau ilmiah"
+            placeholder="Cari berdasarkan nama umum atau nama ilmiah..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full pl-10 pr-4 py-2.5 rounded-[1rem] border border-brand-orange-100 bg-brand-bg text-brand-ink text-sm placeholder:text-brand-ink-muted focus:outline-none focus:border-brand-orange-600 focus:ring-1 focus:ring-brand-orange-600 transition-colors"
+          />
+        </div>
+      </search>
 
       {/* Bulk Action Bar */}
       {selectedIds.length > 0 && (
@@ -289,17 +295,18 @@ export default function AdminPostsPage() {
                     <div className="flex items-center justify-end gap-2">
                       <Link
                         href={`/admin/posts/${p.id}/edit`}
+                        aria-label={`Edit ${p.commonName}`}
                         className="p-2 border border-brand-orange-100 rounded-[0.618rem] text-brand-ink-muted hover:text-brand-orange-600 hover:border-brand-orange-600/50 transition-colors"
-                        title="Edit"
                       >
-                        <Edit className="w-4 h-4" />
+                        <Edit aria-hidden="true" className="w-4 h-4" />
                       </Link>
                       <button
+                        type="button"
                         onClick={() => handleDelete(p.id)}
+                        aria-label={`Hapus ${p.commonName}`}
                         className="p-2 border border-brand-orange-100 rounded-[0.618rem] text-brand-ink-muted hover:text-danger hover:border-danger/50 hover:bg-danger/10 transition-colors"
-                        title="Hapus"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 aria-hidden="true" className="w-4 h-4" />
                       </button>
                     </div>
                   </td>
@@ -324,15 +331,20 @@ export default function AdminPostsPage() {
             </p>
             <div className="flex items-center gap-2">
               <button
+                type="button"
+                aria-label="Halaman sebelumnya"
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}
                 className="p-2 border border-brand-orange-100 rounded-[0.618rem] text-brand-ink-muted hover:text-brand-orange-600 hover:border-brand-orange-600/50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft aria-hidden="true" className="w-4 h-4" />
               </button>
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
                 <button
                   key={n}
+                  type="button"
+                  aria-current={n === page ? 'page' : undefined}
+                  aria-label={`Halaman ${n}`}
                   onClick={() => setPage(n)}
                   className={`w-8 h-8 rounded-[0.618rem] text-xs font-semibold transition-colors ${
                     n === page
@@ -344,11 +356,13 @@ export default function AdminPostsPage() {
                 </button>
               ))}
               <button
+                type="button"
+                aria-label="Halaman berikutnya"
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages}
                 className="p-2 border border-brand-orange-100 rounded-[0.618rem] text-brand-ink-muted hover:text-brand-orange-600 hover:border-brand-orange-600/50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight aria-hidden="true" className="w-4 h-4" />
               </button>
             </div>
           </div>

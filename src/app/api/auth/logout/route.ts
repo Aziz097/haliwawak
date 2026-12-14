@@ -3,5 +3,12 @@ import { clearSession } from '@/lib/auth';
 
 export async function POST() {
   await clearSession();
-  return NextResponse.json({ success: true });
+  return NextResponse.json(
+    { success: true },
+    {
+      headers: {
+        'Clear-Site-Data': '"cookies", "storage", "cache"',
+      },
+    },
+  );
 }

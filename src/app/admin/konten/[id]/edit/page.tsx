@@ -134,13 +134,14 @@ export default function EditArticlePage() {
                   placeholder="auto-generated-jika-dikosongkan"
                 />
               </div>
-              <div>
-                <label className={`block ${LABEL_CLS} mb-1.5`}>Kategori</label>
+              <fieldset>
+                <legend className={`block ${LABEL_CLS} mb-1.5`}>Kategori</legend>
                 <div className="flex flex-wrap gap-2">
                   {CATEGORIES.map((cat) => (
                     <button
                       key={cat}
                       type="button"
+                      aria-pressed={form.category === cat}
                       onClick={() => setForm((f) => ({ ...f, category: cat }))}
                       className={`px-4 py-2 rounded-[1rem] text-sm font-medium transition-all border ${
                         form.category === cat
@@ -152,7 +153,7 @@ export default function EditArticlePage() {
                     </button>
                   ))}
                 </div>
-              </div>
+              </fieldset>
             </div>
           </section>
 
@@ -168,10 +169,11 @@ export default function EditArticlePage() {
                 />
                 <button
                   type="button"
+                  aria-label="Hapus thumbnail"
                   onClick={() => setForm((f) => ({ ...f, thumbnailUrl: '' }))}
-                  className="absolute top-2 right-2 bg-white/90 hover:bg-white rounded-[1rem] p-1.5 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="absolute top-2 right-2 bg-white/90 hover:bg-white rounded-[1rem] p-1.5 shadow-sm opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
                 >
-                  <X className="w-4 h-4 text-brand-ink-muted" />
+                  <X aria-hidden="true" className="w-4 h-4 text-brand-ink-muted" />
                 </button>
               </div>
             ) : (

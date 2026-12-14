@@ -107,8 +107,12 @@ export default function AdminSettingsPage() {
   return (
     <div className="relative">
       {toast && (
-        <div className="fixed top-6 right-6 z-50 flex items-center gap-2 bg-success/10 border border-success/30 text-success px-5 py-3 rounded-[1.618rem] shadow-lg text-sm font-medium animate-[fadeIn_0.2s_ease-out]">
-          <Check className="w-4 h-4" />
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed top-6 right-6 z-50 flex items-center gap-2 bg-success/10 border border-success/30 text-success px-5 py-3 rounded-[1.618rem] shadow-lg text-sm font-medium animate-[fadeIn_0.2s_ease-out]"
+        >
+          <Check aria-hidden="true" className="w-4 h-4" />
           Pengaturan disimpan
         </div>
       )}
@@ -121,6 +125,8 @@ export default function AdminSettingsPage() {
         {TABS.map((tab) => (
           <button
             key={tab.key}
+            type="button"
+            aria-pressed={activeTab === tab.key}
             onClick={() => setActiveTab(tab.key)}
             className={`px-4 py-2 rounded-[1rem] text-sm font-medium transition-all ${
               activeTab === tab.key
@@ -218,6 +224,7 @@ export default function AdminSettingsPage() {
               </div>
               <div className="flex gap-2 justify-end">
                 <button
+                  type="button"
                   onClick={() => {
                     setShowAddForm(false);
                     setNewKey('');
@@ -228,10 +235,11 @@ export default function AdminSettingsPage() {
                   Batal
                 </button>
                 <button
+                  type="button"
                   onClick={handleAdd}
                   className="flex items-center gap-1.5 bg-brand-orange-600 hover:bg-brand-orange-700 text-white px-4 py-2 rounded-[1rem] text-sm font-bold transition-all"
                 >
-                  <Plus className="w-3.5 h-3.5" />
+                  <Plus aria-hidden="true" className="w-3.5 h-3.5" />
                   Tambah
                 </button>
               </div>
@@ -242,18 +250,20 @@ export default function AdminSettingsPage() {
 
       <div className="flex items-center justify-between mt-6">
         <button
+          type="button"
           onClick={() => setShowAddForm(true)}
           className="flex items-center gap-1.5 text-sm font-medium text-brand-orange-600 hover:underline"
         >
-          <Plus className="w-4 h-4" />
+          <Plus aria-hidden="true" className="w-4 h-4" />
           Tambah Pengaturan
         </button>
         <button
+          type="button"
           onClick={handleSave}
           disabled={saving}
           className="flex items-center gap-2 bg-brand-orange-600 hover:bg-brand-orange-700 text-white px-6 py-3 rounded-[1rem] font-bold text-sm transition-all disabled:opacity-50"
         >
-          <Save className="w-4 h-4" />
+          <Save aria-hidden="true" className="w-4 h-4" />
           {saving ? 'Menyimpan...' : 'Simpan Pengaturan'}
         </button>
       </div>
